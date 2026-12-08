@@ -1,100 +1,168 @@
 ---
 system: Tram Huong Thanh Hang Web & Figma Design System
-version: 1.0.0
-scope: WordPress + WooCommerce Storefront (A4.8) & Embedded Odoo 18 Lead Form
+version: 2.0.0
+source_reference: "https://tramhuongthanhhang.com/ (.scratch/wp-woo-a48/reference/)"
+scope: WordPress + WooCommerce Storefront (A4.8) & Embedded Odoo 18 Lead Form (/lead-form-wp)
+brand_assets:
+  logo_local: ".scratch/wp-woo-a48/reference/logo_tramhuong_thanhhang.png"
+  logo_origin_url: "https://tramhuongthanhhang.com/upload/photo/thien-tam-2-8170.png"
+  logo_dimensions: "312x310"
+  logo_motif: "Huy hiệu tròn đỏ son viền vàng kim, hoa sen vàng phía trên và dòng chữ CỬA HÀNG TRẦM HƯƠNG THANH HẰNG"
 tokens:
+  origin_extracted_hex:
+    crimson_brand: "#CE160E"
+    crimson_hover: "#9F120B"
+    crimson_bright: "#E5101D"
+    lotus_gold: "#D4A843"
+    charcoal_canvas: "#2E2E2E"
+    charcoal_card: "#1F1F1F"
+    charcoal_nav: "#424242"
+    hero_parchment: "#F6E7CB"
+    muted_gray_legacy: "#B2B2B2"
   colors:
-    primary: "#5C3A21"
-    primary_hover: "#482D19"
-    secondary: "#C59B43"
+    primary: "#CE160E"
+    primary_hover: "#9F120B"
+    primary_soft_bg: "rgba(206, 22, 14, 0.14)"
+    secondary_gold: "#D4A843"
+    secondary_gold_light: "#F3D999"
     secondary_max_area_ratio: "10%"
-    surface: "#FAF6F0"
-    card: "#FFFFFF"
-    border: "#E6DDD2"
-    text_primary: "#2A1E17"
-    text_secondary: "#635147"
-    error: "#B3261E"
-    success: "#2E6B4E"
+    bg_dark_primary: "#242220"
+    bg_dark_elevated: "#2E2B29"
+    bg_dark_card: "#1B1918"
+    bg_dark_nav: "#35312E"
+    surface_warm_light: "#FAF5EC"
+    card_light: "#FFFFFF"
+    border_dark: "#463F3A"
+    border_ornate_crimson: "rgba(206, 22, 14, 0.55)"
+    border_light: "#E6DDD0"
+    text_on_dark: "#F7F4EF"
+    text_muted_on_dark: "#CFC7BE"
+    text_accent_on_dark: "#FF5A52"
+    text_on_light: "#221A15"
+    text_muted_on_light: "#5F5248"
+    error: "#FF6B63"
+    success: "#3BA56B"
   typography:
     heading_font: "Plus Jakarta Sans"
     body_font: "Manrope"
     mono_font: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
     vietnamese_subset: true
+    legacy_fonts_replaced:
+      - "FzTheEntik (khó đọc dấu tiếng Việt ở cỡ nhỏ, thay bằng Plus Jakarta Sans Bold)"
+      - "UTMAzuki (thay bằng Plus Jakarta Sans SemiBold)"
+      - "MuliRegular / MuliBold (thay bằng Manrope 400-700)"
     scale:
-      h1: { size: "2.25rem", line_height: "2.75rem", weight: 700 }
-      h2: { size: "1.75rem", line_height: "2.25rem", weight: 700 }
-      h3: { size: "1.25rem", line_height: "1.75rem", weight: 600 }
-      body: { size: "1rem", line_height: "1.6rem", weight: 400 }
-      caption: { size: "0.875rem", line_height: "1.25rem", weight: 500 }
+      display_hero: { size: "2.5rem", line_height: "3.1rem", weight: 800, letter_spacing: "-0.01em" }
+      h1_section: { size: "2rem", line_height: "2.5rem", weight: 700, letter_spacing: "-0.01em" }
+      h2_block: { size: "1.5rem", line_height: "2rem", weight: 700 }
+      h3_card: { size: "1.0625rem", line_height: "1.5rem", weight: 600 }
+      body: { size: "1rem", line_height: "1.65rem", weight: 400 }
+      nav_item: { size: "0.9375rem", line_height: "1.25rem", weight: 600 }
+      caption: { size: "0.8125rem", line_height: "1.25rem", weight: 500 }
       mono_code: { size: "0.8125rem", line_height: "1.25rem", weight: 500 }
   grid:
     desktop:
       viewport_width: "1280px"
+      max_container: "1200px"
       columns: 12
       gutter: "24px"
-      margin: "64px"
+      margin: "40px"
     mobile:
       viewport_width: "390px"
       columns: 4
       gutter: "16px"
       margin: "16px"
+  spacing:
+    section_py_desktop: "72px"
+    section_py_mobile: "48px"
+    card_padding: "18px"
   radius:
     control: "0.5rem"
-    card: "1rem"
+    pill: "9999px"
+    card: "0.75rem"
+    panel: "1rem"
   elevation:
-    card_rest: "0 2px 10px rgba(42, 30, 23, 0.05)"
-    card_hover: "0 8px 24px rgba(42, 30, 23, 0.09)"
+    card_dark: "0 10px 28px rgba(0, 0, 0, 0.28)"
+    card_hover: "0 14px 34px rgba(0, 0, 0, 0.42)"
 ---
 
-# DESIGN.md — Hệ thống Thiết kế Giao diện Trầm Hương Thanh Hằng (A4.8)
+# DESIGN.md — Hệ thống Thiết kế Giao diện Trầm Hương Thanh Hằng (Chuẩn hóa từ `tramhuongthanhhang.com`)
 
-> **Phạm vi áp dụng:** Chỉ dùng cho thiết kế Frame Figma và giao diện Web `WordPress + WooCommerce` cùng trang nhúng `/lead-form-wp` của hạng mục `A4.8`. Tài liệu báo cáo học thuật `.docx` của UIT giữ nguyên nền trắng, chữ đen, font `Times New Roman` theo `.agent/skills/uit-crm-style/SKILL.md`.
+> **Phạm vi áp dụng:** Dùng cho bộ Frame Figma và giao diện `WordPress + WooCommerce` cùng biểu mẫu nhúng Odoo 18 `/lead-form-wp` của hạng mục `A4.8`. Tài liệu báo cáo học thuật `.docx` của UIT vẫn giữ nguyên nền trắng, chữ đen, font `Times New Roman` theo `.agent/skills/uit-crm-style/SKILL.md`.
 
-## 1. Triết lý Thị giác & Bảng màu (Color Palette)
-Phong cách **Ấm mộc – Tĩnh tại – Thủ công truyền thống Việt Nam**, đặt sản phẩm gỗ trầm tự nhiên làm trung tâm trên nền kem sáng thoáng đãng:
+## 1. Đối chiếu Nhận diện Gốc (`tramhuongthanhhang.com`) & Hướng Chuẩn hóa Hiện đại
 
-| Vai trò | Token | Mã Hex | Quy tắc sử dụng |
+Khảo sát thực tế tại `https://tramhuongthanhhang.com/` (ảnh lưu trong `.scratch/wp-woo-a48/reference/`) cho thấy cửa hàng KHÔNG dùng giao diện nền trắng đơn thuần mà mang bản sắc **Á Đông Trầm Mặc – Đỏ Son & Vàng Sen trên nền Xám Than Ấm**:
+- **Logo gốc (`logo_tramhuong_thanhhang.png`):** Huy hiệu tròn nền đỏ son đậm, viền vàng kim ánh kim, biểu tượng hoa sen vàng nở phía trên và cụm chữ vàng `CỬA HÀNG TRẦM HƯƠNG THANH HẰNG`.
+- **Tông màu gốc trích xuất từ CSS thật:** Nền trang xám than `#2E2E2E`, thanh điều hướng `#424242`, nền thẻ sản phẩm đen trầm `#1F1F1F`, điểm nhấn chủ đạo Đỏ son `#CE160E` (hover `#9F120B`), chữ phụ `#B2B2B2`, kết hợp dải nền kem ánh vàng `#F6E7CB` trên Hero Banner chụp tủ trưng bày gỗ đỏ tại showroom `64 Cộng Hòa`.
+- **Điểm hạn chế của web cũ cần khắc phục trong Design System mới:**
+  1. *Độ tương phản chữ đỏ trên nền tối:* Web cũ dùng chữ `#CE160E` trực tiếp trên nền `#424242` / `#1F1F1F` (tỷ lệ tương phản chỉ `~2.4:1` đến `3.3:1`, hơi tối và mỏi mắt). **Chuẩn hóa:** Nút CTA vẫn dùng nền `#CE160E` với chữ trắng `#FFFFFF` (`5.7:1` đạt WCAG AA); nhưng với nhãn giá/trạng thái active trên nền tối sẽ dùng **Vàng sen sáng `#F3D999` / `#D4A843`** hoặc **Đỏ san hô sáng `#FF5A52`** kèm gạch chân `#CE160E` để đạt tương phản `>= 5.2:1`.
+  2. *Font chữ trang trí khó đọc dấu tiếng Việt:* Web cũ dùng `FzTheEntik` và `UTMAzuki` bị dính dấu ở các tiêu đề tiếng Việt. **Chuẩn hóa:** Chuyển toàn bộ sang cặp `Plus Jakarta Sans` (tiêu đề sắc gọn, hiện đại) + `Manrope` (nội dung & biểu mẫu thoáng mắt) + `ui-monospace` (mã SKU `SP-...`).
+  3. *Độ thoáng bố cục:* Tăng khoảng nghỉ dọc giữa các khối lên `72px`, thêm viền mảnh tinh tế `#463F3A` cho thẻ sản phẩm tối và làm rõ đường viền ô nhập liệu trong khung *"Đăng Ký Tư Vấn Theo Yêu Cầu"*.
+
+## 2. Bảng Màu Chuẩn hóa (Normalized Brand Color Palette)
+
+| Vai trò | Token | Mã HEX | Tương phản & Quy tắc sử dụng |
 | :--- | :--- | :--- | :--- |
-| **Primary** | `colors.primary` | `#5C3A21` | Nâu gỗ trầm chủ đạo: nút hành động chính (CTA), tiêu đề thương hiệu, trạng thái active. |
-| **Primary Hover** | `colors.primary_hover` | `#482D19` | Trạng thái hover/focus của nút CTA chính và liên kết quan trọng. |
-| **Secondary** | `colors.secondary` | `#C59B43` | Vàng đồng điểm nhấn (**chiếm `< 10%` diện tích màn hình**): chỉ dùng cho huy hiệu số lượng giỏ hàng, viền mảnh phân cách, nhãn danh mục nổi bật. |
-| **Surface** | `colors.surface` | `#FAF6F0` | Nền tổng thể của các trang WordPress và nền trang nhúng Lead Form để tạo cảm giác liền mạch. |
-| **Card** | `colors.card` | `#FFFFFF` | Nền thẻ sản phẩm WooCommerce, khung giỏ hàng và khung chứa biểu mẫu liên hệ. |
-| **Text Primary** | `colors.text_primary` | `#2A1E17` | Nâu đen trầm cho tiêu đề, tên sản phẩm, giá bán (độ tương phản WCAG AA trên nền `#FAF6F0` & `#FFFFFF`). |
-| **Text Secondary** | `colors.text_secondary` | `#635147` | Mô tả ngắn, nhãn phụ, chú thích *"Giá giả định mô phỏng phục vụ đồ án"*. |
-| **Semantic** | `error` / `success` | `#B3261E` / `#2E6B4E` | Thông báo lỗi kiểm tra trường nhập liệu (`#B3261E`) và trạng thái gửi Lead / đặt đơn COD thành công (`#2E6B4E`). |
+| **Brand Crimson (Primary)** | `colors.primary` | `#CE160E` | Màu đỏ son gốc của cửa hàng: dùng cho nền nút CTA chính (`Thêm vào giỏ`, `Đăng ký tư vấn`, nút tìm kiếm), chữ luôn là `#FFFFFF` (`5.7:1` AA). |
+| **Crimson Hover** | `colors.primary_hover` | `#9F120B` | Màu hover gốc (`.cart-header:hover` trên web thật) cho mọi nút đỏ son. |
+| **Lotus Gold (Secondary)** | `colors.secondary_gold` | `#D4A843` | Vàng hoa sen rút từ viền logo gốc (**`< 10%` diện tích**): dùng cho gạch chân active trên menu, huy hiệu số lượng giỏ hàng, họa tiết viền góc khung tư vấn và giá bán nổi bật trên nền tối (`7.8:1` AAA trên `#1B1918`). |
+| **Dark Canvas (Page BG)** | `colors.bg_dark_primary` | `#242220` | Nền chính của trang chủ/danh mục (chuẩn hóa từ `#2E2E2E` sang xám than ấm pha sắc gỗ trầm để tôn ảnh sản phẩm). |
+| **Elevated Section / Nav** | `colors.bg_dark_nav` | `#35312E` | Nền thanh Header điều hướng sticky và thanh ô tìm kiếm pill (chuẩn hóa từ `#424242`). |
+| **Product Card Dark** | `colors.bg_dark_card` | `#1B1918` | Nền khối thông tin thẻ sản phẩm (chuẩn hóa từ `#1F1F1F`), đi kèm viền `1px solid #463F3A`. |
+| **Hero Warm Parchment** | `colors.surface_warm_light` | `#FAF5EC` | Nền kem lụa ấm đối lập dùng cho vế thông tin trên Hero Banner và tùy chọn vùng Giỏ hàng/Thanh toán sáng rõ dễ đọc biểu mẫu địa chỉ. |
+| **Text Primary on Dark** | `colors.text_on_dark` | `#F7F4EF` | Trắng ngà ấm cho tiêu đề mục, tên sản phẩm, liên kết menu (`14.5:1` AAA). |
+| **Text Muted on Dark** | `colors.text_muted_on_dark` | `#CFC7BE` | Thay cho `#B2B2B2` của web cũ, nâng tương phản lên `9.8:1` cho đoạn giới thiệu, địa chỉ, giờ làm việc và chú thích *Giá giả định mô phỏng*. |
+| **Semantic Status** | `error` / `success` | `#FF6B63` / `#3BA56B` | Cảnh báo lỗi nhập form và thông báo gửi yêu cầu tư vấn / đặt đơn COD thành công trên nền tối. |
 
-## 2. Hệ thống Chữ viết Tiếng Việt (Typography)
-- **Tiêu đề (`Plus Jakarta Sans`, subset `vietnamese`):** Nét chữ hiện đại, rõ dấu thanh tiếng Việt (`ấ, ầ, ẩ, ẫ, ậ, ư, ơ`), dùng cho thương hiệu, Heading `H1 -> H3` và tên sản phẩm.
-- **Nội dung & Biểu mẫu (`Manrope`, subset `vietnamese`):** Dễ đọc ở kích thước `14px–16px`, dùng cho đoạn mô tả, nhãn ô nhập liệu (`Label`), nút bấm và bảng giỏ hàng.
-- **Mã định danh (`ui-monospace`):** **Chỉ dùng riêng** cho mã SKU sản phẩm (`SP-...`) và mã đơn hàng WooCommerce/Odoo để phân biệt rõ dữ liệu nghiệp vụ với văn bản thường.
+## 3. Hệ thống Chữ viết Tiếng Việt & Lưới Bố cục
 
-## 3. Lưới Bố cục & Bo góc (Layout Grid & Geometry)
-- **Desktop (`1280px`):** Lưới `12` cột, khoảng cách cột (`gutter`) `24px`, lề hai bên (`margin`) `64px` (vùng nội dung tối đa `1152px`). Lưới danh sách sản phẩm hiển thị `3` thẻ/hàng (mỗi thẻ chiếm `4` cột).
-- **Mobile (`390px`):** Lưới `4` cột, `gutter` `16px`, `margin` `16px`. Lưới sản phẩm xếp `1` thẻ/hàng (chiếm trọn `4` cột) hoặc `2` cột thu gọn.
-- **Bo góc chuẩn:**
-  - `0.5rem` (`8px`): Toàn bộ nút bấm (`Button`), ô nhập liệu (`Input`, `Select`, `Textarea`) và huy hiệu nhỏ (`Badge`).
-  - `1rem` (`16px`): Thẻ sản phẩm (`Product Card`), khối tóm tắt giỏ hàng và khung thẻ chứa `<iframe>` Lead Form.
+- **Heading (`Plus Jakarta Sans` 700–800):** Dùng cho tiêu đề các khối lớn (`Sản phẩm nổi bật`, `Giới thiệu về Trầm Hương Thanh Hằng`, `Đăng Ký Tư Vấn Theo Yêu Cầu`), tiêu đề Hero và tên sản phẩm. Hai bên tiêu đề khối chính giữ điểm nhấn đường kẻ mảnh đỏ–vàng lấy cảm hứng từ họa tiết vân mây (`aftit.png`) của web gốc nhưng vẽ bằng CSS/SVG tối giản, thanh thoát.
+- **Body & Controls (`Manrope` 400–600):** Dùng cho thanh Topbar, menu điều hướng, mô tả thương hiệu, bảng giỏ hàng WooCommerce và toàn bộ trường nhập liệu bên trong `<iframe>` Odoo `/lead-form-wp`.
+- **Business Code (`ui-monospace` 500):** Chỉ dùng riêng cho huy hiệu mã SKU (`SP-...`) trên thẻ sản phẩm và mã đơn hàng COD.
+- **Hệ lưới:** Desktop `1280px` (khung nội dung `1200px`, `12` cột, `gutter 24px`); lưới *Sản phẩm nổi bật* và trang *Sản phẩm* hiển thị **3 hoặc 4 cột** thẻ vuông `1:1` cân đối (6 SKU mẫu xếp đẹp nhất ở lưới `3 cột × 2 hàng` thoáng rộng). Mobile `390px` (`4` cột, `gutter 16px`, xếp `1–2` thẻ/hàng).
 
-## 4. Đặc tả Component Cốt lõi
+## 4. Đặc tả Chi tiết Các Khối Giao diện Thực tế (Component Specs)
 
-### 4.1. Header Điều hướng 3 Mục (*Trang chủ – Sản phẩm – Liên hệ*)
-- Chiều cao `72px` (Desktop) / `60px` (Mobile), nền `#FFFFFF` hoặc `#FAF6F0` cố định phía trên kèm đường viền dưới `1px solid #E6DDD2`.
-- **Cột trái:** Cụm tên thương hiệu **Trầm Hương Thanh Hằng** (`Plus Jakarta Sans` Bold `20px`, màu `#5C3A21`) kèm dòng phụ nhỏ `64 Cộng Hòa, Tân Bình`.
-- **Cụm điều hướng trung tâm:** Đúng **3 mục phẳng** không menu đa cấp: `Trang chủ`, `Sản phẩm`, `Liên hệ` (`Manrope` Medium `16px`, màu `#2A1E17`; mục đang chọn gạch chân `2px` màu `#C59B43` và đổi chữ sang `#5C3A21`).
-- **Cột phải:** Nút `Giỏ hàng` hiển thị icon túi hàng kèm vòng tròn đếm số lượng nền vàng đồng `#C59B43` (chữ `#2A1E17` đậm).
+### 4.1. Topbar + Sticky Header Gọn Sạch
+- **Topbar (`#242220`, cao `84px`):**
+  - **Trái:** Logo tròn `logo_tramhuong_thanhhang.png` (`64×64px`) kèm cụm chữ thương hiệu **Trầm Hương Thanh Hằng** cho màn hình lớn.
+  - **Giữa:** Ô tìm kiếm sản phẩm dáng viên thuốc (`border-radius: 9999px`, nền `#35312E`, viền `#463F3A`, nút kính lúp tròn màu đỏ son `#CE160E`).
+  - **Phải:** Cụm địa chỉ showroom (`64 Cộng Hòa, Tân Bình / P. Tân Sơn Nhất, TP.HCM`) + cụm Hotline nổi bật kèm nút **Giỏ hàng WooCommerce** có badge tròn đếm số lượng nền vàng sen `#D4A843` (chữ đen đậm `#1B1918`).
+- **Navigation Bar (`#35312E`, cao `52px`, sticky khi cuộn):**
+  - Tinh gọn từ 8 mục dàn trải của web cũ xuống **4 mục điều hướng cốt lõi** + lối tắt giỏ hàng: `Trang chủ` – `Sản phẩm` (có bộ lọc nhanh theo nhóm hàng trầm hương) – `Về chúng tôi` – `Liên hệ`.
+  - Trạng thái mặc định chữ `#F7F4EF`; trạng thái đang chọn/hover chuyển sang vàng sáng `#F3D999` kèm thanh gạch chân `2px` màu đỏ son `#CE160E` (thay vì chữ đỏ sẫm trên nền xám khó đọc như web cũ).
 
-### 4.2. Thẻ Sản phẩm WooCommerce (Product Card)
-- Khung thẻ nền `#FFFFFF`, viền `1px solid #E6DDD2`, bo góc `1rem`, padding nội dung `16px`, đổ bóng nhẹ `card_rest` (nâng lên `card_hover` khi di chuột).
-- **Khung ảnh:** Tỷ lệ vuông `1:1`, bo góc trên `1rem`, nền chờ `#FAF6F0`, hiển thị ảnh thật của SKU trích xuất từ hệ thống.
-- **Thông tin định danh:** Dòng trên cùng gồm nhãn nhóm hàng màu `#635147` bên trái và mã SKU `SP-...` in bằng `ui-monospace` (`13px`, nền `#FAF6F0`, bo góc `0.5rem`, padding `2px 8px`) bên phải.
-- **Tên & Giá bán:** Tên sản phẩm giới hạn tối đa 2 dòng (`Plus Jakarta Sans` SemiBold `18px`, `#2A1E17`); giá bán định dạng `1.250.000 ₫` (`Manrope` Bold `18px`, `#5C3A21`) kèm dòng chú thích nhỏ `12px` màu `#635147` (*"Giá mô phỏng đồ án"*).
-- **Hành động:** Nút full-width `"Thêm vào giỏ"` cao `42px`, nền `#5C3A21` (hover `#482D19`), chữ trắng `#FFFFFF`, bo góc `0.5rem`.
+### 4.2. Hero Banner (Ảnh Showroom Thật + Khối Thông điệp Kem Vàng)
+- Giữ đúng bố cục đôi đặc trưng trên `tramhuongthanhhang.com` (`01_header_hero.png`):
+  - **Nửa trái (`7` cột):** Ảnh chụp không gian tủ gỗ trưng bày trầm hương thực tế tại showroom `64 Cộng Hòa` có lớp chuyển sắc mượt ở mép tiếp giáp.
+  - **Nửa phải (`5` cột, nền kem lụa ấm `#FAF5EC` viền chỉ vàng `#D4A843`):** Tiêu đề đỏ trầm **TRẦM HƯƠNG THANH HẰNG**, câu định vị *"Tinh hoa trầm Việt – Giá trị vượt thời gian"*, địa chỉ showroom, hotline và thẻ viên thuốc ghi rõ giờ mở cửa thật: **`Thứ 2 - Thứ 6: 9h - 18h | Thứ 7 - Chủ nhật: 9h - 17h`**, kèm nút CTA `#CE160E` cuộn thẳng tới khu vực Sản phẩm / Đăng ký tư vấn.
 
-### 4.3. Khung Nhúng Lead Form `<iframe>` trên Trang Liên hệ
-- Bố cục trang *Liên hệ* chia `12` cột trên Desktop:
-  - **Khối trái (`5` cột):** Thông tin cửa hàng `64 Cộng Hòa, Phường 4, Quận Tân Bình, TP.HCM`, Hotline `0824.656.747`, giờ mở cửa và cam kết tư vấn trầm hương tự nhiên.
-  - **Khối phải (`7` cột):** Thẻ chứa biểu mẫu nền `#FFFFFF`, viền `1px solid #E6DDD2`, bo góc `1rem`, padding `24px`.
-- **Cấu hình thẻ `<iframe>` nhúng trang Odoo `/lead-form-wp`:**
-  - Thuộc tính: `width="100%"`, `min-height: 560px`, `border: 0`, `loading="lazy"`, `title="Biểu mẫu đăng ký tư vấn Trầm Hương Thanh Hằng"`.
-  - Trang đích `/lead-form-wp` bên phía Odoo 18 ẩn toàn bộ Header/Footer mặc định của Odoo Website, dùng chung nền `#FFFFFF` / `#FAF6F0`, ô input viền `#E6DDD2` bo góc `0.5rem` và nút gửi `"Gửi yêu cầu tư vấn"` màu `#5C3A21` để người dùng cảm nhận như một biểu mẫu bản địa ngay trên WordPress.
+### 4.3. Thẻ Sản phẩm WooCommerce trên Nền Trầm (`Product Card`)
+- Kế thừa hình thức ảnh vuông `1:1` + đế thẻ tối `#1B1918` của web gốc (`02_featured_products.png`), nâng cấp trực tiếp cho luồng thương mại điện tử `A4.8`:
+  - **Ảnh sản phẩm:** Tỷ lệ `1:1` sắc nét, bo góc trên `0.75rem`, gắn huy hiệu nhỏ góc trên phải hiển thị mã `SP-...` bằng `ui-monospace` (nền `rgba(27,25,24,0.82)`, chữ vàng `#F3D999`, viền mảnh `#D4A843`).
+  - **Phần thông tin (`padding: 18px`):** Nhãn nhóm hàng màu `#CFC7BE` (`12px`), tên sản phẩm `Plus Jakarta Sans` SemiBold `17px` màu `#F7F4EF` (tối đa 2 dòng).
+  - **Giá giả định mô phỏng & Nút mua COD:** Thay cho chữ `"Liên hệ"` tĩnh của web cũ, hiển thị mức giá bán định dạng `1.xxx.000 ₫` bằng màu vàng sen `#F3D999` (`Manrope` Bold `18px`) kèm dòng chú thích rõ `12px` màu `#CFC7BE` (*"Giá giả định mô phỏng đồ án"*), phía dưới là nút `"Thêm vào giỏ"` nền đỏ son `#CE160E` (hover `#9F120B`, chữ `#FFFFFF`, bo góc `0.5rem`).
+
+### 4.4. Khối Giới thiệu Thương hiệu ("Về chúng tôi")
+- Bố cục `2` cột cân xứng (`6` cột nội dung bên trái trên nền tối họa tiết chìm nhẹ – `6` cột ảnh showroom bên phải, tham chiếu `03_about_brand.png`):
+  - Nhãn phụ `Giới thiệu về` (`#D4A843`), tiêu đề `TRẦM HƯƠNG THANH HẰNG` (`Plus Jakarta Sans` Bold, `#F7F4EF`), đoạn văn giới thiệu chuẩn xác về các dòng chuỗi hạt đeo tay, nhang trầm sạch, lư xông và trầm cảnh phong thủy màu `#CFC7BE` dễ đọc, kèm nút viền đỏ–vàng dẫn tới khu vực tư vấn.
+- **Lưu ý lược bỏ:** Loại bỏ hoàn toàn khối *"Tin tức nổi bật"* nằm ngay dưới phần Giới thiệu của web cũ để giữ mạch trải nghiệm tập trung thẳng từ *Câu chuyện thương hiệu -> Đăng ký tư vấn CRM*.
+
+### 4.5. Khối "Đăng Ký Tư Vấn Theo Yêu Cầu" (Nhúng `<iframe>` Odoo 18 Lead Form)
+- Giữ đúng tinh thần chiếc khung viền đỏ góc hoa văn Á Đông nổi bật trên nền tối mờ (`04_consult_footer.png`, `max-width: 980px`, căn giữa):
+  - Khung ngoài trên WordPress: nền `#1B1918` pha lớp phủ mờ, viền `1px solid rgba(206, 22, 14, 0.65)` kèm họa tiết góc mảnh màu `#CE160E` / `#D4A843`, tiêu đề căn giữa **`Đăng Ký Tư Vấn Theo Yêu Cầu`**.
+  - Bên trong nhúng `<iframe src="https://odoo.tramhuongthanhhang.me/lead-form-wp?utm_source=Website_WP&utm_medium=iframe_consult">` (`width: 100%`, `border: 0`, `min-height: 360px`).
+  - Trang `/lead-form-wp` trên Odoo 18 ẩn hoàn toàn Header/Footer mặc định và được style đồng bộ nền tối `#1B1918`:
+    - **Hàng 1 (`3` cột ngang trên Desktop):** `Họ và tên *`, `Số điện thoại *`, `Email *`.
+    - **Hàng 2 (`1–2` trường rộng):** Nhóm sản phẩm quan tâm (7 nhóm hàng trầm hương) + `Nội dung yêu cầu tư vấn` (ngân sách, mục đích quà biếu/thờ cúng/đeo phong thủy).
+    - **Ô nhập liệu:** Nền `rgba(255, 255, 255, 0.08)`, viền `1px solid #574E47` (focus chuyển viền `#D4A843`), chữ `#F7F4EF`, placeholder `#BFB6AC`, bo góc `0.5rem`, cao `48px`.
+    - **Nút gửi căn giữa:** **`ĐĂNG KÝ TƯ VẤN`** nền đỏ son `#CE160E` (hover `#9F120B`), viền mảnh trong màu vàng kim nhẹ, chữ trắng `#FFFFFF` đậm.
+
+### 4.6. Footer 3 Cột & Giờ Làm việc Thật
+- Nền xám than đậm `#1B1918` có đường phân cách trên `1px solid #35312E` (tham chiếu `04_consult_footer.png`):
+  - **Cột 1 — `THÔNG TIN LIÊN HỆ`:** Địa chỉ showroom `64 Cộng Hòa` (ghi đồng nhất theo hồ sơ hệ thống), số điện thoại liên hệ, website, và cụm **Giờ làm việc thật**:
+    - `Thứ 2 - Thứ 6: 9h - 18h`
+    - `Thứ 7 - Chủ nhật: 9h - 17h`
+  - **Cột 2 — Định danh trung tâm:** Logo + tiêu đề `CỬA HÀNG TRẦM HƯƠNG THANH HẰNG` màu `#F3D999` / `#CE160E`, đường kẻ trang trí mảnh và dòng bản quyền đồ án Nhóm 06 (`EC213.R12`).
+  - **Cột 3 — Danh mục 7 Nhóm hàng & Kênh kết nối:** Liệt kê gọn lối tắt nhóm sản phẩm trầm hương và liên kết Fanpage Facebook chính thức của cửa hàng (bỏ danh sách `Chính sách hỗ trợ` rỗng của web cũ).
