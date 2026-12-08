@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_1r686rn" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.41.0" modeler:executionPlatform="Camunda Cloud" modeler:executionPlatformVersion="8.8.0">
+  <bpmn:collaboration id="Collaboration_1v5bou2">
+    <bpmn:participant id="Participant_0b9byl0" name="QUY TRÌNH THU THẬP PHẢN HỒI VÀ CẢI THIỆN CHẤT LƯỢNG" processRef="Process_101opkh" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_101opkh" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_171vmmo">
+      <bpmn:lane id="Lane_1kxiv64" name="Học viên">
+        <bpmn:flowNodeRef>Event_1fk67y1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_18j2qh4</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_0ypjmva" name="Phòng giáo vụ">
+        <bpmn:flowNodeRef>Activity_1x89u9o</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1ju9wlk</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1cli4q7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_1t47cso</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_0lu8kx4" name="Phòng tư vấn tuyển sinh">
+        <bpmn:flowNodeRef>Activity_16bm9ow</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_0hcedgt</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_0nljr4f</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_0s5vun9" name="Phòng chuyên môn">
+        <bpmn:flowNodeRef>Activity_1phvb53</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1kihskk</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_06xh0t5" name="Ban giám đốc">
+        <bpmn:flowNodeRef>Activity_0e81ca6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Activity_1k16qiq</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_0sxwe8y</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:task id="Activity_1x89u9o" name="Quản lý danh sách học viên, lớp">
+      <bpmn:incoming>Flow_0ptkmuk</bpmn:incoming>
+      <bpmn:outgoing>Flow_08pu1j8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:startEvent id="Event_1fk67y1" name="Đến thời điểm khảo sát">
+      <bpmn:outgoing>Flow_03tu86n</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0ptkmuk</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Activity_18j2qh4" name="Nhận khảo sát và gửi phản hồi">
+      <bpmn:incoming>Flow_03tu86n</bpmn:incoming>
+      <bpmn:outgoing>Flow_10981lz</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_1ju9wlk" name="Xác định thời điểm khảo sát">
+      <bpmn:incoming>Flow_08pu1j8</bpmn:incoming>
+      <bpmn:outgoing>Flow_0z34vtw</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_1cli4q7" name="Theo dõi phản hồi và phối hợp các bên liên quan">
+      <bpmn:incoming>Flow_0z34vtw</bpmn:incoming>
+      <bpmn:incoming>Flow_10981lz</bpmn:incoming>
+      <bpmn:outgoing>Flow_0y2ywex</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_1t47cso" name="Phản hồi tiêu cực?">
+      <bpmn:incoming>Flow_0y2ywex</bpmn:incoming>
+      <bpmn:outgoing>Flow_0bpbx26</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0mcj6ju</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Activity_16bm9ow" name="Liên hệ lại với học viên có phản hồi tiêu cực">
+      <bpmn:incoming>Flow_0bpbx26</bpmn:incoming>
+      <bpmn:outgoing>Flow_0qfbsqh</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_0hcedgt" name="Trấn an, giải thích và đề xuất hướng giải quyết">
+      <bpmn:incoming>Flow_0qfbsqh</bpmn:incoming>
+      <bpmn:outgoing>Flow_1rewvvv</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_0nljr4f" name="Vấn đề phức tạp?">
+      <bpmn:incoming>Flow_1rewvvv</bpmn:incoming>
+      <bpmn:outgoing>Flow_1c9a5mz</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0qv68xb</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="Activity_1phvb53" name="Đưa ra phương án điều chỉnh chương trình giảng dạy">
+      <bpmn:incoming>Flow_10j71ni</bpmn:incoming>
+      <bpmn:outgoing>Flow_0npik4i</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_1kihskk" name="Phân tích kết quả chất lượng giảng dạy theo giáo viên, khóa học">
+      <bpmn:incoming>Flow_0qv68xb</bpmn:incoming>
+      <bpmn:outgoing>Flow_10j71ni</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_0e81ca6" name="Xem báo cáo">
+      <bpmn:incoming>Flow_0npik4i</bpmn:incoming>
+      <bpmn:outgoing>Flow_1auhmq8</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Activity_1k16qiq" name="Phê duyệt các đề xuất cái tiến">
+      <bpmn:incoming>Flow_1auhmq8</bpmn:incoming>
+      <bpmn:outgoing>Flow_0522zv7</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="Event_0sxwe8y" name="Hoàn tất quy trình">
+      <bpmn:incoming>Flow_0mcj6ju</bpmn:incoming>
+      <bpmn:incoming>Flow_1c9a5mz</bpmn:incoming>
+      <bpmn:incoming>Flow_0522zv7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0ptkmuk" sourceRef="Event_1fk67y1" targetRef="Activity_1x89u9o" />
+    <bpmn:sequenceFlow id="Flow_08pu1j8" sourceRef="Activity_1x89u9o" targetRef="Activity_1ju9wlk" />
+    <bpmn:sequenceFlow id="Flow_03tu86n" sourceRef="Event_1fk67y1" targetRef="Activity_18j2qh4" />
+    <bpmn:sequenceFlow id="Flow_10981lz" sourceRef="Activity_18j2qh4" targetRef="Activity_1cli4q7" />
+    <bpmn:sequenceFlow id="Flow_0z34vtw" sourceRef="Activity_1ju9wlk" targetRef="Activity_1cli4q7" />
+    <bpmn:sequenceFlow id="Flow_0y2ywex" sourceRef="Activity_1cli4q7" targetRef="Gateway_1t47cso" />
+    <bpmn:sequenceFlow id="Flow_0bpbx26" name="Có" sourceRef="Gateway_1t47cso" targetRef="Activity_16bm9ow" />
+    <bpmn:sequenceFlow id="Flow_0mcj6ju" name="Không" sourceRef="Gateway_1t47cso" targetRef="Event_0sxwe8y" />
+    <bpmn:sequenceFlow id="Flow_0qfbsqh" sourceRef="Activity_16bm9ow" targetRef="Activity_0hcedgt" />
+    <bpmn:sequenceFlow id="Flow_1rewvvv" sourceRef="Activity_0hcedgt" targetRef="Gateway_0nljr4f" />
+    <bpmn:sequenceFlow id="Flow_1c9a5mz" name="Không" sourceRef="Gateway_0nljr4f" targetRef="Event_0sxwe8y" />
+    <bpmn:sequenceFlow id="Flow_0qv68xb" name="Có" sourceRef="Gateway_0nljr4f" targetRef="Activity_1kihskk" />
+    <bpmn:sequenceFlow id="Flow_10j71ni" sourceRef="Activity_1kihskk" targetRef="Activity_1phvb53" />
+    <bpmn:sequenceFlow id="Flow_0npik4i" sourceRef="Activity_1phvb53" targetRef="Activity_0e81ca6" />
+    <bpmn:sequenceFlow id="Flow_1auhmq8" sourceRef="Activity_0e81ca6" targetRef="Activity_1k16qiq" />
+    <bpmn:sequenceFlow id="Flow_0522zv7" sourceRef="Activity_1k16qiq" targetRef="Event_0sxwe8y" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1v5bou2">
+      <bpmndi:BPMNShape id="Participant_0b9byl0_di" bpmnElement="Participant_0b9byl0" isHorizontal="true">
+        <dc:Bounds x="155" y="80" width="1120" height="680" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1kxiv64_di" bpmnElement="Lane_1kxiv64" isHorizontal="true">
+        <dc:Bounds x="185" y="80" width="1090" height="140" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0ypjmva_di" bpmnElement="Lane_0ypjmva" isHorizontal="true">
+        <dc:Bounds x="185" y="220" width="1090" height="140" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0lu8kx4_di" bpmnElement="Lane_0lu8kx4" isHorizontal="true">
+        <dc:Bounds x="185" y="360" width="1090" height="130" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0s5vun9_di" bpmnElement="Lane_0s5vun9" isHorizontal="true">
+        <dc:Bounds x="185" y="490" width="1090" height="130" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_06xh0t5_di" bpmnElement="Lane_06xh0t5" isHorizontal="true">
+        <dc:Bounds x="185" y="620" width="1090" height="140" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1x89u9o_di" bpmnElement="Activity_1x89u9o">
+        <dc:Bounds x="255" y="260" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1fk67y1_di" bpmnElement="Event_1fk67y1">
+        <dc:Bounds x="287" y="132" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="270" y="95" width="69" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_18j2qh4_di" bpmnElement="Activity_18j2qh4">
+        <dc:Bounds x="405" y="110" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1ju9wlk_di" bpmnElement="Activity_1ju9wlk">
+        <dc:Bounds x="405" y="260" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1cli4q7_di" bpmnElement="Activity_1cli4q7">
+        <dc:Bounds x="545" y="260" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1t47cso_di" bpmnElement="Gateway_1t47cso" isMarkerVisible="true">
+        <dc:Bounds x="700" y="275" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="693" y="246" width="65" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_16bm9ow_di" bpmnElement="Activity_16bm9ow">
+        <dc:Bounds x="675" y="380" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0hcedgt_di" bpmnElement="Activity_0hcedgt">
+        <dc:Bounds x="825" y="380" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0nljr4f_di" bpmnElement="Gateway_0nljr4f" isMarkerVisible="true">
+        <dc:Bounds x="970" y="395" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="951" y="371" width="87" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1phvb53_di" bpmnElement="Activity_1phvb53">
+        <dc:Bounds x="675" y="520" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1kihskk_di" bpmnElement="Activity_1kihskk">
+        <dc:Bounds x="825" y="520" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0e81ca6_di" bpmnElement="Activity_0e81ca6">
+        <dc:Bounds x="675" y="660" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1k16qiq_di" bpmnElement="Activity_1k16qiq">
+        <dc:Bounds x="835" y="660" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0sxwe8y_di" bpmnElement="Event_0sxwe8y">
+        <dc:Bounds x="1132" y="682" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1106" y="725" width="88" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0ptkmuk_di" bpmnElement="Flow_0ptkmuk">
+        <di:waypoint x="305" y="168" />
+        <di:waypoint x="305" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_08pu1j8_di" bpmnElement="Flow_08pu1j8">
+        <di:waypoint x="355" y="300" />
+        <di:waypoint x="405" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_03tu86n_di" bpmnElement="Flow_03tu86n">
+        <di:waypoint x="323" y="150" />
+        <di:waypoint x="405" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10981lz_di" bpmnElement="Flow_10981lz">
+        <di:waypoint x="505" y="150" />
+        <di:waypoint x="595" y="150" />
+        <di:waypoint x="595" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0z34vtw_di" bpmnElement="Flow_0z34vtw">
+        <di:waypoint x="505" y="300" />
+        <di:waypoint x="545" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0y2ywex_di" bpmnElement="Flow_0y2ywex">
+        <di:waypoint x="645" y="300" />
+        <di:waypoint x="700" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0bpbx26_di" bpmnElement="Flow_0bpbx26">
+        <di:waypoint x="725" y="325" />
+        <di:waypoint x="725" y="380" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="733" y="343" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0mcj6ju_di" bpmnElement="Flow_0mcj6ju">
+        <di:waypoint x="750" y="300" />
+        <di:waypoint x="1150" y="300" />
+        <di:waypoint x="1150" y="682" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="934" y="282" width="33" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0qfbsqh_di" bpmnElement="Flow_0qfbsqh">
+        <di:waypoint x="775" y="420" />
+        <di:waypoint x="825" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1rewvvv_di" bpmnElement="Flow_1rewvvv">
+        <di:waypoint x="925" y="420" />
+        <di:waypoint x="970" y="420" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1c9a5mz_di" bpmnElement="Flow_1c9a5mz">
+        <di:waypoint x="1020" y="420" />
+        <di:waypoint x="1150" y="420" />
+        <di:waypoint x="1150" y="682" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1069" y="402" width="33" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0qv68xb_di" bpmnElement="Flow_0qv68xb">
+        <di:waypoint x="995" y="445" />
+        <di:waypoint x="995" y="560" />
+        <di:waypoint x="925" y="560" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1003" y="463" width="15" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10j71ni_di" bpmnElement="Flow_10j71ni">
+        <di:waypoint x="825" y="560" />
+        <di:waypoint x="775" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0npik4i_di" bpmnElement="Flow_0npik4i">
+        <di:waypoint x="725" y="600" />
+        <di:waypoint x="725" y="660" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1auhmq8_di" bpmnElement="Flow_1auhmq8">
+        <di:waypoint x="775" y="700" />
+        <di:waypoint x="835" y="700" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0522zv7_di" bpmnElement="Flow_0522zv7">
+        <di:waypoint x="935" y="700" />
+        <di:waypoint x="1132" y="700" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

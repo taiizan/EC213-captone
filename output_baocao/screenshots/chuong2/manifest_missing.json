@@ -1,0 +1,168 @@
+{
+  "captured_at": "2026-12-08T03:06:01.486149+00:00",
+  "total_new_screenshots": 18,
+  "db_fingerprint_unchanged": true,
+  "screenshots": [
+    {
+      "file": "s03_win_run_cmd.png",
+      "size": 65643,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s01_docker_homepage.png",
+      "url": "https://www.docker.com/products/docker-desktop/",
+      "size": 152466,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s02_docker_desktop_ui.png",
+      "url": "https://hub.docker.com/_/odoo",
+      "size": 101360,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s04_odoo_db_setup.png",
+      "url": "https://odoo.tramhuongthanhhang.me/web/database/manager",
+      "size": 31452,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s21_google_app_password_guide.png",
+      "url": "https://support.google.com/accounts/answer/185833?hl=vi",
+      "size": 166263,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s08_companies_list.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-base.action_res_company_form?view_type=list",
+      "size": 23649,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s09_company_currency_dropdown.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/companies/1",
+      "size": 69041,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s10_activate_dev_mode.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/settings",
+      "size": 89590,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s12_user_new_form.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-base.action_res_users/new",
+      "size": 50768,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s14_user_employee_link.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-base.action_res_users/8",
+      "size": 52499,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s16_department_new_form.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-hr.hr_department_kanban_action/new",
+      "size": 34622,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s17_employee_assign_dept.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-hr.open_view_employee_list_my/1",
+      "size": 95881,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s22_odoo_custom_email_servers.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/settings",
+      "size": 70971,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s23_outgoing_mail_server_form.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-base.action_ir_mail_server_list/1",
+      "size": 59352,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s26_sales_team_form.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-sales_team.crm_team_action_config/1",
+      "size": 62894,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s27_crm_sales_teams_cards.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-sales_team.crm_team_action_sales",
+      "size": 42748,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s28_edit_stage_modal.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/crm",
+      "size": 75274,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "s30_crm_leads_menu.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-crm.crm_lead_all_leads",
+      "size": 66516,
+      "dim": [
+        1440,
+        900
+      ]
+    }
+  ]
+}

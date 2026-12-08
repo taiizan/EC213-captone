@@ -1,0 +1,107 @@
+{
+  "captured_at": "2026-12-08T00:41:15.438144+00:00",
+  "viewport": "1520x920",
+  "mutating_rpc_blocked": [],
+  "total_screenshots": 8,
+  "screenshots": [
+    {
+      "file": "01_crm_bar_stage_team.png",
+      "facets": [
+        "Opportunities",
+        "Active",
+        "Stage > Sales Team"
+      ],
+      "size_bytes": 54234,
+      "dim": [
+        1520,
+        920
+      ]
+    },
+    {
+      "file": "02_crm_pie_sales_team.png",
+      "facets": [
+        "Opportunities",
+        "Active or Inactive",
+        "Sales Team"
+      ],
+      "size_bytes": 46820,
+      "dim": [
+        1520,
+        920
+      ]
+    },
+    {
+      "file": "03_crm_line_expected_closing_month.png",
+      "facets": [
+        "Opportunities",
+        "Active or Inactive",
+        "Expected Closing: Month"
+      ],
+      "size_bytes": 52294,
+      "dim": [
+        1520,
+        920
+      ]
+    },
+    {
+      "file": "04_crm_bar_utm_source.png",
+      "facets": [
+        "Opportunities",
+        "Active or Inactive",
+        "Source"
+      ],
+      "size_bytes": 35187,
+      "dim": [
+        1520,
+        920
+      ]
+    },
+    {
+      "file": "05_crm_pie_lost_reasons.png",
+      "facets": [
+        "Lost",
+        "Lost Reason"
+      ],
+      "size_bytes": 52738,
+      "dim": [
+        1520,
+        920
+      ]
+    },
+    {
+      "file": "06_crm_pivot_team_stage.png",
+      "facets": [
+        "Opportunities",
+        "Active",
+        "Sales Team > Salesperson"
+      ],
+      "size_bytes": 70205,
+      "dim": [
+        1520,
+        920
+      ]
+    },
+    {
+      "file": "07_sales_bar_team_status.png",
+      "facets": [
+        "Sales Team > Status"
+      ],
+      "size_bytes": 46509,
+      "dim": [
+        1520,
+        920
+      ]
+    },
+    {
+      "file": "08_sales_pivot_team_customer.png",
+      "facets": [
+        "Sales Team > Customer"
+      ],
+      "size_bytes": 62140,
+      "dim": [
+        1520,
+        920
+      ]
+    }
+  ]
+}

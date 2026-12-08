@@ -1,0 +1,40 @@
+THÔNG TIN NHÓM THỰC HIỆN ĐỒ ÁN CRM
+- Trường Đại học Công nghệ Thông tin – ĐHQG TP.HCM (UIT)
+- Môn học Quản trị Quan hệ Khách hàng và Nhà cung cấp (CRM)
+- Lớp EC213.R12  GVHD ThS. Văn Đức Sơn Hà
+- Nhóm Nhóm 06
+- Đề tài Triển khai Hệ thống CRM trên nền tảng Odoo 18 Community cho Trầm Hương Thanh Hằng
+
+DANH SÁCH 4 THÀNH VIÊN & PHÂN CÔNG
+
+1. La Vi Nhân Tài (Nhóm trưởng / Admin)
+   - MSSV 24521546
+   - Email UIT  Odoo 24521546@gm.uit.edu.vn (uid = 2)
+   - Phòng ban Odoo Ban Quản lí & Điều hành
+   - Quy trình cá nhân (A4.3.2 & A4.4) Tiếp nhận, chấm điểm & phân loại Lead đa kênh (Web  FB  Zalo)
+   - Model API cá nhân (A4.7) crm.lead (Đã hoàn thành)
+   - Mảng nhóm phụ trách Hạ tầng DockerTunnel, A4.2, WordPressWooCommerce & Webhook (A4.8), Tài liệu API nhóm (A4.7), tổng hợp báo cáo.
+
+2. Nguyễn Chí Hiếu
+   - MSSV 24520499
+   - Email UIT  Odoo 24520499@gm.uit.edu.vn (uid = 8)
+   - Phòng ban Odoo Phòng Marketing
+   - Quy trình cá nhân (A4.3.2 & A4.4) Tư vấn, lập báo giá & đàm phán đơn sỉ B2B
+   - Model API cá nhân (A4.7) product.template (bổ sung tách riêng khỏi crm.lead)
+   - Mảng nhóm phụ trách Sơ đồ BPMN liên phòng ban nhóm (A4.3.1), phối hợp lập trình Module chức năng (A4.9.1).
+
+3. Chu Huỳnh Khánh An
+   - MSSV 24520038
+   - Email UIT  Odoo 24520038@gm.uit.edu.vn (uid = 6)
+   - Phòng ban Odoo Phòng Chăm sóc khách hàng
+   - Quy trình cá nhân (A4.3.2 & A4.4) Chăm sóc khách hàng VIP & Bán thêm  Bán chéo (Upsell)
+   - Model API cá nhân (A4.7) res.partner (Đã chạy, cần bổ sung Hình 4 & bước unlink vào báo cáo)
+   - Mảng nhóm phụ trách Viết Case Study CRM (A4.1), rà soát & phân tích Báo cáo quản trị (A4.6).
+
+4. Ngụy Trọng Phúc
+   - MSSV 24521383
+   - Email UIT  Odoo 24521383@gm.uit.edu.vn (uid = 7)
+   - Phòng ban Odoo Phòng Kinh Doanh
+   - Quy trình cá nhân (A4.3.2 & A4.4) Xử lý khiếu nại, bảo hành & tái kích hoạt khách cũ (Lost Deals)
+   - Model API cá nhân (A4.7) sale.order (Đã hoàn thành, đã dọn sạch dữ liệu test)
+   - Mảng nhóm phụ trách Tính toán ABCCLV (A4.5), lập trình Module báo cáo (A4.9.2), Đề xuất khác biệt (A4.10).

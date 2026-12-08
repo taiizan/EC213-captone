@@ -1,0 +1,396 @@
+{
+  "audited_at": "2026-12-08T00:30:42.081007+00:00",
+  "mode": "STRICT_READ_ONLY",
+  "crm_summary": {
+    "total_opportunities": 21,
+    "active_opportunities": 18,
+    "lost_opportunities": 3,
+    "total_expected_revenue_all": 184510000.0,
+    "total_expected_revenue_active": 124030000.0,
+    "total_expected_revenue_lost": 60480000.0,
+    "by_stage_active": [
+      {
+        "stage": "Mới tiếp nhận",
+        "is_won": false,
+        "count": 3,
+        "expected_revenue": 15280000.0,
+        "share_pct": 12.3
+      },
+      {
+        "stage": "Đang tư vấn",
+        "is_won": false,
+        "count": 5,
+        "expected_revenue": 36780000.0,
+        "share_pct": 29.7
+      },
+      {
+        "stage": "Đã gửi báo giá",
+        "is_won": false,
+        "count": 3,
+        "expected_revenue": 23780000.0,
+        "share_pct": 19.2
+      },
+      {
+        "stage": "Thương lượng",
+        "is_won": false,
+        "count": 2,
+        "expected_revenue": 16900000.0,
+        "share_pct": 13.6
+      },
+      {
+        "stage": "Chốt đơn",
+        "is_won": true,
+        "count": 5,
+        "expected_revenue": 31290000.0,
+        "share_pct": 25.2
+      }
+    ],
+    "by_stage_all": [
+      {
+        "stage": "Mới tiếp nhận",
+        "is_won": false,
+        "count": 5,
+        "expected_revenue": 30760000.0,
+        "share_pct": 16.7
+      },
+      {
+        "stage": "Đang tư vấn",
+        "is_won": false,
+        "count": 6,
+        "expected_revenue": 81780000.0,
+        "share_pct": 44.3
+      },
+      {
+        "stage": "Đã gửi báo giá",
+        "is_won": false,
+        "count": 3,
+        "expected_revenue": 23780000.0,
+        "share_pct": 12.9
+      },
+      {
+        "stage": "Thương lượng",
+        "is_won": false,
+        "count": 2,
+        "expected_revenue": 16900000.0,
+        "share_pct": 9.2
+      },
+      {
+        "stage": "Chốt đơn",
+        "is_won": true,
+        "count": 5,
+        "expected_revenue": 31290000.0,
+        "share_pct": 17.0
+      }
+    ],
+    "by_team": [
+      {
+        "total_count": 8,
+        "active_count": 6,
+        "won_count": 2,
+        "lost_count": 2,
+        "total_expected_revenue": 132750000.0,
+        "active_expected_revenue": 72750000.0,
+        "won_expected_revenue": 23850000.0,
+        "team": "Đội Kinh Doanh Sỉ & B2B",
+        "share_pct": 71.9
+      },
+      {
+        "total_count": 13,
+        "active_count": 12,
+        "won_count": 3,
+        "lost_count": 1,
+        "total_expected_revenue": 51760000.0,
+        "active_expected_revenue": 51280000.0,
+        "won_expected_revenue": 7440000.0,
+        "team": "Đội Tư Vấn Khách Lẻ & VIP",
+        "share_pct": 28.1
+      }
+    ],
+    "by_salesperson": [
+      {
+        "salesperson": "Ngụy Trọng Phúc",
+        "total_count": 9,
+        "active_count": 6,
+        "won_count": 4,
+        "lost_count": 3,
+        "total_expected_revenue": 115130000.0
+      },
+      {
+        "salesperson": "Nguyễn Chí Hiếu",
+        "total_count": 7,
+        "active_count": 7,
+        "won_count": 0,
+        "lost_count": 0,
+        "total_expected_revenue": 51430000.0
+      },
+      {
+        "salesperson": "Chu Huỳnh Khánh An",
+        "total_count": 5,
+        "active_count": 5,
+        "won_count": 1,
+        "lost_count": 0,
+        "total_expected_revenue": 17950000.0
+      }
+    ],
+    "by_expected_closing_month": [
+      {
+        "month": "2026-10",
+        "count": 1,
+        "expected_revenue": 6000000.0
+      },
+      {
+        "month": "2026-11",
+        "count": 6,
+        "expected_revenue": 70180000.0
+      },
+      {
+        "month": "2026-12",
+        "count": 6,
+        "expected_revenue": 66200000.0
+      },
+      {
+        "month": "2027-01",
+        "count": 3,
+        "expected_revenue": 24180000.0
+      },
+      {
+        "month": "Chưa đặt hạn",
+        "count": 5,
+        "expected_revenue": 17950000.0
+      }
+    ],
+    "by_utm_source": [
+      {
+        "source": "Trực tiếp / Chưa gắn UTM",
+        "count": 14,
+        "expected_revenue": 133080000.0,
+        "share_pct": 72.1
+      },
+      {
+        "source": "Email Marketing",
+        "count": 1,
+        "expected_revenue": 18000000.0,
+        "share_pct": 9.8
+      },
+      {
+        "source": "Facebook Ads",
+        "count": 2,
+        "expected_revenue": 12700000.0,
+        "share_pct": 6.9
+      },
+      {
+        "source": "Google Search",
+        "count": 1,
+        "expected_revenue": 12500000.0,
+        "share_pct": 6.8
+      },
+      {
+        "source": "Website Form",
+        "count": 1,
+        "expected_revenue": 6000000.0,
+        "share_pct": 3.3
+      },
+      {
+        "source": "TikTok / Zalo",
+        "count": 1,
+        "expected_revenue": 1380000.0,
+        "share_pct": 0.7
+      },
+      {
+        "source": "Zalo OA",
+        "count": 1,
+        "expected_revenue": 850000.0,
+        "share_pct": 0.5
+      }
+    ],
+    "by_lost_reason": [
+      {
+        "reason": "Giá cao / Vượt ngân sách",
+        "count": 1,
+        "expected_revenue": 45000000.0,
+        "leads": [
+          "[CH-014] Đơn sỉ Nụ trầm xuất khẩu - Công ty CP TM Á Đông"
+        ]
+      },
+      {
+        "reason": "Không đủ số lượng hàng sỉ / Thời gian giao lâu",
+        "count": 1,
+        "expected_revenue": 15000000.0,
+        "leads": [
+          "[CH-015] Đặt gấp 30 hộp quà Trầm Hương - Spa Thiền Việt"
+        ]
+      },
+      {
+        "reason": "Khách chọn đối thủ",
+        "count": 1,
+        "expected_revenue": 480000.0,
+        "leads": [
+          "[CH-016] Hỏi mua trầm hút thuốc lẻ - Võ Thanh Thảo"
+        ]
+      }
+    ]
+  },
+  "sales_summary": {
+    "total_documents": 7,
+    "total_amount_all": 109582000.0,
+    "confirmed_count": 4,
+    "confirmed_amount_total": 32835000.0,
+    "confirmed_amount_untaxed": 29850000.0,
+    "pending_count": 3,
+    "pending_amount_total": 76747000.0,
+    "by_state": [
+      {
+        "state": "draft",
+        "count": 2,
+        "amount_total": 63140000.0,
+        "amount_untaxed": 57400000.0
+      },
+      {
+        "state": "sale",
+        "count": 4,
+        "amount_total": 32835000.0,
+        "amount_untaxed": 29850000.0
+      },
+      {
+        "state": "sent",
+        "count": 1,
+        "amount_total": 13607000.0,
+        "amount_untaxed": 12370000.0
+      }
+    ],
+    "by_team": [
+      {
+        "team": "Đội Kinh Doanh Sỉ & B2B",
+        "count": 4,
+        "amount_total": 89342000.0,
+        "confirmed_count": 2,
+        "confirmed_total": 26235000.0
+      },
+      {
+        "team": "Đội Tư Vấn Khách Lẻ & VIP",
+        "count": 3,
+        "amount_total": 20240000.0,
+        "confirmed_count": 2,
+        "confirmed_total": 6600000.0
+      }
+    ],
+    "by_customer": [
+      {
+        "customer": "Công ty CP Thương Mại Á Đông",
+        "team": "Đội Kinh Doanh Sỉ & B2B",
+        "orders": 1,
+        "state": "draft",
+        "amount_total": 49500000.0
+      },
+      {
+        "customer": "Hệ thống Spa Thiền Việt",
+        "team": "Đội Kinh Doanh Sỉ & B2B",
+        "orders": 1,
+        "state": "sale",
+        "amount_total": 19635000.0
+      },
+      {
+        "customer": "Bùi Tấn Phát",
+        "team": "Đội Tư Vấn Khách Lẻ & VIP",
+        "orders": 1,
+        "state": "draft",
+        "amount_total": 13640000.0
+      },
+      {
+        "customer": "Cửa hàng Phong Thủy Minh Tâm",
+        "team": "Đội Kinh Doanh Sỉ & B2B",
+        "orders": 1,
+        "state": "sent",
+        "amount_total": 13607000.0
+      },
+      {
+        "customer": "Nguyễn Minh Anh",
+        "team": "Đội Kinh Doanh Sỉ & B2B",
+        "orders": 1,
+        "state": "sale",
+        "amount_total": 6600000.0
+      },
+      {
+        "customer": "Võ Minh Khang",
+        "team": "Đội Tư Vấn Khách Lẻ & VIP",
+        "orders": 1,
+        "state": "sale",
+        "amount_total": 4510000.0
+      },
+      {
+        "customer": "Đỗ Hoàng Yến",
+        "team": "Đội Tư Vấn Khách Lẻ & VIP",
+        "orders": 1,
+        "state": "sale",
+        "amount_total": 2090000.0
+      }
+    ],
+    "by_category": [
+      {
+        "category": "TH - Nhang - Trầm",
+        "qty": 475.0,
+        "price_total": 59895000.0
+      },
+      {
+        "category": "TH - Chuỗi - Trầm",
+        "qty": 10.0,
+        "price_total": 16555000.0
+      },
+      {
+        "category": "TH - Lư xông - Điện",
+        "qty": 20.0,
+        "price_total": 15180000.0
+      },
+      {
+        "category": "TH - Chuỗi - Gỗ sưa",
+        "qty": 8.0,
+        "price_total": 7832000.0
+      },
+      {
+        "category": "TH - Tượng - Gỗ trầm",
+        "qty": 1.0,
+        "price_total": 4950000.0
+      },
+      {
+        "category": "TH - Cây cảnh - Cảnh gỗ trầm",
+        "qty": 1.0,
+        "price_total": 3850000.0
+      },
+      {
+        "category": "TH - Lư xông - Gốm",
+        "qty": 5.0,
+        "price_total": 1320000.0
+      }
+    ]
+  },
+  "db_fingerprint": {
+    "product.template": {
+      "count": 36,
+      "max_write_date": "2026-12-01 16:17:46"
+    },
+    "res.partner": {
+      "count": 32,
+      "max_write_date": "2026-12-07 16:31:48"
+    },
+    "crm.lead": {
+      "count": 21,
+      "max_write_date": "2026-12-01 16:28:03"
+    },
+    "sale.order": {
+      "count": 7,
+      "max_write_date": "2026-12-01 14:24:12"
+    },
+    "res.users": {
+      "count": 8,
+      "max_write_date": "2026-12-07 16:31:48"
+    },
+    "hr.department": {
+      "count": 6,
+      "max_write_date": "2026-11-30 07:05:42"
+    },
+    "ir.mail_server": {
+      "count": 1,
+      "max_write_date": "2026-11-30 07:11:57"
+    }
+  }
+}

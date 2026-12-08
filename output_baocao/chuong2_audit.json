@@ -1,0 +1,522 @@
+{
+  "audited_at": "2026-12-07T16:32:31.930652+00:00",
+  "mode": "STRICT_READ_ONLY",
+  "server": {
+    "https_url": "https://odoo.tramhuongthanhhang.me",
+    "database": "crm_thanhhang",
+    "server_version": "18.0-20261124",
+    "protocol_version": 1,
+    "system_parameters": {
+      "crm.pls_fields": "phone_state,email_state",
+      "web.base.url": "https://odoo.tramhuongthanhhang.me",
+      "web.base.url.freeze": "True"
+    },
+    "installed_apps": [
+      "sale_management",
+      "account",
+      "crm",
+      "website",
+      "hr",
+      "mail",
+      "contacts",
+      "calendar",
+      "hr_skills"
+    ],
+    "infrastructure": {
+      "docker_containers": [
+        {
+          "name": "odoo_crm_web",
+          "image": "odoo:18.0",
+          "status": "Up 2 hours",
+          "ports": "0.0.0.0:8069->8069/tcp, [::]:8069->8069/tcp"
+        },
+        {
+          "name": "odoo_crm_db",
+          "image": "postgres:16",
+          "status": "Up 2 hours",
+          "ports": "5432/tcp"
+        }
+      ],
+      "cloudflared_service": "Running"
+    }
+  },
+  "company_and_layout": {
+    "id": 1,
+    "name": "Trầm Hương Thanh Hằng",
+    "street": "64 Cộng Hòa, Phường 4, Quận Tân Bình, TP. Hồ Chí Minh",
+    "city": "TPHCM",
+    "phone": "0824656747",
+    "email": "24521546@gm.uit.edu.vn",
+    "vat": "0305198548-001",
+    "currency_id": [
+      23,
+      "VND"
+    ],
+    "external_report_layout_id": [
+      203,
+      "external_layout_bold"
+    ],
+    "paperformat_id": [
+      1,
+      "A4"
+    ],
+    "primary_color": "#5c3a21",
+    "secondary_color": "#c59b43",
+    "font": "Roboto",
+    "report_header": "<div data-oe-version=\"1.2\">Trầm hương thuần khiết – Vượng khí bình an</div>",
+    "report_footer": "<p data-oe-version=\"1.2\">Hotline: 0824.656.747 | Email: 24521546@gm.uit.edu.vn | MST: 0305198548-001</p>",
+    "has_logo": true
+  },
+  "i18n_and_currency": {
+    "active_currencies": [
+      {
+        "id": 1,
+        "name": "USD",
+        "symbol": "$",
+        "position": "before"
+      },
+      {
+        "id": 23,
+        "name": "VND",
+        "symbol": "₫",
+        "position": "after"
+      }
+    ],
+    "active_languages": [
+      {
+        "id": 1,
+        "name": "English (US)",
+        "code": "en_US",
+        "iso_code": "en"
+      },
+      {
+        "id": 90,
+        "name": "Vietnamese / Tiếng Việt",
+        "code": "vi_VN",
+        "iso_code": "vi"
+      }
+    ]
+  },
+  "users_departments_rbac": {
+    "internal_users_count": 4,
+    "users": [
+      {
+        "id": 2,
+        "name": "La Vi Nhân Tài",
+        "login": "24521546@gm.uit.edu.vn",
+        "tz": "Asia/Ho_Chi_Minh",
+        "active": true,
+        "has_custom_avatar": true,
+        "group_count": 25,
+        "rbac_highlights": [
+          "Administration / Access Rights",
+          "Administration / Settings",
+          "Employees / Administrator",
+          "Employees / Officer: Manage all employees",
+          "Extra Rights / Contact Creation",
+          "Invoicing / Administrator",
+          "Invoicing / Invoicing",
+          "Sales / Administrator",
+          "Sales / User: All Documents",
+          "Sales / User: Own Documents Only",
+          "Technical / Show Lead Menu"
+        ]
+      },
+      {
+        "id": 6,
+        "name": "Chu Huỳnh Khánh An",
+        "login": "24520038@gm.uit.edu.vn",
+        "tz": "Asia/Ho_Chi_Minh",
+        "active": true,
+        "has_custom_avatar": true,
+        "group_count": 13,
+        "rbac_highlights": [
+          "Extra Rights / Contact Creation",
+          "Invoicing / Invoicing",
+          "Sales / Administrator",
+          "Sales / User: All Documents",
+          "Sales / User: Own Documents Only",
+          "Technical / Show Lead Menu"
+        ]
+      },
+      {
+        "id": 7,
+        "name": "Ngụy Trọng Phúc",
+        "login": "24521383@gm.uit.edu.vn",
+        "tz": "Asia/Ho_Chi_Minh",
+        "active": true,
+        "has_custom_avatar": true,
+        "group_count": 10,
+        "rbac_highlights": [
+          "Extra Rights / Contact Creation",
+          "Sales / User: All Documents",
+          "Sales / User: Own Documents Only",
+          "Technical / Show Lead Menu"
+        ]
+      },
+      {
+        "id": 8,
+        "name": "Nguyễn Chí Hiếu",
+        "login": "24520499@gm.uit.edu.vn",
+        "tz": "Asia/Ho_Chi_Minh",
+        "active": true,
+        "has_custom_avatar": true,
+        "group_count": 10,
+        "rbac_highlights": [
+          "Extra Rights / Contact Creation",
+          "Sales / User: All Documents",
+          "Sales / User: Own Documents Only",
+          "Technical / Show Lead Menu"
+        ]
+      }
+    ],
+    "departments_count": 6,
+    "departments": [
+      {
+        "id": 1,
+        "name": "Ban Quản lí & Điều hành",
+        "manager_id": false,
+        "total_employee": 1
+      },
+      {
+        "id": 3,
+        "name": "Phòng Chăm sóc khách hàng",
+        "manager_id": false,
+        "total_employee": 1
+      },
+      {
+        "id": 4,
+        "name": "Bộ phận Kho vận",
+        "manager_id": false,
+        "total_employee": 0
+      },
+      {
+        "id": 5,
+        "name": "Phòng Kế toán",
+        "manager_id": false,
+        "total_employee": 0
+      },
+      {
+        "id": 6,
+        "name": "Phòng Marketing",
+        "manager_id": false,
+        "total_employee": 1
+      },
+      {
+        "id": 7,
+        "name": "Phòng Kinh Doanh",
+        "manager_id": false,
+        "total_employee": 1
+      }
+    ],
+    "employees_count": 4,
+    "employees": [
+      {
+        "id": 1,
+        "name": "La Vi Nhân Tài",
+        "work_email": "24521546@gm.uit.edu.vn",
+        "department_id": [
+          1,
+          "Ban Quản lí & Điều hành"
+        ],
+        "job_title": "Ban Quản lí & Điều hành",
+        "user_id": [
+          2,
+          "La Vi Nhân Tài"
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Chu Huỳnh Khánh An",
+        "work_email": "24520038@gm.uit.edu.vn",
+        "department_id": [
+          3,
+          "Phòng Chăm sóc khách hàng"
+        ],
+        "job_title": "Phòng Chăm sóc khách hàng",
+        "user_id": [
+          6,
+          "Chu Huỳnh Khánh An"
+        ]
+      },
+      {
+        "id": 5,
+        "name": "Ngụy Trọng Phúc",
+        "work_email": "24521383@gm.uit.edu.vn",
+        "department_id": [
+          7,
+          "Phòng Kinh Doanh"
+        ],
+        "job_title": "Phòng Kinh Doanh",
+        "user_id": [
+          7,
+          "Ngụy Trọng Phúc"
+        ]
+      },
+      {
+        "id": 6,
+        "name": "Nguyễn Chí Hiếu",
+        "work_email": "24520499@gm.uit.edu.vn",
+        "department_id": [
+          6,
+          "Phòng Marketing"
+        ],
+        "job_title": "Phòng Marketing",
+        "user_id": [
+          8,
+          "Nguyễn Chí Hiếu"
+        ]
+      }
+    ]
+  },
+  "smtp": [
+    {
+      "id": 1,
+      "name": "Gmail SMTP - Trầm Hương Thanh Hằng",
+      "smtp_host": "smtp.gmail.com",
+      "smtp_port": 465,
+      "smtp_encryption": "ssl",
+      "smtp_authentication": "login",
+      "smtp_user": "24521546@gm.uit.edu.vn",
+      "active": true
+    }
+  ],
+  "crm_config": {
+    "use_leads_enabled": true,
+    "sales_teams_count": 2,
+    "sales_teams": [
+      {
+        "id": 1,
+        "name": "Đội Kinh Doanh Sỉ & B2B",
+        "user_id": [
+          7,
+          "Ngụy Trọng Phúc"
+        ],
+        "member_ids": [
+          2,
+          7
+        ],
+        "use_leads": true,
+        "use_opportunities": true,
+        "alias_name": "info"
+      },
+      {
+        "id": 4,
+        "name": "Đội Tư Vấn Khách Lẻ & VIP",
+        "user_id": [
+          6,
+          "Chu Huỳnh Khánh An"
+        ],
+        "member_ids": [
+          6,
+          8
+        ],
+        "use_leads": true,
+        "use_opportunities": true,
+        "alias_name": false
+      }
+    ],
+    "pipeline_stages_count": 5,
+    "pipeline_stages": [
+      {
+        "id": 1,
+        "name": "Mới tiếp nhận",
+        "sequence": 0,
+        "is_won": false,
+        "team_id": false
+      },
+      {
+        "id": 2,
+        "name": "Đang tư vấn",
+        "sequence": 1,
+        "is_won": false,
+        "team_id": false
+      },
+      {
+        "id": 3,
+        "name": "Đã gửi báo giá",
+        "sequence": 2,
+        "is_won": false,
+        "team_id": false
+      },
+      {
+        "id": 5,
+        "name": "Thương lượng",
+        "sequence": 3,
+        "is_won": false,
+        "team_id": false
+      },
+      {
+        "id": 4,
+        "name": "Chốt đơn",
+        "sequence": 4,
+        "is_won": true,
+        "team_id": false
+      }
+    ],
+    "lost_reasons_count": 7,
+    "lost_reasons": [
+      {
+        "id": 1,
+        "name": "Too expensive",
+        "active": true,
+        "leads_count": 0
+      },
+      {
+        "id": 2,
+        "name": "We don't have people/skills",
+        "active": true,
+        "leads_count": 0
+      },
+      {
+        "id": 3,
+        "name": "Not enough stock",
+        "active": true,
+        "leads_count": 0
+      },
+      {
+        "id": 4,
+        "name": "Giá cao / Vượt ngân sách",
+        "active": true,
+        "leads_count": 1
+      },
+      {
+        "id": 5,
+        "name": "Không đủ số lượng hàng sỉ / Thời gian giao lâu",
+        "active": true,
+        "leads_count": 1
+      },
+      {
+        "id": 6,
+        "name": "Khách hàng thay đổi nhu cầu.",
+        "active": true,
+        "leads_count": 0
+      },
+      {
+        "id": 7,
+        "name": "Khách chọn đối thủ",
+        "active": true,
+        "leads_count": 1
+      }
+    ]
+  },
+  "master_and_transactional_data": {
+    "products": {
+      "total_skus": 36,
+      "priced_skus_simulated": 13,
+      "with_image_count": 12,
+      "th_categories_count": 11,
+      "th_categories": [
+        "TH - Chuỗi - Gỗ sưa",
+        "TH - Chuỗi - Gỗ tử đàn",
+        "TH - Chuỗi - Trầm",
+        "TH - Cây cảnh - Cảnh gỗ trầm",
+        "TH - Lư xông - Gốm",
+        "TH - Lư xông - Hợp kim",
+        "TH - Lư xông - Điện",
+        "TH - Nhang - Trầm",
+        "TH - Nhang - Đàn hương",
+        "TH - Trầm hút thuốc",
+        "TH - Tượng - Gỗ trầm"
+      ],
+      "uoms_used": [
+        "Chuỗi",
+        "Cái",
+        "Gói",
+        "Hộp",
+        "Món",
+        "Tượng"
+      ]
+    },
+    "customers": {
+      "kh_customers_count": 18,
+      "tag_breakdown": {
+        "Khách sỉ / Đại lý": 4,
+        "Khách lẻ VIP": 5,
+        "Khách lẻ": 6,
+        "Khách sỉ": 3
+      }
+    },
+    "opportunities": {
+      "business_opportunities_count": 21,
+      "active_ch_count": 18,
+      "lost_ch_count": 3,
+      "raw_total_crm_lead_rows": 21,
+      "lab_test_leads_count": 0,
+      "total_expected_revenue_simulated": 184510000.0,
+      "by_stage": {
+        "Mới tiếp nhận": 5,
+        "Đang tư vấn": 6,
+        "Chốt đơn": 5,
+        "Đã gửi báo giá": 3,
+        "Thương lượng": 2
+      },
+      "by_team": {
+        "Đội Tư Vấn Khách Lẻ & VIP": 13,
+        "Đội Kinh Doanh Sỉ & B2B": 8
+      },
+      "by_utm_source": {
+        "Facebook Ads": 2,
+        "Website Form": 1,
+        "TikTok / Zalo": 1,
+        "Google Search": 1,
+        "Zalo OA": 1,
+        "Email Marketing": 1,
+        "Chưa gắn UTM": 14
+      },
+      "by_deadline_month": {
+        "2026-10": 1,
+        "2026-11": 6,
+        "2026-12": 6,
+        "2027-01": 3,
+        "N/A": 5
+      }
+    },
+    "sale_orders": {
+      "total_orders": 7,
+      "by_state": {
+        "sale": 4,
+        "sent": 1,
+        "draft": 2
+      },
+      "confirmed_sales_total_simulated": 32835000.0
+    },
+    "activities_and_chatter": {
+      "open_activities": 13,
+      "done_activities_logged": 10,
+      "total_activities_tracked": 23,
+      "crm_lead_messages_and_notes": 16
+    }
+  },
+  "db_fingerprint": {
+    "product.template": {
+      "count": 36,
+      "max_write_date": "2026-12-01 16:17:46"
+    },
+    "res.partner": {
+      "count": 32,
+      "max_write_date": "2026-12-07 16:31:48"
+    },
+    "crm.lead": {
+      "count": 21,
+      "max_write_date": "2026-12-01 16:28:03"
+    },
+    "sale.order": {
+      "count": 7,
+      "max_write_date": "2026-12-01 14:24:12"
+    },
+    "res.users": {
+      "count": 8,
+      "max_write_date": "2026-12-07 16:31:48"
+    },
+    "hr.department": {
+      "count": 6,
+      "max_write_date": "2026-11-30 07:05:42"
+    },
+    "ir.mail_server": {
+      "count": 1,
+      "max_write_date": "2026-11-30 07:11:57"
+    }
+  },
+  "cleanup_warnings": []
+}

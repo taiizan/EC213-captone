@@ -1,0 +1,209 @@
+{
+  "captured_at": "2026-12-07T16:35:53.605649+00:00",
+  "smtp_password_redacted": true,
+  "smtp_redacted_box": {
+    "x1": 822,
+    "y1": 493,
+    "x2": 1409,
+    "y2": 529
+  },
+  "total_screenshots": 22,
+  "screenshots": [
+    {
+      "file": "01_docker_tunnel_status.png",
+      "size_bytes": 75732,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "02_ssl_connection_secure.png",
+      "size_bytes": 115092,
+      "dim": [
+        1850,
+        1102
+      ]
+    },
+    {
+      "file": "03_https_company_overview.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/companies/1",
+      "size_bytes": 67810,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "04_currencies_vnd.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-base.action_currency_form?view_type=list",
+      "size_bytes": 28330,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "05_timezone_asia_hcm.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-base.action_res_users/2",
+      "size_bytes": 63715,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "06_languages_vi_en.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-base.res_lang_act_window",
+      "size_bytes": 75996,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "07_users_list_4_members.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-base.action_res_users?view_type=list",
+      "size_bytes": 44264,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "08_departments_kanban.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-hr.hr_department_kanban_action",
+      "size_bytes": 39368,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "09_user_rbac_least_privilege.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-base.action_res_users/8",
+      "size_bytes": 52499,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "10_groups_record_rules.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-base.action_res_groups/16?debug=1",
+      "size_bytes": 74625,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "11_admin_my_profile_avatar_tz.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/companies/1",
+      "size_bytes": 261204,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "12_gmail_smtp_test_success.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-base.action_ir_mail_server_list/1",
+      "size_bytes": 65966,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "13_sales_teams_overview.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-sales_team.crm_team_action_config?view_type=list",
+      "size_bytes": 27145,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "14_crm_settings_leads_enabled.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/settings",
+      "size_bytes": 83875,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "15_pipeline_5_stages.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-crm.crm_stage_action",
+      "size_bytes": 28176,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "16_lost_reasons_list.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-crm.crm_lost_reason_action",
+      "size_bytes": 30607,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "17_document_layout_bold.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/settings",
+      "size_bytes": 117612,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "18_products_36_skus_kanban.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-sale.product_template_action",
+      "size_bytes": 189312,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "19_contacts_18_customers_list.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-contacts.action_contacts?view_type=list",
+      "size_bytes": 116463,
+      "dim": [
+        1440,
+        900
+      ]
+    },
+    {
+      "file": "20_crm_pipeline_kanban_5_cols.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/crm",
+      "size_bytes": 175953,
+      "dim": [
+        1860,
+        980
+      ]
+    },
+    {
+      "file": "21_opportunity_form_chatter_activities.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/crm/2",
+      "size_bytes": 110346,
+      "dim": [
+        1680,
+        960
+      ]
+    },
+    {
+      "file": "22_sales_quotations_7_orders.png",
+      "url": "https://odoo.tramhuongthanhhang.me/odoo/action-sale.action_quotations_with_onboarding?view_type=list",
+      "size_bytes": 80157,
+      "dim": [
+        1440,
+        900
+      ]
+    }
+  ]
+}

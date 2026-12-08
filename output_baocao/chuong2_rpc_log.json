@@ -1,0 +1,275 @@
+[
+  {
+    "seq": 1,
+    "timestamp": "2026-12-07T16:32:14.981726+00:00",
+    "service": "common",
+    "method": "version",
+    "model": null
+  },
+  {
+    "seq": 2,
+    "timestamp": "2026-12-07T16:32:16.014424+00:00",
+    "service": "common",
+    "method": "authenticate",
+    "model": null
+  },
+  {
+    "seq": 3,
+    "timestamp": "2026-12-07T16:32:17.107900+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "ir.config_parameter"
+  },
+  {
+    "seq": 4,
+    "timestamp": "2026-12-07T16:32:17.456163+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "ir.module.module"
+  },
+  {
+    "seq": 5,
+    "timestamp": "2026-12-07T16:32:17.928148+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "res.company"
+  },
+  {
+    "seq": 6,
+    "timestamp": "2026-12-07T16:32:18.269940+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "res.currency"
+  },
+  {
+    "seq": 7,
+    "timestamp": "2026-12-07T16:32:18.632745+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "res.lang"
+  },
+  {
+    "seq": 8,
+    "timestamp": "2026-12-07T16:32:19.055060+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "res.users"
+  },
+  {
+    "seq": 9,
+    "timestamp": "2026-12-07T16:32:19.543563+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "res.groups"
+  },
+  {
+    "seq": 10,
+    "timestamp": "2026-12-07T16:32:19.882723+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "hr.department"
+  },
+  {
+    "seq": 11,
+    "timestamp": "2026-12-07T16:32:20.294135+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "hr.employee"
+  },
+  {
+    "seq": 12,
+    "timestamp": "2026-12-07T16:32:20.716621+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "ir.mail_server"
+  },
+  {
+    "seq": 13,
+    "timestamp": "2026-12-07T16:32:21.102007+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "crm.team"
+  },
+  {
+    "seq": 14,
+    "timestamp": "2026-12-07T16:32:21.511064+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "crm.stage"
+  },
+  {
+    "seq": 15,
+    "timestamp": "2026-12-07T16:32:21.921280+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "crm.lost.reason"
+  },
+  {
+    "seq": 16,
+    "timestamp": "2026-12-07T16:32:22.475647+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "product.template"
+  },
+  {
+    "seq": 17,
+    "timestamp": "2026-12-07T16:32:22.769114+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "product.category"
+  },
+  {
+    "seq": 18,
+    "timestamp": "2026-12-07T16:32:23.116999+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "res.partner"
+  },
+  {
+    "seq": 19,
+    "timestamp": "2026-12-07T16:32:23.503906+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "res.partner.category"
+  },
+  {
+    "seq": 20,
+    "timestamp": "2026-12-07T16:32:23.858676+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "crm.lead"
+  },
+  {
+    "seq": 21,
+    "timestamp": "2026-12-07T16:32:24.192305+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "res.partner"
+  },
+  {
+    "seq": 22,
+    "timestamp": "2026-12-07T16:32:24.540559+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "sale.order"
+  },
+  {
+    "seq": 23,
+    "timestamp": "2026-12-07T16:32:24.885216+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "mail.activity"
+  },
+  {
+    "seq": 24,
+    "timestamp": "2026-12-07T16:32:25.315077+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "mail.message"
+  },
+  {
+    "seq": 25,
+    "timestamp": "2026-12-07T16:32:25.708673+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "mail.message"
+  },
+  {
+    "seq": 26,
+    "timestamp": "2026-12-07T16:32:26.072851+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "product.template"
+  },
+  {
+    "seq": 27,
+    "timestamp": "2026-12-07T16:32:26.481705+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "product.template"
+  },
+  {
+    "seq": 28,
+    "timestamp": "2026-12-07T16:32:26.869065+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "res.partner"
+  },
+  {
+    "seq": 29,
+    "timestamp": "2026-12-07T16:32:27.400210+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "res.partner"
+  },
+  {
+    "seq": 30,
+    "timestamp": "2026-12-07T16:32:27.800759+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "crm.lead"
+  },
+  {
+    "seq": 31,
+    "timestamp": "2026-12-07T16:32:28.252878+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "crm.lead"
+  },
+  {
+    "seq": 32,
+    "timestamp": "2026-12-07T16:32:28.676614+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "sale.order"
+  },
+  {
+    "seq": 33,
+    "timestamp": "2026-12-07T16:32:29.095087+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "sale.order"
+  },
+  {
+    "seq": 34,
+    "timestamp": "2026-12-07T16:32:29.523304+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "res.users"
+  },
+  {
+    "seq": 35,
+    "timestamp": "2026-12-07T16:32:30.030656+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "res.users"
+  },
+  {
+    "seq": 36,
+    "timestamp": "2026-12-07T16:32:30.456323+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "hr.department"
+  },
+  {
+    "seq": 37,
+    "timestamp": "2026-12-07T16:32:30.929416+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "hr.department"
+  },
+  {
+    "seq": 38,
+    "timestamp": "2026-12-07T16:32:31.515150+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "ir.mail_server"
+  },
+  {
+    "seq": 39,
+    "timestamp": "2026-12-07T16:32:31.930652+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "ir.mail_server"
+  }
+]

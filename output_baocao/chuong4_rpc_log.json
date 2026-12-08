@@ -1,0 +1,142 @@
+[
+  {
+    "seq": 1,
+    "timestamp": "2026-12-08T00:30:33.950977+00:00",
+    "service": "common",
+    "method": "version",
+    "model": null
+  },
+  {
+    "seq": 2,
+    "timestamp": "2026-12-08T00:30:34.974603+00:00",
+    "service": "common",
+    "method": "authenticate",
+    "model": null
+  },
+  {
+    "seq": 3,
+    "timestamp": "2026-12-08T00:30:35.487541+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "crm.stage"
+  },
+  {
+    "seq": 4,
+    "timestamp": "2026-12-08T00:30:36.090786+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "crm.lead"
+  },
+  {
+    "seq": 5,
+    "timestamp": "2026-12-08T00:30:36.637218+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "sale.order"
+  },
+  {
+    "seq": 6,
+    "timestamp": "2026-12-08T00:30:37.035233+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "sale.report"
+  },
+  {
+    "seq": 7,
+    "timestamp": "2026-12-08T00:30:37.375331+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "product.template"
+  },
+  {
+    "seq": 8,
+    "timestamp": "2026-12-08T00:30:37.730380+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "product.template"
+  },
+  {
+    "seq": 9,
+    "timestamp": "2026-12-08T00:30:38.091040+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "res.partner"
+  },
+  {
+    "seq": 10,
+    "timestamp": "2026-12-08T00:30:38.482597+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "res.partner"
+  },
+  {
+    "seq": 11,
+    "timestamp": "2026-12-08T00:30:38.901414+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "crm.lead"
+  },
+  {
+    "seq": 12,
+    "timestamp": "2026-12-08T00:30:39.260240+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "crm.lead"
+  },
+  {
+    "seq": 13,
+    "timestamp": "2026-12-08T00:30:39.617420+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "sale.order"
+  },
+  {
+    "seq": 14,
+    "timestamp": "2026-12-08T00:30:39.991547+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "sale.order"
+  },
+  {
+    "seq": 15,
+    "timestamp": "2026-12-08T00:30:40.359098+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "res.users"
+  },
+  {
+    "seq": 16,
+    "timestamp": "2026-12-08T00:30:40.696150+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "res.users"
+  },
+  {
+    "seq": 17,
+    "timestamp": "2026-12-08T00:30:41.059150+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "hr.department"
+  },
+  {
+    "seq": 18,
+    "timestamp": "2026-12-08T00:30:41.423226+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "hr.department"
+  },
+  {
+    "seq": 19,
+    "timestamp": "2026-12-08T00:30:41.793448+00:00",
+    "service": "object",
+    "method": "search_count",
+    "model": "ir.mail_server"
+  },
+  {
+    "seq": 20,
+    "timestamp": "2026-12-08T00:30:42.081007+00:00",
+    "service": "object",
+    "method": "search_read",
+    "model": "ir.mail_server"
+  }
+]

@@ -1,0 +1,25 @@
+# 1. Secrets & Credentials (chặn tuyệt đối, giữ lại .env.example)
+.env
+.env.*
+!.env.example
+*.env.local
+*_Postman_Environment.json
+*postman_environment*.json
+
+# 2. Heavy binaries & Reference videos (>100MB GitHub limit)
+*.zip
+*.mp4
+*.mov
+context_va_yeu_cau/đồ án tham khảo/Video/
+camunda-modeler*/
+
+# 3. Python / OS / Office temporary & cache files
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+~$*.docx
+~$*.xlsx
+~$*.pptx
+.DS_Store
+Thumbs.db
