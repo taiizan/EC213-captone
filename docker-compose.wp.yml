@@ -1,0 +1,53 @@
+name: th_wordpress
+
+services:
+  wp_db:
+    image: mariadb:10.11
+    container_name: th_wp_db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: wordpress_th
+      MARIADB_USER: wp_thanhhang
+      MARIADB_PASSWORD: ${WP_DB_PASSWORD:?WP_DB_PASSWORD is required in .env}
+      MARIADB_ROOT_PASSWORD: ${WP_DB_PASSWORD:?WP_DB_PASSWORD is required in .env}
+    volumes:
+      - th_wp_db_data:/var/lib/mysql
+    networks:
+      - th_wp_net
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  wordpress:
+    image: wordpress:latest
+    container_name: th_wp_app
+    restart: unless-stopped
+    depends_on:
+      wp_db:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: wp_db:3306
+      WORDPRESS_DB_NAME: wordpress_th
+      WORDPRESS_DB_USER: wp_thanhhang
+      WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD:?WP_DB_PASSWORD is required in .env}
+      WORDPRESS_TABLE_PREFIX: wp_
+    volumes:
+      - th_wp_data:/var/www/html
+      - ./wp-theme/th-storefront-child:/var/www/html/wp-content/themes/th-storefront-child
+    networks:
+      - th_wp_net
+
+volumes:
+  th_wp_data:
+    name: th_wp_data
+  th_wp_db_data:
+    name: th_wp_db_data
+
+networks:
+  th_wp_net:
+    name: th_wp_net
+    driver: bridge
