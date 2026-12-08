@@ -27,6 +27,12 @@ add_action('after_setup_theme', function (): void {
 }, 20);
 
 /**
+ * Deliver WooCommerce webhooks synchronously on checkout shutdown so local Docker
+ * does not stall waiting for WP-Cron / Action Scheduler intervals (A4.8).
+ */
+add_filter('woocommerce_webhook_deliver_async', '__return_false');
+
+/**
  * Remove Storefront sidebar & redundant chrome on Single Product / Cart / Checkout
  */
 add_action('get_header', function (): void {

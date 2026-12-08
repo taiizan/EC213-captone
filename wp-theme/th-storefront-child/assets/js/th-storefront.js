@@ -45,7 +45,31 @@
     });
   });
 
-  // 2. Auto-fit iframe height for srcdoc preview & Issue 03 postMessage resize
+  // 2. Auto-fit iframe height with strict Origin validation (Modern Web Guidance)
+  const TRUSTED_IFRAME_ORIGINS = [
+    'https://odoo.tramhuongthanhhang.me',
+    window.location.origin,
+  ];
+
+  const isTrustedIframeOrigin = (event) => {
+    try {
+      if ('Origin' in globalThis) {
+        let senderOrigin;
+        try {
+          senderOrigin = Origin.from(event);
+        } catch (_) {
+          senderOrigin = Origin.from(event.origin);
+        }
+        return TRUSTED_IFRAME_ORIGINS.some((u) => senderOrigin.isSameOrigin(Origin.from(u)));
+      }
+      const candidateUrl = new URL(event.origin);
+      if (candidateUrl.origin === 'null') return false;
+      return TRUSTED_IFRAME_ORIGINS.some((u) => new URL(u).origin === candidateUrl.origin);
+    } catch (_) {
+      return false;
+    }
+  };
+
   const syncIframeHeight = (iframe) => {
     try {
       if (iframe.contentDocument && iframe.contentDocument.body) {
@@ -53,7 +77,7 @@
         if (h > 200) iframe.style.height = `${h + 4}px`;
       }
     } catch (_) {
-      // Cross-origin Odoo iframe in Issue 03 uses postMessage below
+      // Cross-origin Odoo iframe uses postMessage below
     }
   };
 
@@ -66,9 +90,13 @@
   });
 
   window.addEventListener('message', (ev) => {
+    if (!isTrustedIframeOrigin(ev)) return;
     if (ev.data && ev.data.type === 'th-lead-form-height' && typeof ev.data.height === 'number') {
+      const nextHeight = `${Math.max(410, Math.ceil(ev.data.height) + 4)}px`;
       document.querySelectorAll('iframe.th-lead-iframe').forEach((iframe) => {
-        iframe.style.height = `${Math.max(360, ev.data.height)}px`;
+        if (!ev.source || ev.source === iframe.contentWindow) {
+          iframe.style.height = nextHeight;
+        }
       });
     }
   });

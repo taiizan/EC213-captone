@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Trang QWeb công khai /lead-form-wp nhúng iframe vào WordPress (DESIGN.md v3.0.0 Light Mode) -->
+  <template id="th_lead_form_wp_template" name="Lead Form WP Embedded (Light Minimal v3.0)">
+    <t t-call="website.layout">
+      <t t-set="no_header" t-value="True"/>
+      <t t-set="no_footer" t-value="True"/>
+      <t t-set="no_copyright" t-value="True"/>
+      <t t-set="title">Đăng Ký Tư Vấn — Trầm Hương Thanh Hằng</t>
+
+      <link rel="preconnect" href="https://fonts.googleapis.com"/>
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+      <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+      <link rel="stylesheet" href="/th_crm_social_webhook/static/src/css/lead-form-wp.css"/>
+
+      <main class="th-lead-embed" id="th-lead-embed-root">
+        <t t-if="submitted">
+          <div class="th-alert th-alert--success" role="status" aria-live="polite">
+            Cảm ơn Quý khách. Yêu cầu tư vấn đã được ghi nhận vào hệ thống CRM Trầm Hương Thanh Hằng.
+          </div>
+        </t>
+        <t t-if="error_msg">
+          <div class="th-alert th-alert--error" role="alert" aria-live="assertive">
+            <t t-esc="error_msg"/>
+          </div>
+        </t>
+
+        <form class="th-lead-form" id="th-odoo-lead-form" action="/lead-form-wp/submit" method="post">
+          <input type="hidden" name="th_form_token" t-att-value="th_form_token"/>
+          <input type="hidden" name="utm_source" t-att-value="utm_source or 'Website_WP'"/>
+          <input type="hidden" name="utm_medium" t-att-value="utm_medium or 'iframe_consult'"/>
+          <input type="hidden" name="utm_campaign" t-att-value="utm_campaign or ''"/>
+
+          <!-- Honeypot chống spam ẩn khỏi assistive tech (Modern Web Guidance) -->
+          <div class="th-hp-field" aria-hidden="true">
+            <label for="th_website_hp">Website</label>
+            <input id="th_website_hp" type="text" name="website_url_hp" tabindex="-1" autocomplete="off"/>
+          </div>
+
+          <div class="th-lead-form__row-2">
+            <div class="th-field">
+              <label class="th-field__label" for="th_name">
+                Họ và tên <span class="th-field__req" aria-hidden="true">*</span>
+              </label>
+              <input id="th_name" class="th-control" type="text" name="contact_name"
+                     required="required" autocomplete="name" enterkeyhint="next"
+                     t-att-value="form_values.get('contact_name', '')"
+                     placeholder="Nguyễn Văn A"/>
+            </div>
+
+            <div class="th-field">
+              <label class="th-field__label" for="th_phone">
+                Số điện thoại <span class="th-field__req" aria-hidden="true">*</span>
+              </label>
+              <input id="th_phone" class="th-control" type="tel" name="phone"
+                     required="required" inputmode="tel" autocomplete="tel" enterkeyhint="next"
+                     t-att-value="form_values.get('phone', '')"
+                     placeholder="09xx xxx xxx"/>
+            </div>
+          </div>
+
+          <div class="th-lead-form__row-2">
+            <div class="th-field">
+              <label class="th-field__label" for="th_email">
+                Email <span class="th-field__req" aria-hidden="true">*</span>
+              </label>
+              <input id="th_email" class="th-control" type="email" name="email_from"
+                     required="required" inputmode="email" autocomplete="email"
+                     autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next"
+                     t-att-value="form_values.get('email_from', '')"
+                     placeholder="email@example.com"/>
+            </div>
+
+            <div class="th-field">
+              <label class="th-field__label" for="th_group">Nhóm sản phẩm quan tâm</label>
+              <select id="th_group" class="th-control" name="product_group">
+                <option value="" t-att-selected="'selected' if not form_values.get('product_group') else None">Chọn nhóm sản phẩm trầm hương</option>
+                <option value="Nhang trầm" t-att-selected="'selected' if form_values.get('product_group') == 'Nhang trầm' else None">Nhang trầm</option>
+                <option value="Chuỗi hạt trầm" t-att-selected="'selected' if form_values.get('product_group') == 'Chuỗi hạt trầm' else None">Chuỗi hạt trầm</option>
+                <option value="Cây cảnh trầm" t-att-selected="'selected' if form_values.get('product_group') == 'Cây cảnh trầm' else None">Cây cảnh trầm</option>
+                <option value="Lư xông trầm" t-att-selected="'selected' if form_values.get('product_group') == 'Lư xông trầm' else None">Lư xông trầm</option>
+                <option value="Trầm hút thuốc" t-att-selected="'selected' if form_values.get('product_group') == 'Trầm hút thuốc' else None">Trầm hút thuốc</option>
+                <option value="Tượng Phật trầm" t-att-selected="'selected' if form_values.get('product_group') == 'Tượng Phật trầm' else None">Tượng Phật trầm</option>
+                <option value="Tử đàn &amp; Gỗ sưa" t-att-selected="'selected' if form_values.get('product_group') == 'Tử đàn &amp; Gỗ sưa' else None">Tử đàn &amp; Gỗ sưa</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="th-field">
+            <label class="th-field__label" for="th_notes">Nội dung yêu cầu tư vấn</label>
+            <textarea id="th_notes" class="th-control" name="description"
+                      placeholder="Chia sẻ nhu cầu (đeo phong thủy, thờ cúng, quà biếu, ngân sách dự kiến)..."><t t-esc="form_values.get('description', '')"/></textarea>
+          </div>
+
+          <div class="th-lead-form__actions">
+            <button class="th-submit-btn" id="th-submit-btn" type="submit">Đăng ký tư vấn</button>
+            <p class="th-lead-note">Phản hồi trong giờ làm việc (9h - 18h T2–T6, 9h - 17h T7–CN).</p>
+          </div>
+        </form>
+      </main>
+
+      <script>
+        (function () {
+          'use strict';
+          var root = document.getElementById('th-lead-embed-root');
+          var postHeight = function () {
+            if (!window.parent || window.parent === window) return;
+            var h = root ? Math.ceil(root.getBoundingClientRect().height) : document.documentElement.scrollHeight;
+            if (h &gt; 120) {
+              window.parent.postMessage({ type: 'th-lead-form-height', height: h + 8 }, '*');
+            }
+          };
+          window.addEventListener('load', postHeight);
+          window.addEventListener('resize', postHeight);
+          if (document.fonts &amp;&amp; document.fonts.ready) {
+            document.fonts.ready.then(postHeight);
+          }
+          if (typeof ResizeObserver !== 'undefined' &amp;&amp; root) {
+            new ResizeObserver(postHeight).observe(root);
+          }
+          var form = document.getElementById('th-odoo-lead-form');
+          var btn = document.getElementById('th-submit-btn');
+          if (form &amp;&amp; btn) {
+            form.addEventListener('submit', function () {
+              if (form.checkValidity()) {
+                btn.disabled = true;
+                btn.textContent = 'Đang gửi yêu cầu...';
+              }
+            });
+          }
+          postHeight();
+        })();
+      </script>
+    </t>
+  </template>
+</odoo>

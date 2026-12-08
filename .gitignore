@@ -6,8 +6,11 @@
 *_Postman_Environment.json
 *postman_environment*.json
 
-# 2. Heavy binaries & Reference videos (>100MB GitHub limit)
+# 2. Heavy binaries, DB backups & Reference videos (>100MB GitHub limit)
 *.zip
+*.dump
+*.sql
+.scratch/backups/
 *.mp4
 *.mov
 context_va_yeu_cau/đồ án tham khảo/Video/

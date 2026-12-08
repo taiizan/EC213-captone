@@ -956,9 +956,10 @@ body.th-storefront a.added_to_cart.wc-forward::after {
 .th-lead-iframe {
   display: block;
   width: 100%;
-  min-height: 390px;
+  min-height: 430px;
   border: 0;
   background: transparent;
+  overflow: hidden;
 }
 
 /* Trang Sản phẩm Woo + Giỏ hàng Mini 300px */
