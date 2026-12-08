@@ -1,0 +1,762 @@
+/* ==========================================================================
+   Trầm Hương Thanh Hằng — Storefront Stylesheet (DESIGN.md v3.0.0)
+   Phong cách: Modern Eastern Minimalism (Light Mode)
+   Phạm vi: WordPress + WooCommerce (Tiêu chí A4.8)
+   ========================================================================== */
+
+:root {
+  /* Màu nền & bề mặt */
+  --th-bg-canvas: #FAFAF7;
+  --th-surface-card: #FFFFFF;
+  --th-surface-subtle: #F2EDE4;
+  --th-surface-subtle-hover: #EAE3D7;
+  --th-header-glass: rgba(250, 250, 247, 0.92);
+  --th-sku-badge-bg: rgba(250, 250, 247, 0.92);
+
+  /* Màu thương hiệu & chữ */
+  --th-primary: #2C211D;
+  --th-primary-hover: #42322C;
+  --th-on-primary: #FFFFFF;
+  --th-accent-crimson: #8F1D18;
+  --th-accent-gold: #B58B3B;
+
+  --th-text-primary: #1F1916;
+  --th-text-secondary: #635750;
+
+  /* Viền & trạng thái */
+  --th-hairline: rgba(44, 33, 29, 0.08);
+  --th-control-border: #8C827A;
+  --th-focus-halo: 0 0 0 3px rgba(44, 33, 29, 0.12);
+  --th-success: #2E7D52;
+  --th-error: #B42318;
+
+  /* Typography */
+  --th-font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --th-font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --th-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Khoảng cách, lưới & bo góc */
+  --th-container-max: 1200px;
+  --th-section-py: 72px;
+  --th-gutter: 24px;
+  --th-radius-control: 8px;
+  --th-radius-card: 16px;
+  --th-radius-hero: 24px;
+  --th-radius-pill: 9999px;
+
+  /* Đổ bóng & chuyển động */
+  --th-shadow-card: 0 4px 20px -2px rgba(44, 33, 29, 0.05);
+  --th-shadow-hover: 0 12px 32px -4px rgba(44, 33, 29, 0.10);
+  --th-transition-card: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.th-storefront {
+  margin: 0;
+  background-color: var(--th-bg-canvas);
+  color: var(--th-text-primary);
+  font-family: var(--th-font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .th-heading {
+  font-family: var(--th-font-heading);
+  color: var(--th-text-primary);
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.th-container {
+  width: 100%;
+  max-width: var(--th-container-max);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* Focus-visible chuẩn trợ năng */
+:is(a, button, input, select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--th-primary);
+  box-shadow: var(--th-focus-halo);
+}
+
+/* ==========================================================================
+   1. Header 1 Tầng Duy Nhất (72px Desktop / 64px Mobile)
+   ========================================================================== */
+.th-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 72px;
+  background: var(--th-header-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--th-hairline);
+}
+
+.th-header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.th-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.th-brand__logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: var(--th-radius-pill);
+}
+
+.th-brand__name {
+  font-family: var(--th-font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--th-text-primary);
+}
+
+.th-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.th-nav__link {
+  position: relative;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--th-text-secondary);
+  padding-block: 6px;
+  transition: color 180ms ease;
+}
+
+.th-nav__link:hover {
+  color: var(--th-text-primary);
+}
+
+.th-nav__link.is-active {
+  color: var(--th-text-primary);
+  font-weight: 600;
+}
+
+.th-nav__link.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background-color: var(--th-primary);
+  border-radius: 2px;
+}
+
+.th-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.th-search-compact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  background: var(--th-surface-card);
+  border: 1px solid var(--th-hairline);
+  border-radius: var(--th-radius-pill);
+  color: var(--th-text-secondary);
+}
+
+.th-search-compact input {
+  border: 0;
+  background: transparent;
+  width: 148px;
+  font-family: var(--th-font-body);
+  font-size: 16px;
+  color: var(--th-text-primary);
+}
+
+.th-search-compact input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.th-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  background: var(--th-surface-subtle);
+  border: 1px solid var(--th-hairline);
+  border-radius: var(--th-radius-control);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--th-text-primary);
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.th-cart-btn:hover {
+  background: var(--th-surface-subtle-hover);
+}
+
+.th-cart-btn__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding-inline: 6px;
+  border-radius: var(--th-radius-pill);
+  background: var(--th-primary);
+  color: var(--th-on-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   2. Nút & Controls Chung
+   ========================================================================== */
+.th-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--th-radius-control);
+  font-family: var(--th-font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.th-btn--primary {
+  background-color: var(--th-primary);
+  color: var(--th-on-primary);
+}
+
+.th-btn--primary:hover {
+  background-color: var(--th-primary-hover);
+}
+
+.th-btn--secondary {
+  background-color: transparent;
+  border-color: var(--th-control-border);
+  color: var(--th-text-primary);
+}
+
+.th-btn--secondary:hover {
+  background-color: var(--th-surface-subtle);
+  border-color: var(--th-primary);
+}
+
+/* ==========================================================================
+   3. Hero Section (2 Cột, Bo 24px)
+   ========================================================================== */
+.th-section {
+  padding-block: var(--th-section-py);
+}
+
+.th-section--subtle {
+  background-color: var(--th-surface-subtle);
+}
+
+.th-hero-wrap {
+  padding-block: 36px 24px;
+}
+
+.th-hero {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  border-radius: var(--th-radius-hero);
+  overflow: hidden;
+  border: 1px solid var(--th-hairline);
+  background: var(--th-surface-subtle);
+}
+
+.th-hero__content {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.th-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--th-accent-crimson);
+}
+
+.th-hero__title {
+  font-size: 2.375rem;
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.th-hero__desc {
+  margin: 0;
+  color: var(--th-text-secondary);
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 42ch;
+}
+
+.th-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.th-hero__media {
+  position: relative;
+  min-height: 440px;
+}
+
+.th-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   4. Danh mục 7 Chip & Product Card WooCommerce (Tối đa 3 lớp)
+   ========================================================================== */
+.th-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.th-section-title {
+  font-size: 1.875rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.th-price-notice {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  color: var(--th-text-secondary);
+}
+
+.th-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.th-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding-inline: 16px;
+  border-radius: var(--th-radius-pill);
+  background: var(--th-surface-subtle);
+  color: var(--th-text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.th-chip:hover {
+  background: var(--th-surface-subtle-hover);
+}
+
+.th-chip.is-active {
+  background: var(--th-primary);
+  color: var(--th-on-primary);
+}
+
+.th-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--th-gutter);
+}
+
+.th-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--th-surface-card);
+  border: 1px solid var(--th-hairline);
+  border-radius: var(--th-radius-card);
+  box-shadow: var(--th-shadow-card);
+  overflow: hidden;
+  transition: var(--th-transition-card);
+}
+
+.th-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--th-shadow-hover);
+}
+
+.th-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--th-surface-subtle);
+  overflow: hidden;
+}
+
+.th-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.th-sku-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: var(--th-radius-pill);
+  background: var(--th-sku-badge-bg);
+  border: 1px solid var(--th-hairline);
+  font-family: var(--th-font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--th-primary);
+}
+
+.th-card__body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.th-card__cat {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--th-text-secondary);
+}
+
+.th-card__title {
+  font-family: var(--th-font-heading);
+  font-size: 1rem;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--th-text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.9em;
+}
+
+.th-card__footer {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.th-card__price {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--th-text-primary);
+}
+
+/* ==========================================================================
+   5. Khối Về chúng tôi (2 Cột + 3 Điểm nhấn, Không Tin tức)
+   ========================================================================== */
+.th-about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.th-about__media {
+  border-radius: var(--th-radius-card);
+  overflow: hidden;
+  border: 1px solid var(--th-hairline);
+}
+
+.th-about__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.th-about__highlights {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.th-about__highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--th-text-primary);
+  font-weight: 500;
+}
+
+.th-dot-gold {
+  width: 8px;
+  height: 8px;
+  margin-top: 9px;
+  border-radius: var(--th-radius-pill);
+  background-color: var(--th-accent-gold);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   6. Khối Đăng Ký Tư Vấn & Trang Liên hệ (Liền mạch /lead-form-wp)
+   ========================================================================== */
+.th-consult-card {
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+  background: var(--th-surface-card);
+  border: 1px solid var(--th-hairline);
+  border-radius: var(--th-radius-hero);
+  box-shadow: var(--th-shadow-card);
+  padding: 40px;
+}
+
+.th-consult-card--full {
+  max-width: none;
+}
+
+.th-consult-card__head {
+  margin-bottom: 24px;
+}
+
+.th-consult-card__head p {
+  margin: 8px 0 0;
+  color: var(--th-text-secondary);
+}
+
+.th-lead-iframe {
+  display: block;
+  width: 100%;
+  min-height: 440px;
+  border: 0;
+  background: transparent;
+}
+
+/* Trang Sản phẩm Woo + Giỏ hàng Mini */
+.th-woo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--th-gutter);
+  align-items: start;
+}
+
+.th-mini-cart {
+  position: sticky;
+  top: 96px;
+  background: var(--th-surface-card);
+  border: 1px solid var(--th-hairline);
+  border-radius: var(--th-radius-card);
+  box-shadow: var(--th-shadow-card);
+  padding: 20px;
+}
+
+.th-cod-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--th-radius-control);
+  background: rgba(46, 125, 82, 0.08);
+  color: var(--th-success);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+/* Trang Liên hệ 2 Cột */
+.th-contact-layout {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.th-info-panel {
+  background: var(--th-surface-card);
+  border: 1px solid var(--th-hairline);
+  border-radius: var(--th-radius-card);
+  box-shadow: var(--th-shadow-card);
+  padding: 28px;
+}
+
+/* ==========================================================================
+   7. Footer 3 Cột (#F2EDE4)
+   ========================================================================== */
+.th-footer {
+  background: var(--th-surface-subtle);
+  border-top: 1px solid var(--th-hairline);
+  padding-block: 56px 40px;
+}
+
+.th-footer__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.9fr 1.15fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.th-footer__title {
+  font-family: var(--th-font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--th-text-primary);
+  margin-bottom: 12px;
+}
+
+.th-footer__text {
+  margin: 0 0 6px;
+  font-size: 0.9375rem;
+  color: var(--th-text-secondary);
+}
+
+.th-footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.th-footer__brand img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   8. Responsive (Tablet <= 1024px & Mobile 390px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .th-hero,
+  .th-about,
+  .th-woo-layout,
+  .th-contact-layout,
+  .th-footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .th-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --th-section-py: 48px;
+    --th-gutter: 16px;
+  }
+
+  .th-container {
+    padding-inline: 16px;
+  }
+
+  .th-header {
+    height: 64px;
+  }
+
+  .th-nav,
+  .th-search-compact {
+    display: none;
+  }
+
+  .th-hero__content {
+    padding: 24px;
+  }
+
+  .th-hero__title {
+    font-size: 1.75rem;
+  }
+
+  .th-hero__media {
+    min-height: 240px;
+  }
+
+  .th-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+
+  .th-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .th-consult-card {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .th-card,
+  .th-btn,
+  .th-chip,
+  .th-nav__link {
+    transition: none;
+  }
+
+  .th-card:hover {
+    transform: none;
+  }
+}

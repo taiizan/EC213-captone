@@ -1,0 +1,182 @@
+/* ==========================================================================
+   Odoo 18 Embedded Lead Form (/lead-form-wp) — DESIGN.md v3.0.0 Light Mode
+   Thiết kế đồng bộ nền #FFFFFF để hòa nhập liền mạch với card WordPress.
+   ========================================================================== */
+
+:root {
+  --lf-bg: #FFFFFF;
+  --lf-input-bg: #FAFAF7;
+  --lf-text: #1F1916;
+  --lf-text-muted: #635750;
+  --lf-border: #8C827A;
+  --lf-primary: #2C211D;
+  --lf-primary-hover: #42322C;
+  --lf-crimson: #8F1D18;
+  --lf-success: #2E7D52;
+  --lf-error: #B42318;
+  --lf-focus-halo: 0 0 0 3px rgba(44, 33, 29, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--lf-bg);
+  color: var(--lf-text);
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ẩn triệt để chrome website Odoo nếu còn sót khi nhúng iframe */
+header,
+footer,
+.o_header_standard,
+.o_footer {
+  display: none !important;
+}
+
+.th-lead-embed {
+  width: 100%;
+  background: transparent;
+  padding: 2px;
+}
+
+.th-lead-form {
+  display: grid;
+  gap: 16px;
+}
+
+.th-lead-form__row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.th-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.th-field__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--lf-text);
+}
+
+.th-field__req {
+  color: var(--lf-crimson);
+}
+
+.th-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  background-color: var(--lf-input-bg);
+  color: var(--lf-text);
+  border: 1px solid var(--lf-border);
+  border-radius: 8px;
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-size: 16px; /* Tránh iOS Safari tự phóng to khi focus */
+  line-height: 1.4;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.th-control::placeholder {
+  color: var(--lf-text-muted);
+  opacity: 0.85;
+}
+
+.th-control:focus {
+  outline: none;
+  border-width: 1.5px;
+  border-color: var(--lf-primary);
+  box-shadow: var(--lf-focus-halo);
+}
+
+textarea.th-control {
+  min-height: 108px;
+  resize: vertical;
+}
+
+.th-lead-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.th-submit-btn {
+  min-height: 48px;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--lf-primary);
+  color: #FFFFFF;
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.th-submit-btn:hover {
+  background-color: var(--lf-primary-hover);
+}
+
+.th-submit-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--lf-focus-halo);
+}
+
+.th-lead-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--lf-text-muted);
+}
+
+.th-alert {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.th-alert--success {
+  background: rgba(46, 125, 82, 0.08);
+  border: 1px solid rgba(46, 125, 82, 0.3);
+  color: var(--lf-success);
+}
+
+.th-alert--error {
+  background: rgba(180, 35, 24, 0.08);
+  border: 1px solid rgba(180, 35, 24, 0.3);
+  color: var(--lf-error);
+}
+
+@media (max-width: 640px) {
+  .th-lead-form__row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .th-submit-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .th-control,
+  .th-submit-btn {
+    transition: none;
+  }
+}

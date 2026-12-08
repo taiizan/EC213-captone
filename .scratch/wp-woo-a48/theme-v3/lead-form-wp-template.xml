@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Mẫu QWeb chuẩn bị sẵn cho route /lead-form-wp (Issue 03 — DESIGN.md v3.0.0) -->
+  <template id="th_lead_form_wp_template" name="Lead Form WP Embedded (Light Minimal v3.0)">
+    <t t-call="website.layout">
+      <t t-set="no_header" t-value="True"/>
+      <t t-set="no_footer" t-value="True"/>
+      <t t-set="title">Đăng Ký Tư Vấn — Trầm Hương Thanh Hằng</t>
+
+      <link rel="preconnect" href="https://fonts.googleapis.com"/>
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+      <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+      <link rel="stylesheet" href="/th_crm_social_webhook/static/src/css/lead-form-wp.css"/>
+
+      <main class="th-lead-embed">
+        <t t-if="submitted">
+          <div class="th-alert th-alert--success" role="status">
+            Cảm ơn Quý khách. Yêu cầu tư vấn đã được ghi nhận vào hệ thống CRM Trầm Hương Thanh Hằng.
+          </div>
+        </t>
+        <t t-if="error_msg">
+          <div class="th-alert th-alert--error" role="alert">
+            <t t-esc="error_msg"/>
+          </div>
+        </t>
+
+        <form class="th-lead-form" action="/lead-form-wp/submit" method="post">
+          <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+          <input type="hidden" name="utm_source" t-att-value="utm_source or 'Website_WP'"/>
+          <input type="hidden" name="utm_medium" t-att-value="utm_medium or 'iframe_consult'"/>
+          <input type="hidden" name="utm_campaign" t-att-value="utm_campaign or ''"/>
+
+          <div class="th-lead-form__row-2">
+            <div class="th-field">
+              <label class="th-field__label" for="th_name">
+                Họ và tên <span class="th-field__req">*</span>
+              </label>
+              <input id="th_name" class="th-control" type="text" name="contact_name"
+                     required="required" placeholder="Nguyễn Văn A"/>
+            </div>
+
+            <div class="th-field">
+              <label class="th-field__label" for="th_phone">
+                Số điện thoại <span class="th-field__req">*</span>
+              </label>
+              <input id="th_phone" class="th-control" type="tel" name="phone"
+                     required="required" placeholder="09xx xxx xxx"/>
+            </div>
+          </div>
+
+          <div class="th-lead-form__row-2">
+            <div class="th-field">
+              <label class="th-field__label" for="th_email">
+                Email <span class="th-field__req">*</span>
+              </label>
+              <input id="th_email" class="th-control" type="email" name="email_from"
+                     required="required" placeholder="email@example.com"/>
+            </div>
+
+            <div class="th-field">
+              <label class="th-field__label" for="th_group">Nhóm sản phẩm quan tâm</label>
+              <select id="th_group" class="th-control" name="product_group">
+                <option value="">Chọn nhóm sản phẩm trầm hương</option>
+                <option value="Nhang trầm">Nhang trầm</option>
+                <option value="Chuỗi hạt trầm">Chuỗi hạt trầm</option>
+                <option value="Cây cảnh trầm">Cây cảnh trầm</option>
+                <option value="Lư xông trầm">Lư xông trầm</option>
+                <option value="Trầm hút thuốc">Trầm hút thuốc</option>
+                <option value="Tượng Phật trầm">Tượng Phật trầm</option>
+                <option value="Tử đàn &amp; Gỗ sưa">Tử đàn &amp; Gỗ sưa</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="th-field">
+            <label class="th-field__label" for="th_notes">Nội dung yêu cầu tư vấn</label>
+            <textarea id="th_notes" class="th-control" name="description"
+                      placeholder="Chia sẻ nhu cầu (đeo phong thủy, thờ cúng, quà biếu, ngân sách dự kiến)..."></textarea>
+          </div>
+
+          <div class="th-lead-form__actions">
+            <button class="th-submit-btn" type="submit">Đăng ký tư vấn</button>
+            <p class="th-lead-note">Phản hồi trong giờ làm việc (9h - 18h T2–T6, 9h - 17h T7–CN).</p>
+          </div>
+        </form>
+      </main>
+    </t>
+  </template>
+</odoo>
