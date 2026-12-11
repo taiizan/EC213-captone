@@ -1,0 +1,81 @@
+{
+  "1_search_read_won": [
+    {
+      "id": 11,
+      "name": "[CH-010] Cung cấp 20 lư điện & 30 hộp nụ trầm - Spa Thiền Việt",
+      "partner_id": [
+        35,
+        "Hệ thống Spa Thiền Việt"
+      ],
+      "expected_revenue": 17850000.0,
+      "user_id": [
+        7,
+        "Ngụy Trọng Phúc"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "[CH-009] Combo quà biếu Cảnh gỗ trầm & Nhang - Võ Minh Khang",
+      "partner_id": [
+        38,
+        "Võ Minh Khang"
+      ],
+      "expected_revenue": 4100000.0,
+      "user_id": [
+        7,
+        "Ngụy Trọng Phúc"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "[CH-008] Đơn sỉ 40 hộp nhang trầm & 5 lư gốm - Nguyễn Minh Anh",
+      "partner_id": [
+        27,
+        "Nguyễn Minh Anh"
+      ],
+      "expected_revenue": 6000000.0,
+      "user_id": [
+        7,
+        "Ngụy Trọng Phúc"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "[CH-029] Combo thưởng trầm phòng thiền cuối năm",
+      "partner_id": [
+        43,
+        "Đỗ Hoàng Yến"
+      ],
+      "expected_revenue": 1830000.0,
+      "user_id": [
+        6,
+        "Chu Huỳnh Khánh An"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "[CH-028] Đơn sỉ chuỗi gỗ sưa đỏ & tử đàn cho showroom",
+      "partner_id": [
+        42,
+        "Phan Quốc Dũng"
+      ],
+      "expected_revenue": 11050000.0,
+      "user_id": [
+        7,
+        "Ngụy Trọng Phúc"
+      ]
+    }
+  ],
+  "2_create_lead_id": 105,
+  "3_write_verified": [
+    {
+      "id": 105,
+      "name": "Lead tạo từ Postman",
+      "expected_revenue": 4500000.0
+    }
+  ],
+  "4_intentional_error": {
+    "code": 200,
+    "message": "Invalid field 'non_existent_field_xyz' on model 'crm.lead'"
+  }
+}

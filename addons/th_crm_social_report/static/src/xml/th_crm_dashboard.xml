@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="th_crm_social_report.ThCrmDashboard">
+        <div class="o_action p-4 bg-light overflow-auto" style="height: 100%;">
+            <!-- Tiêu đề và 2 bộ lọc Thời gian + Đội Kinh Doanh -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-3 border-bottom">
+                <div>
+                    <h2 class="mb-1 fw-bold" style="color: #8F1D18;">Dashboard Tổng Hợp CRM &amp; Sales - Trầm Hương Thanh Hằng</h2>
+                    <div class="text-muted small">Theo dõi 4 KPI mục tiêu B1, doanh thu theo Đội Kinh Doanh và hiệu quả từng Kênh tiếp cận</div>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <select name="period" class="form-select form-select-sm" style="width: 170px;" t-att-value="state.period" t-on-change="onFilterChange">
+                        <option value="all">Thời gian: Tất cả</option>
+                        <option value="30d">30 ngày gần đây</option>
+                        <option value="90d">90 ngày gần đây</option>
+                        <option value="year">Trong năm nay</option>
+                    </select>
+                    <select name="teamId" class="form-select form-select-sm" style="width: 220px;" t-att-value="state.teamId" t-on-change="onFilterChange">
+                        <option value="">Đội KD: Tất cả</option>
+                        <t t-foreach="state.data.teams" t-as="team" t-key="team.id">
+                            <option t-att-value="team.id"><t t-esc="team.name"/></option>
+                        </t>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Hàng 1: 4 thẻ KPI chính gắn mục tiêu B1 -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100 border-0" style="border-top: 4px solid #8F1D18 !important;">
+                        <div class="card-body">
+                            <div class="text-muted small fw-semibold">Tổng Cơ Hội (Pipeline)</div>
+                            <div class="fs-2 fw-bold mt-1" style="color: #8F1D18;" t-esc="state.data.kpis.total_opps || 0"/>
+                            <div class="small text-muted">Đã chốt Won: <strong t-esc="state.data.kpis.won_count || 0"/></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100 border-0" style="border-top: 4px solid #235789 !important;">
+                        <div class="card-body">
+                            <div class="text-muted small fw-semibold">Tỷ Lệ Chốt Đơn (Win Rate)</div>
+                            <div class="fs-2 fw-bold mt-1" style="color: #235789;"><t t-esc="state.data.kpis.win_rate || 0"/>%</div>
+                            <div class="small text-muted">Mục tiêu B1: nâng lên >= 25%</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100 border-0" style="border-top: 4px solid #8F1D18 !important;">
+                        <div class="card-body">
+                            <div class="text-muted small fw-semibold">Doanh Thu Đơn Đã Xác Nhận</div>
+                            <div class="fs-3 fw-bold mt-1" style="color: #8F1D18;" t-esc="formatVnd(state.data.kpis.confirmed_revenue)"/>
+                            <div class="small text-muted">Tổng đơn Sales Order (Confirmed)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="card shadow-sm h-100 border-0" style="border-top: 4px solid #FE621D !important;">
+                        <div class="card-body">
+                            <div class="text-muted small fw-semibold">Tổng Lượt Tương Tác Đa Kênh</div>
+                            <div class="fs-2 fw-bold mt-1" style="color: #C84409;" t-esc="state.data.kpis.total_interactions || 0"/>
+                            <div class="small text-muted">Website · Woo · Facebook · Cửa hàng</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hàng 2: Biểu đồ theo Đội Kinh Doanh + Bảng Hiệu quả theo Kênh -->
+            <div class="row g-3">
+                <div class="col-lg-5">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-header bg-white fw-bold" style="color: #8F1D18;">Doanh Thu Thực Tế Theo Đội Kinh Doanh</div>
+                        <div class="card-body">
+                            <t t-foreach="state.data.by_team" t-as="row" t-key="row.name">
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                        <span t-esc="row.name"/>
+                                        <span t-esc="formatVnd(row.revenue)"/>
+                                    </div>
+                                    <div class="progress" style="height: 12px;">
+                                        <div class="progress-bar" role="progressbar" t-attf-style="width: {{ row.pct }}%; background-color: #8F1D18;"/>
+                                    </div>
+                                    <div class="text-muted" style="font-size: 11px;">
+                                        <t t-esc="row.opp_count"/> cơ hội · <t t-esc="row.won_count"/> Won
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="card shadow-sm border-0 h-100">
+                        <div class="card-header bg-white fw-bold" style="color: #235789;">Hiệu Quả Chuyển Đổi Theo Kênh Tiếp Cận</div>
+                        <div class="card-body p-0">
+                            <table class="table table-sm table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Kênh tiếp cận</th>
+                                        <th class="text-end">Tương tác</th>
+                                        <th class="text-end">Cơ hội</th>
+                                        <th class="text-end">Won</th>
+                                        <th class="text-end">Tỷ lệ chốt</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="state.data.by_channel" t-as="ch" t-key="ch.label">
+                                        <tr>
+                                            <td class="fw-semibold" t-esc="ch.label"/>
+                                            <td class="text-end" t-esc="ch.interactions"/>
+                                            <td class="text-end" t-esc="ch.leads"/>
+                                            <td class="text-end" t-esc="ch.won"/>
+                                            <td class="text-end"><span class="badge bg-primary" style="background-color: #235789 !important;"><t t-esc="ch.win_rate"/>%</span></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

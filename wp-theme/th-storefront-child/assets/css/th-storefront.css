@@ -1,57 +1,91 @@
 /* ==========================================================================
-   Trầm Hương Thanh Hằng — Storefront Child Theme Stylesheet (DESIGN.md v3.0.0)
-   Phong cách: Modern Eastern Minimalism (Light Mode)
+   Trầm Hương Thanh Hằng — Storefront Child Theme Stylesheet (DESIGN.md v4.0.0)
+   Phong cách: Vietnamese Heritage E-Commerce (Crushed Berry + Porcelain + Baltic Blue + Blaze Orange)
    Phạm vi: WordPress + WooCommerce (Tiêu chí A4.8 — Desktop 1280px & Mobile 390px)
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Màu nền & bề mặt */
-  --th-bg-canvas: #FAFAF7;
-  --th-surface-card: #FFFFFF;
-  --th-surface-subtle: #F2EDE4;
-  --th-surface-subtle-hover: #EAE3D7;
-  --th-header-glass: rgba(250, 250, 247, 0.92);
-  --th-sku-badge-bg: rgba(250, 250, 247, 0.92);
+  /* 1. PRIMITIVE TOKENS (Palette người dùng chỉ định) */
+  --p-berry-700: #8F1D18;
+  --p-berry-800: #721511;
+  --p-berry-900: #540F0C;
+  --p-berry-50: #FBF2F1;
 
-  /* Màu thương hiệu & chữ */
-  --th-primary: #2C211D;
-  --th-primary-hover: #42322C;
-  --th-on-primary: #FFFFFF;
-  --th-accent-crimson: #8F1D18;
-  --th-accent-gold: #B58B3B;
+  --p-porcelain-50: #FAFAF7;
+  --p-porcelain-100: #F3EFEA;
+  --p-porcelain-200: #E8E1D9;
+  --p-white: #FFFFFF;
 
-  --th-text-primary: #1F1916;
-  --th-text-secondary: #635750;
+  --p-baltic-700: #235789;
+  --p-baltic-800: #1B446B;
+  --p-baltic-50: #EEF4FA;
+
+  --p-blaze-500: #FE621D;
+  --p-blaze-700: #C84409;
+  --p-blaze-50: #FFF3EC;
+
+  --p-ink-900: #1F1715;
+  --p-ink-600: #5E524C;
+  --p-ink-400: #8C8079;
+
+  /* 2. SEMANTIC TOKENS (Tỷ lệ 60% Porcelain · 30% Berry · 10% Baltic & Blaze) */
+  --th-bg-canvas: var(--p-porcelain-50);
+  --th-surface-card: var(--p-white);
+  --th-surface-subtle: var(--p-porcelain-100);
+  --th-surface-subtle-hover: var(--p-porcelain-200);
+  --th-header-glass: rgba(250, 250, 247, 0.96);
+  --th-sku-badge-bg: rgba(250, 250, 247, 0.94);
+
+  --th-primary: var(--p-berry-700);
+  --th-primary-hover: var(--p-berry-800);
+  --th-primary-deep: var(--p-berry-900);
+  --th-primary-soft: var(--p-berry-50);
+  --th-on-primary: var(--p-white);
+
+  --th-secondary: var(--p-baltic-700);
+  --th-secondary-hover: var(--p-baltic-800);
+  --th-secondary-soft: var(--p-baltic-50);
+
+  --th-accent-crimson: var(--p-berry-700);
+  --th-accent-gold: var(--p-blaze-500);
+  --th-accent-spark: var(--p-blaze-500);
+  --th-accent-spark-text: var(--p-blaze-700);
+  --th-accent-spark-soft: var(--p-blaze-50);
+
+  --th-text-primary: var(--p-ink-900);
+  --th-text-secondary: var(--p-ink-600);
 
   /* Viền & trạng thái */
-  --th-hairline: rgba(44, 33, 29, 0.08);
-  --th-control-border: #8C827A;
-  --th-focus-halo: 0 0 0 3px rgba(44, 33, 29, 0.14);
+  --th-hairline: rgba(31, 23, 21, 0.09);
+  --th-control-border: var(--p-ink-400);
+  --th-focus-halo: 0 0 0 3px rgba(143, 29, 24, 0.16);
   --th-success: #2E7D52;
   --th-success-soft: rgba(46, 125, 82, 0.08);
   --th-error: #B42318;
   --th-error-soft: rgba(180, 35, 24, 0.08);
 
-  /* Typography */
-  --th-font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --th-font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  /* 3. TYPOGRAPHY TOKENS (Đồng bộ 100% 1 họ font Lora — Heritage Serif Việt hóa) */
+  --th-font-display: 'Lora', Georgia, 'Times New Roman', serif;
+  --th-font-heading: 'Lora', Georgia, 'Times New Roman', serif;
+  --th-font-script: 'Lora', Georgia, 'Times New Roman', serif;
+  --th-font-body: 'Lora', Georgia, 'Times New Roman', serif;
   --th-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Khoảng cách, lưới & bo góc */
   --th-container-max: 1280px;
-  --th-container-px: 40px;
-  --th-section-py: 72px;
+  --th-container-px: 32px;
+  --th-section-py: 64px;
   --th-gutter: 24px;
   --th-radius-control: 8px;
-  --th-radius-card: 16px;
-  --th-radius-hero: 24px;
+  --th-radius-card: 14px;
+  --th-radius-hero: 20px;
   --th-radius-pill: 9999px;
 
   /* Đổ bóng & chuyển động */
-  --th-shadow-card: 0 4px 20px -2px rgba(44, 33, 29, 0.05);
-  --th-shadow-hover: 0 12px 32px -4px rgba(44, 33, 29, 0.10);
+  --th-shadow-card: 0 4px 18px -2px rgba(31, 23, 21, 0.06);
+  --th-shadow-hover: 0 14px 32px -6px rgba(143, 29, 24, 0.14);
   --th-transition-card: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
 }
 
@@ -256,13 +290,21 @@ body.admin-bar .th-header {
   flex-shrink: 0;
 }
 
+.th-header__actions search {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+}
+
 .th-search-compact {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   height: 40px;
   width: 188px;
+  margin: 0;
   padding-inline: 12px;
+  box-sizing: border-box;
   background: var(--th-surface-card);
   border: 1px solid var(--th-hairline);
   border-radius: var(--th-radius-pill);
@@ -304,10 +346,12 @@ body.admin-bar .th-header {
   align-items: center;
   gap: 8px;
   height: 40px;
+  margin: 0;
   padding-inline: 14px 12px;
+  box-sizing: border-box;
   background: var(--th-surface-subtle);
   border: 1px solid var(--th-hairline);
-  border-radius: var(--th-radius-control);
+  border-radius: var(--th-radius-pill);
   font-family: var(--th-font-body);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -1708,5 +1752,2427 @@ body.th-storefront #payment .payment_methods > li .payment_box {
 
   .th-card:hover {
     transform: none;
+  }
+}
+
+
+/* ==========================================================================
+   V4.0 — MOTION, AMBIENT INCENSE SMOKE, SCROLL-DRIVEN REVEALS & GOOGLE MAPS
+   Tuân thủ Modern Web Guidance (compositor-only transform/opacity,
+   @supports feature detection, prefers-reduced-motion)
+   ========================================================================== */
+
+/* 1. Thanh tiến độ cuộn trang mảnh màu vàng trầm (Scroll Progress Indicator) */
+.th-scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(90deg, #5C3A21 0%, #C59B43 55%, #8C6239 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 95;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes th-grow-progress {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+
+    .th-scroll-progress {
+      animation: th-grow-progress auto linear;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* 2. Hero Ambient: Làn khói trầm hương bay nhẹ + ánh sáng vàng đồng ấm */
+.th-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.th-hero__ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.th-hero__content,
+.th-hero__media {
+  position: relative;
+  z-index: 1;
+}
+
+.th-aura {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(56px);
+  opacity: 0.42;
+  will-change: transform, opacity;
+}
+
+.th-aura--1 {
+  width: 340px;
+  height: 340px;
+  top: -110px;
+  left: -60px;
+  background: radial-gradient(circle, rgba(197, 155, 67, 0.34) 0%, rgba(197, 155, 67, 0) 70%);
+}
+
+.th-aura--2 {
+  width: 280px;
+  height: 280px;
+  bottom: -90px;
+  left: 34%;
+  background: radial-gradient(circle, rgba(92, 58, 33, 0.22) 0%, rgba(92, 58, 33, 0) 70%);
+}
+
+.th-smoke-svg {
+  position: absolute;
+  inset: 0;
+  width: 65%;
+  height: 100%;
+  filter: blur(10px);
+  opacity: 0.72;
+}
+
+.th-smoke-wisp {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes th-aura-drift {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.36; }
+    50%      { transform: translate3d(24px, 16px, 0) scale(1.12); opacity: 0.52; }
+  }
+
+  @keyframes th-smoke-rise {
+    0%   { transform: translate3d(0, 22px, 0) scaleX(0.92); opacity: 0.12; }
+    45%  { transform: translate3d(14px, -18px, 0) scaleX(1.06); opacity: 0.65; }
+    100% { transform: translate3d(-10px, -46px, 0) scaleX(1.12); opacity: 0.08; }
+  }
+
+  @keyframes th-hero-kenburns {
+    0%, 100% { transform: scale(1.0); }
+    50%      { transform: scale(1.055); }
+  }
+
+  @keyframes th-enter-up {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes th-enter-media {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  .th-aura--1 {
+    animation: th-aura-drift 11s ease-in-out infinite;
+  }
+
+  .th-aura--2 {
+    animation: th-aura-drift 14s ease-in-out infinite reverse;
+  }
+
+  .th-smoke-wisp--1 {
+    animation: th-smoke-rise 9.5s ease-in-out infinite;
+  }
+
+  .th-smoke-wisp--2 {
+    animation: th-smoke-rise 12s ease-in-out 2.2s infinite;
+  }
+
+  .th-smoke-wisp--3 {
+    animation: th-smoke-rise 10.5s ease-in-out 4.1s infinite;
+  }
+
+  /* Hero staggered entrance choreography */
+  .th-enter {
+    animation: th-enter-up 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .th-enter--1 { animation-delay: 40ms; }
+  .th-enter--2 { animation-delay: 140ms; }
+  .th-enter--3 { animation-delay: 240ms; }
+  .th-enter--4 { animation-delay: 340ms; }
+  .th-enter--media {
+    animation: th-enter-media 850ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  }
+
+  .th-hero__media {
+    overflow: hidden;
+  }
+
+  .th-hero__media img {
+    animation: th-hero-kenburns 18s ease-in-out 1s infinite;
+    will-change: transform;
+  }
+}
+
+/* 3. Nút chính CTA có ánh sáng lướt (Gold Shimmer Sweep) */
+.th-btn--shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.th-btn--shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 245, 220, 0.28) 50%, transparent 75%);
+  transform: translateX(-130%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.th-btn--shimmer:hover::after {
+  transform: translateX(130%);
+}
+
+/* 4. Card sản phẩm cao cấp: nâng nổi, zoom ảnh & ánh lướt nhẹ */
+.th-product-card {
+  position: relative;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 280ms ease;
+}
+
+.th-product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(197, 155, 67, 0.55);
+  box-shadow: 0 18px 36px -14px rgba(45, 27, 15, 0.16);
+}
+
+.th-product-card__media {
+  position: relative;
+  overflow: hidden;
+}
+
+.th-product-card__media img {
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.th-product-card:hover .th-product-card__media img {
+  transform: scale(1.06);
+}
+
+.th-product-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 250, 240, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.th-product-card:hover .th-product-card__media::after {
+  transform: translateX(120%);
+}
+
+/* 5. Scroll-driven Entry Reveal (Native CSS view() + IntersectionObserver fallback) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes th-scroll-reveal {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 26px, 0) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .th-reveal,
+    .th-stagger-grid > .th-product-card {
+      animation: th-scroll-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+  }
+}
+
+/* Fallback class cho trình duyệt chưa hỗ trợ view() timeline */
+.th-js-reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.th-js-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* 6. Bản đồ Google Maps nhúng trên trang Liên hệ */
+.th-map-embed-card {
+  margin-top: 16px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--th-hairline);
+  background: var(--th-surface-card);
+  box-shadow: 0 10px 26px -14px rgba(45, 27, 15, 0.14);
+  transition: transform 280ms ease, box-shadow 280ms ease;
+}
+
+.th-map-embed-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -14px rgba(45, 27, 15, 0.2);
+}
+
+.th-map-embed-card__frame {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  background: var(--th-surface-subtle);
+}
+
+.th-map-embed-card__frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.th-map-embed-card__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 16px;
+  background: var(--th-surface-subtle);
+  color: var(--th-text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-top: 1px solid var(--th-hairline);
+  transition: background 200ms ease, color 200ms ease;
+}
+
+.th-map-embed-card__link:hover {
+  background: var(--th-primary);
+  color: var(--th-on-primary);
+}
+
+.th-map-embed-card__link:hover img {
+  filter: brightness(0) invert(1);
+}
+
+
+/* ==========================================================================
+   V5.0 — PHONG CÁCH XANH INSPIRED MOTION SYSTEM
+   Hero 3-Slide Showcase, Infinite Marquee, Cursor Spotlight 3D Tilt,
+   Animated Counters, Shrinking Glass Header, Circular Back-to-Top & Cart Toast
+   ========================================================================== */
+
+/* 1. Shrinking Glass Header on Scroll */
+.th-header {
+  transition: height 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 280ms ease,
+              background-color 280ms ease;
+}
+
+.th-header.is-scrolled {
+  height: 62px;
+  background: rgba(250, 248, 245, 0.92);
+  box-shadow: 0 10px 30px -14px rgba(45, 27, 15, 0.16);
+}
+
+/* 2. Hero Showcase Slider (Cross-fade + Staggered Text + Progress Bar) */
+.th-hero-slider {
+  display: block !important;
+  padding: 0 !important;
+  min-height: 460px;
+}
+
+.th-hero-slides {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 460px;
+}
+
+.th-hero-slide {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: stretch;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1), visibility 620ms;
+}
+
+.th-hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.th-hero-slide .th-hero__content {
+  padding: 52px 44px 72px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.th-hero-slide .th-hero__media {
+  min-height: 440px;
+  max-height: 490px;
+  overflow: hidden;
+}
+
+.th-hero-slide .th-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 6.2s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: none !important;
+}
+
+.th-hero-slide.is-active .th-hero__media img {
+  transform: scale(1.0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .th-hero-slide .th-slide-anim {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity 580ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 580ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .th-hero-slide.is-active .th-slide-anim {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  .th-hero-slide.is-active .th-slide-anim--1 { transition-delay: 60ms; }
+  .th-hero-slide.is-active .th-slide-anim--2 { transition-delay: 150ms; }
+  .th-hero-slide.is-active .th-slide-anim--3 { transition-delay: 240ms; }
+  .th-hero-slide.is-active .th-slide-anim--4 { transition-delay: 330ms; }
+}
+
+.th-hero-controls {
+  position: absolute;
+  left: 48px;
+  right: 24px;
+  bottom: 20px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.th-hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.th-hero-dot {
+  position: relative;
+  width: 34px;
+  height: 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(45, 27, 15, 0.18);
+  overflow: hidden;
+  cursor: pointer;
+  transition: width 300ms ease, background-color 240ms ease;
+}
+
+.th-hero-dot.is-active {
+  width: 64px;
+  background: rgba(45, 27, 15, 0.22);
+}
+
+.th-hero-dot__fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #5C3A21, #C59B43);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@keyframes th-dot-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.th-hero-dot.is-active .th-hero-dot__fill {
+  animation: th-dot-progress 5.5s linear forwards;
+}
+
+.th-hero-slider:hover .th-hero-dot.is-active .th-hero-dot__fill {
+  animation-play-state: paused;
+}
+
+.th-hero-arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.th-hero-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  color: #2D1B0F;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(45, 27, 15, 0.14);
+  transition: transform 200ms ease, background-color 200ms ease, color 200ms ease;
+}
+
+.th-hero-arrow:hover {
+  background: #2D1B0F;
+  color: #FAF8F5;
+  transform: scale(1.08);
+}
+
+@media (max-width: 960px) {
+  .th-hero-slider,
+  .th-hero-slides {
+    min-height: 0;
+  }
+  .th-hero-slide {
+    grid-template-columns: 1fr;
+  }
+  .th-hero-slide .th-hero__media {
+    order: -1;
+    min-height: 230px;
+    max-height: 260px;
+  }
+  .th-hero-slide .th-hero__content {
+    padding: 24px 20px 64px;
+  }
+  .th-hero-controls {
+    left: 20px;
+    right: 20px;
+    bottom: 16px;
+  }
+}
+
+/* 3. Infinite Smooth Trust Marquee Strip */
+.th-marquee-wrap {
+  margin-top: 22px;
+  border-top: 1px solid var(--th-hairline);
+  border-bottom: 1px solid var(--th-hairline);
+  background: linear-gradient(90deg, #F6F1E9 0%, #FAF7F2 50%, #F6F1E9 100%);
+  overflow: hidden;
+  padding-block: 13px;
+}
+
+.th-marquee {
+  display: flex;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.th-marquee__track {
+  display: flex;
+  flex-shrink: 0;
+  will-change: transform;
+}
+
+.th-marquee__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.th-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 22px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #4A3222;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.th-marquee__star {
+  color: #C59B43;
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes th-marquee-scroll {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, 0, 0); }
+  }
+
+  .th-marquee__track {
+    animation: th-marquee-scroll 28s linear infinite;
+  }
+
+  .th-marquee:hover .th-marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+/* 4. Product Card Interactive Cursor Spotlight & 3D Tilt */
+.th-product-card {
+  --mx: 50%;
+  --my: 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.th-product-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(320px circle at var(--mx) var(--my), rgba(197, 155, 67, 0.16), transparent 65%);
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.th-product-card:hover::before {
+  opacity: 1;
+}
+
+.th-product-card:hover .th-sku-badge {
+  background: #2D1B0F;
+  color: #F4E6C8;
+  border-color: #C59B43;
+  transform: translateY(-1px);
+  transition: all 240ms ease;
+}
+
+.th-product-card .button,
+.th-product-card .add_to_cart_button {
+  position: relative;
+  overflow: hidden;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 200ms ease,
+              box-shadow 200ms ease;
+}
+
+.th-product-card .button:hover,
+.th-product-card .add_to_cart_button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -6px rgba(45, 27, 15, 0.38);
+}
+
+.th-product-card .button:active,
+.th-product-card .add_to_cart_button:active {
+  transform: scale(0.96);
+}
+
+/* 5. About Animated Stats Row */
+.th-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 20px 22px;
+}
+
+.th-stat-box {
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: var(--th-surface-subtle);
+  border: 1px solid var(--th-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: transform 240ms ease, border-color 240ms ease;
+}
+
+.th-stat-box:hover {
+  transform: translateY(-3px);
+  border-color: rgba(197, 155, 67, 0.55);
+}
+
+.th-stat-box__num {
+  font-family: var(--th-font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #5C3A21;
+  line-height: 1.15;
+}
+
+.th-stat-box__label {
+  font-size: 0.78rem;
+  color: var(--th-text-secondary);
+  line-height: 1.3;
+}
+
+@media (max-width: 560px) {
+  .th-stats-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 6. Cart Badge Pop Animation & Toast Notification */
+@keyframes th-cart-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.38); background: #C59B43; }
+  100% { transform: scale(1); }
+}
+
+.th-cart-btn__badge.is-popping {
+  animation: th-cart-pop 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.th-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 84px;
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: #2D1B0F;
+  color: #FAF8F5;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: 0 18px 36px -10px rgba(45, 27, 15, 0.45);
+  border: 1px solid rgba(197, 155, 67, 0.4);
+  transform: translate3d(0, 20px, 0);
+  opacity: 0;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+}
+
+.th-toast.is-open {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.th-toast__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #C59B43;
+}
+
+.th-toast__link {
+  color: #E7C878;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.th-toast__link:hover {
+  text-decoration: underline;
+}
+
+/* 7. Floating Circular Scroll-Progress Back-to-Top Button */
+.th-back-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 110;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  color: #2D1B0F;
+  box-shadow: 0 10px 24px -6px rgba(45, 27, 15, 0.22);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.9);
+  transition: opacity 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+}
+
+.th-back-top.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.th-back-top:hover {
+  background: #2D1B0F;
+  color: #FAF8F5;
+  transform: translate3d(0, -3px, 0) scale(1.06);
+}
+
+.th-back-top__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.th-back-top__track {
+  fill: none;
+  stroke: rgba(45, 27, 15, 0.12);
+  stroke-width: 2.5;
+}
+
+.th-back-top__fill {
+  fill: none;
+  stroke: #C59B43;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 119.38;
+  stroke-dashoffset: 119.38;
+  transition: stroke-dashoffset 80ms linear;
+}
+
+.th-back-top__arrow {
+  position: relative;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+/* ==========================================================================
+   STOREFRONT v4.0.0 — VIETNAMESE HERITAGE E-COMMERCE
+   Palette: #8F1D18 (Crushed Berry) · #FAFAF7 (Porcelain) · #235789 (Baltic Blue) · #FE621D (Blaze Orange)
+   Fonts: Cormorant Garamond (Display) · Dancing Script (Script Accent) · Manrope (Body/UI)
+   ========================================================================== */
+
+body.th-v4 {
+  background-color: var(--th-bg-canvas);
+  color: var(--th-text-primary);
+  font-family: var(--th-font-body);
+  font-kerning: normal;
+  word-spacing: -0.05em;
+  font-variant-numeric: lining-nums;
+}
+
+body.th-v4 button,
+body.th-v4 input,
+body.th-v4 select,
+body.th-v4 textarea,
+body.th-v4 .button {
+  font-family: var(--th-font-body);
+  word-spacing: -0.04em;
+}
+
+body.th-v4 .th-card__price,
+body.th-v4 .th-hotline-pill__num,
+body.th-v4 .th-stat-box__num {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Đảm bảo mọi khối nội dung luôn hiển thị rõ ràng, không bị kẹt opacity:0 */
+body.th-v4 .th-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* Scroll Progress Bar */
+body.th-v4 .th-scroll-progress {
+  background: linear-gradient(90deg, var(--p-berry-700) 0%, var(--p-blaze-500) 55%, var(--p-baltic-700) 100%);
+}
+
+/* Typography Helpers (Playfair Display Italic + Title Case thoáng dấu tiếng Việt) */
+.th-script-eyebrow {
+  font-family: var(--th-font-script);
+  font-style: italic;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--th-secondary);
+  line-height: 1.35;
+  margin: 0 0 6px;
+}
+
+body.th-v4 .th-section-title,
+body.th-v4 .th-shelf__title {
+  font-family: var(--th-font-display);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  color: var(--th-primary);
+  line-height: 1.24;
+}
+
+body.th-v4 .th-section-title {
+  font-size: clamp(1.6rem, 2.4vw, 2.05rem);
+}
+
+/* ---- 1. HEADER 2 TẦNG (Kỳ Anh Layout + Thịnh Vượng Typography) ---- */
+.th-header--v4 {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: var(--th-bg-canvas);
+  box-shadow: 0 2px 16px -4px rgba(31, 23, 21, 0.08);
+  height: auto;
+}
+
+.th-header-top {
+  background: var(--th-header-glass);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--th-hairline);
+}
+
+.th-header-top__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 74px;
+  padding-block: 10px;
+}
+
+.th-header--v4.is-scrolled {
+  box-shadow: 0 6px 20px -6px rgba(31, 23, 21, 0.14);
+}
+
+.th-header--v4 .th-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.th-header--v4 .th-brand__logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+.th-header--v4 .th-brand:hover .th-brand__logo {
+  transform: scale(1.04);
+}
+
+.th-brand__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.th-header--v4 .th-brand__name {
+  font-family: var(--th-font-display);
+  font-size: clamp(1.08rem, 1.5vw, 1.3rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  word-spacing: -0.06em;
+  color: var(--th-primary);
+  line-height: 1.15;
+}
+
+.th-brand__sub {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--th-text-secondary);
+  letter-spacing: 0.02em;
+}
+
+/* Header Search Bar (ghi đè sạch margin & nền xám mặc định của Storefront) */
+.th-header-search {
+  flex: 1 1 360px;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+}
+
+form.th-search-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  margin: 0 !important;
+  background: var(--th-surface-card);
+  border: 1.5px solid var(--th-control-border);
+  border-radius: var(--th-radius-pill);
+  overflow: hidden;
+  padding: 3px 3px 3px 16px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+form.th-search-bar:focus-within {
+  border-color: var(--th-primary);
+  box-shadow: var(--th-focus-halo);
+}
+
+input.th-search-bar__input,
+body.th-v4 .th-search-bar input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  color: var(--th-text-primary);
+  font-family: var(--th-font-body);
+  font-size: 16px;
+  line-height: 1.2;
+  height: 36px;
+  margin: 0 !important;
+  padding: 0 10px 0 0 !important;
+  outline: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input.th-search-bar__input::placeholder {
+  color: var(--th-text-secondary);
+  font-size: 0.9rem;
+}
+
+button.th-search-bar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  border: 0 !important;
+  border-radius: var(--th-radius-pill) !important;
+  background: var(--th-primary) !important;
+  color: var(--th-on-primary) !important;
+  font-family: var(--th-font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 160ms ease;
+}
+
+button.th-search-bar__btn:hover {
+  background: var(--th-primary-hover) !important;
+}
+
+.th-search-bar__btn img {
+  filter: brightness(0) invert(1);
+}
+
+/* Hotline Pill (Baltic Blue #235789 — cùng chiều cao 44px với thanh tìm kiếm & giỏ hàng) */
+.th-hotline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--th-radius-pill);
+  background: var(--th-secondary-soft);
+  border: 1px solid rgba(35, 87, 137, 0.22);
+  color: var(--th-secondary);
+  transition: background-color 160ms ease, border-color 160ms ease;
+  flex-shrink: 0;
+}
+
+.th-hotline-pill:hover {
+  background: var(--th-secondary);
+  color: var(--p-white);
+  border-color: var(--th-secondary);
+}
+
+.th-hotline-pill:hover img {
+  filter: brightness(0) invert(1);
+}
+
+.th-hotline-pill__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.th-hotline-pill__label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.th-hotline-pill__num {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Cart Button (Crushed Berry + Blaze Orange Count Badge) */
+body.th-v4 .th-cart-btn {
+  background: var(--th-primary);
+  color: var(--th-on-primary);
+  border: 1px solid var(--th-primary);
+  border-radius: var(--th-radius-pill);
+  padding: 8px 14px;
+  min-height: 44px;
+}
+
+body.th-v4 .th-cart-btn:hover {
+  background: var(--th-primary-hover);
+  border-color: var(--th-primary-hover);
+  color: var(--th-on-primary);
+}
+
+body.th-v4 .th-cart-btn img {
+  filter: brightness(0) invert(1);
+}
+
+body.th-v4 .th-cart-btn__badge {
+  background: var(--p-blaze-500);
+  color: var(--p-ink-900);
+  font-weight: 800;
+  min-width: 22px;
+  height: 22px;
+}
+
+/* Tier 2: Category Navigation Bar (#8F1D18 Crushed Berry) */
+.th-catbar {
+  background: var(--th-primary);
+  color: var(--th-on-primary);
+}
+
+.th-catbar__inner {
+  display: flex;
+  align-items: center;
+}
+
+.th-catbar__list {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.th-catbar__list::-webkit-scrollbar {
+  display: none;
+}
+
+.th-catbar__link {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  height: 44px;
+  padding: 0 12px;
+  font-family: var(--th-font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  position: relative;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.th-catbar__link::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 3px;
+  background: var(--p-blaze-500);
+  transform: scaleX(0);
+  transition: transform 200ms ease;
+}
+
+.th-catbar__link:hover,
+.th-catbar__link.is-active {
+  background: rgba(0, 0, 0, 0.16);
+  color: #FFFFFF;
+}
+
+.th-catbar__link.is-active::after,
+.th-catbar__link:hover::after {
+  transform: scaleX(1);
+}
+
+.th-mobile-menu__link--sub {
+  padding-left: 24px;
+  font-size: 0.92rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.th-mobile-menu__count {
+  font-family: var(--th-font-mono);
+  font-size: 0.75rem;
+  color: var(--th-secondary);
+  background: var(--th-secondary-soft);
+  padding: 2px 8px;
+  border-radius: var(--th-radius-pill);
+}
+
+/* ---- 2. HERO SHOWCASE + CATEGORY SIDEBAR (Kỳ Anh Style) ---- */
+body.th-v4 .th-hero-wrap {
+  padding: 24px 0 20px;
+}
+
+.th-hero-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.th-cat-sidebar {
+  background: var(--th-surface-card);
+  border: 1px solid var(--th-hairline);
+  border-radius: var(--th-radius-hero);
+  box-shadow: var(--th-shadow-card);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.th-cat-sidebar__head {
+  background: var(--th-primary);
+  color: #FFFFFF;
+  padding: 14px 18px;
+  font-family: var(--th-font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.th-cat-sidebar__list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  flex: 1;
+}
+
+.th-cat-sidebar__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--th-text-primary);
+  border-left: 3px solid transparent;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.th-cat-sidebar__link:hover {
+  background: var(--th-primary-soft);
+  color: var(--th-primary);
+  border-left-color: var(--th-primary);
+}
+
+.th-cat-sidebar__count {
+  font-family: var(--th-font-mono);
+  font-size: 0.75rem;
+  color: var(--th-text-secondary);
+  background: var(--th-surface-subtle);
+  padding: 2px 8px;
+  border-radius: var(--th-radius-pill);
+}
+
+.th-cat-sidebar__footer {
+  padding: 12px 18px;
+  border-top: 1px solid var(--th-hairline);
+  background: var(--th-surface-subtle);
+}
+
+.th-cat-sidebar__all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--th-secondary);
+}
+
+.th-cat-sidebar__all:hover {
+  color: var(--th-primary);
+}
+
+/* Hero Slider Overrides for v4 */
+body.th-v4 .th-hero {
+  border-radius: var(--th-radius-hero);
+  background: var(--th-surface-subtle);
+  border: 1px solid var(--th-hairline);
+  min-height: 440px;
+  overflow: hidden;
+}
+
+body.th-v4 .th-hero__media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  overflow: hidden;
+  border-radius: 0;
+}
+
+body.th-v4 .th-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+}
+
+body.th-v4 .th-hero-arrow:focus-visible {
+  outline: 2px solid var(--th-primary);
+  outline-offset: 2px;
+}
+
+body.th-v4 .th-hero__content {
+  padding: 36px 36px 56px;
+}
+
+body.th-v4 .th-hero__title {
+  font-family: var(--th-font-display);
+  font-size: clamp(1.7rem, 2.35vw, 2.2rem);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.015em;
+  word-spacing: -0.06em;
+  text-wrap: balance;
+  color: var(--th-primary);
+  line-height: 1.22;
+}
+
+body.th-v4 .th-hero__desc {
+  color: var(--th-text-secondary);
+}
+
+body.th-v4 .th-hero-dot.is-active {
+  background: rgba(143, 29, 24, 0.18);
+}
+
+body.th-v4 .th-hero-dot__fill {
+  background: var(--th-primary);
+}
+
+body.th-v4 .th-hero-dot.is-active .th-hero-dot__fill {
+  animation: th-dot-progress 4.5s linear forwards;
+}
+
+body.th-v4 .th-hero-slider:hover .th-hero-dot.is-active .th-hero-dot__fill {
+  animation-play-state: running;
+}
+
+body.th-v4 .th-hero-arrow {
+  border-color: var(--th-hairline);
+  color: var(--th-primary);
+}
+
+body.th-v4 .th-hero-arrow:hover {
+  background: var(--th-primary);
+  color: #FFFFFF;
+}
+
+/* Buttons (Crushed Berry Primary + Baltic Blue Secondary) */
+body.th-v4 .th-btn--primary {
+  background: var(--th-primary);
+  color: var(--th-on-primary);
+  border: 1.5px solid var(--th-primary);
+  border-radius: var(--th-radius-control);
+}
+
+body.th-v4 .th-btn--primary:hover {
+  background: var(--th-primary-hover);
+  border-color: var(--th-primary-hover);
+  color: var(--th-on-primary);
+}
+
+body.th-v4 .th-btn--secondary {
+  background: transparent;
+  color: var(--th-secondary);
+  border: 1.5px solid var(--th-secondary);
+  border-radius: var(--th-radius-control);
+}
+
+body.th-v4 .th-btn--secondary:hover {
+  background: var(--th-secondary);
+  color: #FFFFFF;
+}
+
+/* ---- 3. DẢI CAM KẾT 4 CỘT (Baltic Blue #235789 Trust Strip) ---- */
+.th-trust-strip {
+  padding: 12px 0 28px;
+}
+
+.th-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.th-trust-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 14px;
+  background: var(--th-surface-card);
+  border: 1px solid rgba(35, 87, 137, 0.16);
+  border-top: 3px solid var(--th-secondary);
+  border-radius: var(--th-radius-card);
+  box-shadow: var(--th-shadow-card);
+}
+
+.th-trust-card__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--th-secondary-soft);
+  color: var(--th-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.th-trust-card__title {
+  font-family: var(--th-font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  word-spacing: -0.05em;
+  color: var(--th-text-primary);
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+.th-trust-card__desc {
+  font-size: 0.8125rem;
+  color: var(--th-text-secondary);
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* ---- 4. LƯỚI 7 DANH MỤC CÓ ẢNH THẬT (Project Image Folders) ---- */
+.th-section--cats {
+  padding: 40px 0 52px;
+}
+
+.th-section-head--center {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.th-section-divider {
+  width: 68px;
+  height: 3px;
+  margin: 12px auto 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--p-berry-700), var(--p-blaze-500));
+}
+
+.th-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.th-cat-tile {
+  display: flex;
+  flex-direction: column;
+  background: var(--th-surface-card);
+  border: 1px solid var(--th-hairline);
+  border-radius: var(--th-radius-card);
+  overflow: hidden;
+  box-shadow: var(--th-shadow-card);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.th-cat-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--th-shadow-hover);
+  border-color: rgba(143, 29, 24, 0.32);
+}
+
+.th-cat-tile__media {
+  aspect-ratio: 1 / 1;
+  background: var(--th-surface-subtle);
+  overflow: hidden;
+}
+
+.th-cat-tile__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 320ms ease;
+}
+
+.th-cat-tile:hover .th-cat-tile__media img {
+  transform: scale(1.06);
+}
+
+.th-cat-tile__body {
+  padding: 12px 10px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.th-cat-tile__name {
+  font-family: var(--th-font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--th-text-primary);
+  line-height: 1.3;
+}
+
+.th-cat-tile:hover .th-cat-tile__name {
+  color: var(--th-primary);
+}
+
+.th-cat-tile__count {
+  font-family: var(--th-font-mono);
+  font-size: 0.72rem;
+  color: var(--th-secondary);
+}
+
+/* ---- 5. KỆ SẢN PHẨM THEO NHÓM HÀNG (Kỳ Anh Shelves) ---- */
+.th-shelf {
+  padding: 44px 0;
+}
+
+.th-shelf--alt {
+  background: var(--th-surface-subtle);
+  border-block: 1px solid var(--th-hairline);
+}
+
+.th-shelf__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--th-hairline);
+  position: relative;
+}
+
+.th-shelf__head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 96px;
+  height: 2px;
+  background: var(--th-primary);
+}
+
+.th-shelf__title {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  margin: 0;
+}
+
+.th-shelf__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--th-secondary);
+  white-space: nowrap;
+  padding: 6px 14px;
+  border-radius: var(--th-radius-pill);
+  border: 1px solid rgba(35, 87, 137, 0.25);
+  background: var(--th-surface-card);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.th-shelf__more:hover {
+  background: var(--th-secondary);
+  color: #FFFFFF;
+}
+
+.th-price-notice {
+  margin: 0 0 22px;
+  padding: 10px 16px;
+  border-radius: var(--th-radius-control);
+  background: var(--th-secondary-soft);
+  border-left: 3px solid var(--th-secondary);
+  color: var(--th-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.th-product-grid--4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Product Card Overrides (Crushed Berry Price & CTA + Blaze Orange Badge) */
+body.th-v4 .th-card {
+  border-radius: var(--th-radius-card);
+  border: 1px solid var(--th-hairline);
+  box-shadow: var(--th-shadow-card);
+}
+
+body.th-v4 .th-card:hover {
+  box-shadow: var(--th-shadow-hover);
+  border-color: rgba(143, 29, 24, 0.25);
+}
+
+body.th-v4 .th-card__badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: var(--th-radius-pill);
+  background: var(--th-accent-spark-soft);
+  border: 1px solid var(--th-accent-spark);
+  color: var(--th-accent-spark-text);
+  font-family: var(--th-font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+body.th-v4 .th-card__title {
+  font-family: var(--th-font-body);
+  font-weight: 600;
+  font-size: 0.96rem;
+  line-height: 1.42;
+}
+
+body.th-v4 .th-card__price {
+  color: var(--th-primary);
+  font-weight: 800;
+}
+
+body.th-v4 .th-card__add-btn {
+  background: var(--th-primary) !important;
+  color: #FFFFFF !important;
+  border-radius: var(--th-radius-control) !important;
+}
+
+body.th-v4 .th-card__add-btn:hover {
+  background: var(--th-primary-hover) !important;
+}
+
+body.th-v4 .th-chip {
+  background: var(--th-surface-subtle);
+  color: var(--th-text-primary);
+  border: 1px solid var(--th-hairline);
+}
+
+body.th-v4 .th-chip:hover {
+  background: var(--th-primary-soft);
+  color: var(--th-primary);
+  border-color: rgba(143, 29, 24, 0.25);
+}
+
+body.th-v4 .th-chip.is-active {
+  background: var(--th-primary);
+  color: #FFFFFF;
+  border-color: var(--th-primary);
+}
+
+/* ---- 6. VỀ CHÚNG TÔI & CONSULT CARD ---- */
+body.th-v4 .th-stat-box {
+  border-top: 3px solid var(--th-primary);
+  background: var(--th-surface-card);
+}
+
+body.th-v4 .th-stat-box__num {
+  font-family: var(--th-font-display);
+  color: var(--th-primary);
+}
+
+body.th-v4 .th-consult-card {
+  border-top: 4px solid var(--th-primary);
+}
+
+body.th-v4 .th-consult-card__title {
+  font-family: var(--th-font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--th-primary);
+}
+
+/* ---- 7. FOOTER, TOAST & BACK-TO-TOP ---- */
+.th-footer--v4 {
+  background: var(--th-surface-subtle);
+  border-top: 3px solid var(--th-primary);
+}
+
+.th-footer--v4 .th-footer__title {
+  font-family: var(--th-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--th-primary);
+}
+
+.th-footer--v4 .th-footer__brand-name {
+  font-family: var(--th-font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--th-primary);
+}
+
+.th-footer__tagline {
+  font-family: var(--th-font-script);
+  font-size: 1.15rem;
+  color: var(--th-secondary);
+  margin: 2px 0 6px;
+}
+
+.th-footer__accent-link {
+  color: var(--th-secondary);
+  font-weight: 700;
+}
+
+.th-footer__accent-link:hover {
+  color: var(--th-primary);
+  text-decoration: underline;
+}
+
+.th-footer--v4 .th-footer__social {
+  color: var(--th-secondary);
+  border-color: rgba(35, 87, 137, 0.28);
+}
+
+.th-footer--v4 .th-footer__social:hover {
+  background: var(--th-secondary);
+  color: #FFFFFF;
+}
+
+body.th-v4 .th-toast {
+  background: var(--p-berry-900);
+}
+
+body.th-v4 .th-toast__dot {
+  background: var(--p-blaze-500);
+}
+
+body.th-v4 .th-toast__link {
+  color: #FFD1BA;
+}
+
+body.th-v4 .th-back-top {
+  color: var(--th-primary);
+}
+
+body.th-v4 .th-back-top:hover {
+  background: var(--th-primary);
+  color: #FFFFFF;
+}
+
+body.th-v4 .th-back-top__fill {
+  stroke: var(--p-blaze-500);
+}
+
+/* ---- RESPONSIVE BREAKPOINTS (1280px -> 1024px -> 960px -> 600px -> 390px) ---- */
+@media (max-width: 1120px) {
+  .th-cat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .th-product-grid--4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .th-header-search,
+  .th-hotline-pill,
+  .th-catbar,
+  .th-cat-sidebar {
+    display: none;
+  }
+
+  .th-header-top__inner {
+    min-height: 64px;
+    padding-block: 8px;
+  }
+
+  .th-header--v4 .th-brand__logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .th-brand__sub {
+    display: none;
+  }
+
+  .th-hero-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .th-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .th-cat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .th-product-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  body.th-v4 .th-container {
+    padding-inline: 14px;
+  }
+
+  .th-header-top__inner {
+    gap: 8px;
+  }
+
+  .th-header--v4 .th-brand {
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .th-brand__text {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .th-header--v4 .th-brand__logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .th-header--v4 .th-brand__name {
+    font-size: 0.88rem;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .th-header--v4 .th-header__actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  body.th-v4 .th-cart-btn {
+    padding: 6px 10px;
+    min-height: 38px;
+    gap: 5px;
+  }
+
+  body.th-v4 .th-cart-btn__label {
+    display: none;
+  }
+
+  body.th-v4 .th-icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .th-trust-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .th-cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .th-shelf__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  body.th-v4 .th-hero__content {
+    padding: 24px 20px 48px;
+  }
+}
+
+
+/* ---- 8. THẺ THANH TOÁN CHUYỂN KHOẢN VIETQR (MB BANK — BACS) ---- */
+.th-bacs-intro {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  color: var(--th-text-secondary);
+}
+
+.th-vietqr-box {
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 16px;
+  background: var(--th-surface-card);
+  border: 1px solid rgba(35, 87, 137, 0.22);
+  border-top: 3px solid var(--th-secondary);
+  border-radius: var(--th-radius-card);
+  box-shadow: var(--th-shadow-card);
+  margin: 8px 0 4px;
+}
+
+.th-vietqr-box__img-wrap {
+  background: #FFFFFF;
+  border: 1px solid var(--th-hairline);
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.th-vietqr-box__img-wrap img,
+#payment .payment_methods li .th-vietqr-box__img-wrap img,
+body.th-v4 .th-vietqr-box__img-wrap img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  max-width: 100% !important;
+  float: none !important;
+  margin: 0 !important;
+  display: block !important;
+  border-radius: 6px;
+}
+
+.th-vietqr-box__eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--th-secondary);
+}
+
+.th-vietqr-box__bank {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--th-primary);
+}
+
+.th-vietqr-box__meta {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.th-vietqr-box__meta > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--th-hairline);
+  font-size: 0.9rem;
+}
+
+.th-vietqr-box__meta > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.th-vietqr-box__meta dt {
+  color: var(--th-text-secondary);
+  font-weight: 500;
+}
+
+.th-vietqr-box__meta dd {
+  margin: 0;
+  color: var(--th-text-primary);
+}
+
+.th-vietqr-box__acct {
+  font-family: var(--th-font-mono);
+  font-size: 0.98rem;
+  color: var(--th-secondary);
+  letter-spacing: 0.04em;
+}
+
+.th-vietqr-box__amount {
+  color: var(--th-primary);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.th-vietqr-box__meta code {
+  font-family: var(--th-font-mono);
+  font-size: 0.82rem;
+  background: var(--th-secondary-soft);
+  color: var(--th-secondary);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.th-thankyou-vietqr {
+  margin: 20px 0 28px;
+  max-width: 680px;
+}
+
+@media (max-width: 600px) {
+  .th-vietqr-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .th-vietqr-box__img-wrap {
+    max-width: 210px;
+    margin: 0 auto;
+  }
+
+  .th-vietqr-box__meta > div {
+    justify-content: center;
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+/* ==========================================================================
+   STOREFRONT v4.2.0 — STITCH TASTE-DESIGN POLISH
+   (Bento Editorial 7-Cat Grid · Clean Typography Rhythm · GPU Micro-Motion)
+   ========================================================================== */
+
+body.th-v4,
+body.th-v4 button,
+body.th-v4 input,
+body.th-v4 select,
+body.th-v4 textarea,
+body.th-v4 .button,
+body.th-v4 .th-hero__title,
+body.th-v4 .th-brand__name,
+body.th-v4 .th-trust-card__title {
+  word-spacing: normal;
+}
+
+body.th-v4 {
+  font-kerning: normal;
+  line-height: 1.65;
+}
+
+/* Artisanal warm paper micro-texture (fixed non-interactive overlay) */
+body.th-v4::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+body.th-v4 .th-header,
+body.th-v4 .th-main,
+body.th-v4 .th-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Typography hierarchy & balanced Vietnamese measure */
+body.th-v4 .th-hero__desc,
+body.th-v4 .th-about__desc,
+body.th-v4 .th-page-lead {
+  max-width: 60ch;
+  line-height: 1.68;
+}
+
+body.th-v4 .th-section-title {
+  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  letter-spacing: -0.018em;
+}
+
+/* Hero Showcase: Framed Editorial Asymmetry */
+body.th-v4 .th-hero-wrap {
+  padding: clamp(20px, 3vw, 32px) 0 18px;
+}
+
+body.th-v4 .th-hero {
+  background: radial-gradient(circle at 12% 18%, rgba(254, 98, 29, 0.055), transparent 52%),
+    linear-gradient(135deg, #FFFFFF 0%, var(--th-surface-subtle) 100%);
+  border: 1px solid rgba(31, 23, 21, 0.08);
+  box-shadow: 0 16px 40px -18px rgba(31, 23, 21, 0.14);
+}
+
+body.th-v4 .th-hero__content {
+  padding: clamp(32px, 4vw, 52px) clamp(28px, 3.6vw, 48px) 68px;
+}
+
+body.th-v4 .th-hero__title {
+  font-size: clamp(1.62rem, 2.22vw, 2.06rem);
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+  margin-bottom: 14px;
+}
+
+body.th-v4 .th-hero-controls {
+  left: clamp(28px, 3.6vw, 48px);
+  right: 28px;
+  bottom: 24px;
+}
+
+body.th-v4 .th-hero__media {
+  padding: 14px;
+  display: flex;
+  align-items: stretch;
+}
+
+body.th-v4 .th-hero__media img {
+  border-radius: 14px;
+  box-shadow: 0 12px 28px -10px rgba(31, 23, 21, 0.22);
+}
+
+body.th-v4 .th-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+body.th-v4 .th-btn--primary {
+  min-height: 46px;
+  padding: 11px 24px;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px -4px rgba(143, 29, 24, 0.28);
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.th-v4 .th-btn--primary:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 6px -2px rgba(143, 29, 24, 0.25);
+}
+
+.th-hero__consult-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 4px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--th-secondary);
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(35, 87, 137, 0.32);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.th-hero__consult-link span {
+  display: inline-block;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.th-hero__consult-link:hover {
+  color: var(--th-primary);
+  border-bottom-color: var(--th-primary);
+}
+
+.th-hero__consult-link:hover span {
+  transform: translateX(4px);
+}
+
+body.th-v4 .th-hero-slider:hover .th-hero-dot.is-active .th-hero-dot__fill,
+body.th-v4 .th-hero-slider:focus-within .th-hero-dot.is-active .th-hero-dot__fill {
+  animation-play-state: paused;
+}
+
+/* 4-Column Trust Strip with Precision Vector Icons */
+body.th-v4 .th-trust-card {
+  padding: 18px 16px;
+  border: 1px solid rgba(35, 87, 137, 0.14);
+  border-top: 2.5px solid var(--th-secondary);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+}
+
+body.th-v4 .th-trust-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -8px rgba(35, 87, 137, 0.16);
+}
+
+body.th-v4 .th-trust-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(35, 87, 137, 0.14);
+}
+
+/* 10-Column Architectural Bento Grid for 7 Categories */
+body.th-v4 .th-section--cats {
+  padding: clamp(40px, 5vw, 60px) 0;
+}
+
+body.th-v4 .th-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 16px;
+}
+
+body.th-v4 .th-cat-tile {
+  grid-column: span 2;
+  border-radius: 16px;
+  border: 1px solid rgba(31, 23, 21, 0.08);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 280ms ease;
+}
+
+body.th-v4 .th-cat-tile--featured {
+  grid-column: span 5;
+  display: grid;
+  grid-template-columns: 205px minmax(0, 1fr);
+  align-items: center;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FBF8F4 100%);
+  border: 1px solid rgba(143, 29, 24, 0.14);
+}
+
+body.th-v4 .th-cat-tile--featured .th-cat-tile__media {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  min-height: 176px;
+}
+
+body.th-v4 .th-cat-tile--featured .th-cat-tile__body {
+  padding: 20px 24px;
+  text-align: left;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+body.th-v4 .th-cat-tile--featured .th-cat-tile__name {
+  font-family: var(--th-font-display);
+  font-size: 1.24rem;
+  color: var(--th-primary);
+}
+
+.th-cat-tile__desc {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--th-text-secondary);
+}
+
+body.th-v4 .th-cat-tile--featured .th-cat-tile__count {
+  margin-top: 4px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--th-secondary-soft);
+  font-weight: 600;
+}
+
+/* Product Cards: Uniform Alignment, Spotlight Glow & Calm Lift */
+body.th-v4 .th-shelf {
+  padding: clamp(44px, 5vw, 64px) 0;
+}
+
+body.th-v4 .th-card {
+  position: relative;
+  height: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(31, 23, 21, 0.085);
+  box-shadow: 0 4px 16px -4px rgba(31, 23, 21, 0.06);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease, border-color 280ms ease;
+}
+
+body.th-v4 .th-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 35%), rgba(143, 29, 24, 0.05), transparent 60%);
+  transition: opacity 240ms ease;
+}
+
+body.th-v4 .th-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -12px rgba(31, 23, 21, 0.14);
+  border-color: rgba(143, 29, 24, 0.24);
+}
+
+body.th-v4 .th-card:hover::after {
+  opacity: 1;
+}
+
+body.th-v4 .th-card__media {
+  background: #F4EFE7;
+}
+
+body.th-v4 .th-card__media img {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.th-v4 .th-card:hover .th-card__media img {
+  transform: scale(1.045);
+}
+
+body.th-v4 .th-sku-badge {
+  backdrop-filter: blur(6px);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+body.th-v4 .th-card__body {
+  padding: 16px 18px 18px;
+}
+
+body.th-v4 .th-card__actions {
+  width: 100%;
+  padding-top: 6px;
+}
+
+body.th-v4 a.th-card__add-btn.button {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 10px !important;
+  font-weight: 600;
+  transition: background-color 180ms ease, transform 160ms ease;
+}
+
+body.th-v4 a.th-card__add-btn.button:active {
+  transform: translateY(1px);
+}
+
+/* About Showcase & Consult Card */
+body.th-v4 .th-about__media img {
+  border-radius: 18px;
+  box-shadow: 0 20px 44px -14px rgba(31, 23, 21, 0.18);
+}
+
+body.th-v4 .th-stat-box {
+  border-radius: 14px;
+  border: 1px solid rgba(31, 23, 21, 0.08);
+  border-top: 3px solid var(--th-primary);
+  box-shadow: 0 4px 14px -4px rgba(31, 23, 21, 0.05);
+}
+
+body.th-v4 .th-consult-card {
+  border-radius: 18px;
+  box-shadow: 0 18px 42px -16px rgba(31, 23, 21, 0.12);
+}
+
+/* Responsive adjustments for Bento & Mobile Touch Targets */
+@media (max-width: 1120px) {
+  body.th-v4 .th-cat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  body.th-v4 .th-cat-tile,
+  body.th-v4 .th-cat-tile--featured {
+    grid-column: span 2;
+  }
+
+  body.th-v4 .th-cat-tile:not(.th-cat-tile--featured) {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 960px) {
+  body.th-v4 .th-cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  body.th-v4 .th-cat-tile--featured:first-child {
+    grid-column: 1 / -1;
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+
+  body.th-v4 .th-cat-tile--featured:not(:first-child) {
+    grid-column: span 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  body.th-v4 .th-cat-tile--featured:not(:first-child) .th-cat-tile__body {
+    text-align: center;
+    align-items: center;
+    padding: 14px 12px;
+  }
+
+  body.th-v4 .th-cat-tile:not(.th-cat-tile--featured) {
+    grid-column: span 1;
+  }
+
+  body.th-v4 .th-hero__media {
+    padding: 0 14px 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  body.th-v4 .th-hero__content {
+    padding: 24px 18px 54px;
+  }
+
+  body.th-v4 .th-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  body.th-v4 .th-hero__consult-link {
+    justify-content: center;
+  }
+
+  body.th-v4 .th-cat-tile--featured:first-child {
+    grid-template-columns: 1fr;
+  }
+
+  body.th-v4 .th-cat-tile--featured:first-child .th-cat-tile__body {
+    text-align: center;
+    align-items: center;
+    padding: 14px 14px 16px;
+  }
+
+  body.th-v4 .th-cat-tile__desc {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.th-v4 * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

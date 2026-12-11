@@ -8,18 +8,54 @@ import re
 
 from markupsafe import Markup, escape
 
-from odoo import api, exceptions, models
+from odoo import api, exceptions, fields, models
 from odoo.http import request
 
 _logger = logging.getLogger(__name__)
 
 
 class CrmLeadWordPressIntegration(models.Model):
+    """Mở rộng crm.lead để gắn lịch sử tương tác đa kênh và xử lý dữ liệu từ WordPress/WooCommerce."""
+
     _inherit = 'crm.lead'
+
+    # Danh sách các lượt tương tác gắn với cơ hội hiện tại
+    interaction_ids = fields.One2many(
+        comodel_name='th.crm.interaction',
+        inverse_name='lead_id',
+        string='Lịch sử tương tác',
+    )
+
+    # Bộ đếm số lượt tương tác để hiển thị trên Smart Button ở đầu Form View
+    interaction_count = fields.Integer(
+        string='Số lượt tương tác',
+        compute='_compute_interaction_count',
+    )
+
+    @api.depends('interaction_ids')
+    def _compute_interaction_count(self):
+        """Đếm số dòng trong interaction_ids của từng cơ hội."""
+        for lead in self:
+            lead.interaction_count = len(lead.interaction_ids)
+
+    def action_view_interactions(self):
+        """Mở danh sách lượt tương tác được lọc sẵn theo cơ hội đang xem."""
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Lịch sử tương tác',
+            'res_model': 'th.crm.interaction',
+            'view_mode': 'list,form',
+            'domain': [('lead_id', '=', self.id)],
+            'context': {
+                'default_lead_id': self.id,
+                'default_user_id': self.user_id.id or self.env.uid,
+            },
+        }
 
     @api.model
     def _th_resolve_utm(self, source_name='', medium_name='', campaign_name=''):
-        """Find or create UTM Source / Medium / Campaign records safely."""
+        """Tìm hoặc tạo mới bản ghi UTM (Source, Medium, Campaign) theo tên."""
         source_id = False
         medium_id = False
         campaign_id = False
@@ -52,6 +88,7 @@ class CrmLeadWordPressIntegration(models.Model):
 
     @api.model
     def _th_normalize_phone_tail(self, phone):
+        """Lấy 9 chữ số cuối của số điện thoại để so khớp khách hàng cũ (bỏ +84/0 đầu)."""
         digits = re.sub(r'\D+', '', phone or '')
         if len(digits) >= 9:
             return digits[-9:]
@@ -59,10 +96,7 @@ class CrmLeadWordPressIntegration(models.Model):
 
     @api.model
     def _th_find_or_create_partner(self, name, email='', phone='', street='', city=''):
-        """Find existing partner by normalized email/phone (READ-ONLY) or create a new one.
-
-        Strictly never modifies existing res.partner records (protects KH-001..KH-018).
-        """
+        """Tìm khách hàng theo email/SĐT (chỉ đọc, không sửa dữ liệu cũ) hoặc tạo mới res.partner."""
         Partner = self.env['res.partner'].sudo()
         email_clean = (email or '').strip().lower()
         phone_clean = (phone or '').strip()
@@ -94,6 +128,7 @@ class CrmLeadWordPressIntegration(models.Model):
 
     @api.model
     def _th_default_team_and_stage(self):
+        """Lấy đội kinh doanh Khách Lẻ và giai đoạn đầu tiên trong Pipeline làm giá trị mặc định."""
         Team = self.env['crm.team'].sudo()
         team = Team.search([('name', 'ilike', 'Khách Lẻ')], limit=1) or Team.search([], limit=1)
         Stage = self.env['crm.stage'].sudo()
@@ -102,7 +137,7 @@ class CrmLeadWordPressIntegration(models.Model):
 
     @api.model
     def th_create_wp_iframe_lead(self, vals):
-        """Create a crm.lead Opportunity from the embedded /lead-form-wp form."""
+        """Tạo cơ hội crm.lead từ biểu mẫu /lead-form-wp và tự động ghi 1 dòng lịch sử tương tác."""
         contact_name = (vals.get('contact_name') or '').strip()
         phone = (vals.get('phone') or '').strip()
         email_from = (vals.get('email_from') or '').strip()
@@ -153,6 +188,20 @@ class CrmLeadWordPressIntegration(models.Model):
             'campaign_id': campaign_id,
             'description': Markup(''.join(desc_parts)),
         })
+
+        # Tự động ghi nhận 1 lượt tương tác kênh Form Website ngay khi tạo cơ hội
+        summary_text = f'Khách gửi yêu cầu tư vấn qua Form Website ({product_group or "Chung"}).'
+        if notes:
+            summary_text = f'{summary_text} Ghi chú: {notes}'
+        self.env['th.crm.interaction'].sudo().create({
+            'lead_id': lead.id,
+            'channel': 'website_form',
+            'interaction_date': fields.Datetime.now(),
+            'user_id': lead.user_id.id or self.env.uid,
+            'outcome': 'interested',
+            'summary': summary_text,
+        })
+
         _logger.info(
             'Created CRM Opportunity #%s (%s) from /lead-form-wp (partner=%s, utm=%s/%s)',
             lead.id, lead.name, partner.id, utm_source, utm_medium,
@@ -161,6 +210,7 @@ class CrmLeadWordPressIntegration(models.Model):
 
     @api.model
     def _th_verify_wc_signature(self, raw_body, signature_header, secret):
+        """Kiểm tra chữ ký HMAC-SHA256 từ header X-WC-Webhook-Signature của WooCommerce."""
         if not secret or not signature_header:
             return False
         digest = hmac.new(secret.encode('utf-8'), raw_body, hashlib.sha256).digest()
@@ -169,13 +219,7 @@ class CrmLeadWordPressIntegration(models.Model):
 
     @api.model
     def th_process_woo_order_webhook_from_request(self):
-        """Entry point for Odoo 18 Automation Rule (On webhook) and /api/th/webhook/woo-order.
-
-        Handles:
-        - WooCommerce initial webhook save PING (returns HTTP 200 without raising).
-        - HMAC-SHA256 signature verification via X-WC-Webhook-Signature (or X-TH-Webhook-Token).
-        - Idempotent res.partner + crm.lead Opportunity creation for Order created events.
-        """
+        """Điểm vào xử lý HTTP request từ Webhook WooCommerce (bỏ qua ping, kiểm tra chữ ký)."""
         if not request:
             return {'status': 'no_request'}
 
@@ -187,7 +231,7 @@ class CrmLeadWordPressIntegration(models.Model):
         wc_delivery = (headers.get('X-WC-Webhook-Delivery-ID') or '').strip()
         th_token = (headers.get('X-TH-Webhook-Token') or '').strip()
 
-        # 1. Handle WooCommerce Ping cleanly (form-urlencoded "webhook_id=..." or empty payload)
+        # 1. Xử lý gói tin Ping khi WooCommerce kiểm tra kết nối ban đầu
         if wc_event == 'ping':
             _logger.info('WooCommerce webhook ping received (event=ping, delivery=%s)', wc_delivery)
             return {'status': 'ping_ok'}
@@ -204,7 +248,7 @@ class CrmLeadWordPressIntegration(models.Model):
             _logger.info('WooCommerce webhook empty/non-order payload ignored (topic=%s)', wc_topic)
             return {'status': 'ping_ok'}
 
-        # 2. Verify secret if configured in ir.config_parameter (never hardcoded)
+        # 2. Xác thực khóa bí mật lưu trong System Parameters (không hardcode trong mã nguồn)
         secret = (
             self.env['ir.config_parameter'].sudo().get_param('th_crm.woo_webhook_secret') or ''
         ).strip()
@@ -229,7 +273,7 @@ class CrmLeadWordPressIntegration(models.Model):
 
     @api.model
     def th_process_woo_order_webhook(self, payload, delivery_id='', signature_verified=False):
-        """Process a WooCommerce Order created JSON payload into res.partner + crm.lead."""
+        """Chuyển đổi JSON đơn hàng WooCommerce thành res.partner, crm.lead và 1 dòng tương tác."""
         if not isinstance(payload, dict) or not payload.get('id'):
             return {'status': 'ignored_empty'}
 
@@ -237,7 +281,7 @@ class CrmLeadWordPressIntegration(models.Model):
         order_number = str(payload.get('number') or order_id).strip()
         order_tag = f'[WC-#{order_number}]'
 
-        # Idempotency guard: avoid duplicating Opportunity on webhook retry
+        # Chống tạo trùng cơ hội nếu WooCommerce gửi lại cùng một mã đơn
         existing_lead = self.sudo().with_context(active_test=False).search(
             [('name', 'ilike', order_tag)], limit=1
         )
@@ -322,14 +366,14 @@ class CrmLeadWordPressIntegration(models.Model):
             except (TypeError, ValueError):
                 line_fmt = str(item.get('total') or '0')
             item_rows.append(
-                f'<li><code>{escape(sku)}</code> — {escape(item_name)} × <strong>{escape(str(qty))}</strong> ({escape(line_fmt)})</li>'
+                f'<li><code>{escape(sku)}</code> - {escape(item_name)} x <strong>{escape(str(qty))}</strong> ({escape(line_fmt)})</li>'
             )
 
         items_html = '<ul>' + ''.join(item_rows) + '</ul>' if item_rows else '<p>(Không có dòng sản phẩm)</p>'
         full_address = ', '.join([p for p in [street, city] if p]) or '(Chưa cung cấp)'
 
         desc_html = Markup(
-            f'<p><strong>Đơn hàng WooCommerce:</strong> #{escape(order_number)} (ID: {escape(str(order_id))}) · Trạng thái: {escape(order_status)}</p>'
+            f'<p><strong>Đơn hàng WooCommerce:</strong> #{escape(order_number)} (ID: {escape(str(order_id))}) | Trạng thái: {escape(order_status)}</p>'
             f'<p><strong>Phương thức thanh toán:</strong> {escape(payment_title)}</p>'
             f'<p><strong>Tổng tiền COD:</strong> {escape(total_fmt)}</p>'
             f'<p><strong>Nguồn UTM:</strong> Website_WP / WooCommerce</p>'
@@ -338,7 +382,7 @@ class CrmLeadWordPressIntegration(models.Model):
             + (f'<p><strong>Ghi chú khách hàng:</strong> {escape(customer_note)}</p>' if customer_note else '')
             + f'<p><strong>Xác thực Webhook:</strong> '
             + ('Hợp lệ (HMAC-SHA256)' if signature_verified else 'Nội bộ')
-            + (f' · Delivery ID: {escape(delivery_id)}' if delivery_id else '')
+            + (f' | Delivery ID: {escape(delivery_id)}' if delivery_id else '')
             + '</p>'
         )
 
@@ -356,6 +400,17 @@ class CrmLeadWordPressIntegration(models.Model):
             'medium_id': medium_id,
             'description': desc_html,
         })
+
+        # Tự động ghi nhận 1 lượt tương tác kênh WooCommerce COD khi nhận đơn hàng mới
+        self.env['th.crm.interaction'].sudo().create({
+            'lead_id': lead.id,
+            'channel': 'woocommerce_cod',
+            'interaction_date': fields.Datetime.now(),
+            'user_id': lead.user_id.id or self.env.uid,
+            'outcome': 'quoted',
+            'summary': f'Tiếp nhận đơn hàng WooCommerce COD #{order_number} (tổng {total_fmt}).',
+        })
+
         _logger.info(
             'Synced WooCommerce order %s -> crm.lead #%s (partner=%s, total=%s %s)',
             order_tag, lead.id, partner.id, total_amount, currency,
@@ -366,3 +421,59 @@ class CrmLeadWordPressIntegration(models.Model):
             'partner_id': partner.id,
             'order_number': order_number,
         }
+
+    @api.model
+    def _th_handle_wp_form_webhook(self, payload=None):
+        """Nhận JSON Form Liên Hệ WordPress từ Rule On webhook -> tạo crm.lead Source='Website WordPress' (A8a)."""
+        if payload is None and request:
+            raw = request.httprequest.get_data(as_text=True) or '{}'
+            try:
+                payload = json.loads(raw)
+            except Exception:
+                payload = dict(request.params or {})
+        data = payload if isinstance(payload, dict) else {}
+        contact_name = (data.get('name') or data.get('contact_name') or 'Khách hàng Website').strip()
+        email = (data.get('email') or data.get('email_from') or '').strip().lower()
+        phone = (data.get('phone') or '').strip()
+        product_group = (data.get('product_group') or '').strip()
+        description = (data.get('description') or data.get('message') or '').strip()
+
+        # Tìm hoặc tạo khách hàng không trùng email (A8c)
+        partner = self._th_find_or_create_partner(contact_name, email=email, phone=phone)
+        source_id, medium_id, _ = self._th_resolve_utm(
+            source_name='Website WordPress', medium_name='webhook_form'
+        )
+
+        # Phân luồng Sales Team theo nội dung hỏi mua sỉ hay lẻ
+        Team = self.env['crm.team'].sudo()
+        text_lower = f'{product_group} {description}'.lower()
+        if 'sỉ' in text_lower or 'đại lý' in text_lower or 'b2b' in text_lower:
+            team = Team.search([('name', 'ilike', 'Sỉ')], limit=1)
+        else:
+            team = Team.search([('name', 'ilike', 'Lẻ')], limit=1)
+        if not team:
+            team = Team.search([], limit=1)
+
+        lead_title = f"[WP-Form] {product_group or 'Tư vấn trầm hương'} - {contact_name}"
+        lead = self.sudo().create({
+            'name': lead_title,
+            'type': 'lead',
+            'partner_id': partner.id,
+            'contact_name': contact_name,
+            'email_from': email or False,
+            'phone': phone or False,
+            'source_id': source_id,
+            'medium_id': medium_id,
+            'team_id': team.id if team else False,
+            'description': description or 'Khách hàng gửi biểu mẫu tư vấn trên Website WordPress.',
+        })
+        self.env['th.crm.interaction'].sudo().create({
+            'lead_id': lead.id,
+            'channel': 'website_form',
+            'interaction_date': fields.Datetime.now(),
+            'user_id': lead.user_id.id or self.env.uid,
+            'outcome': 'interested',
+            'summary': f'Tiếp nhận Lead từ Form WordPress ({product_group or "Chung"}).',
+        })
+        _logger.info('Created crm.lead #%s from WP Form webhook (Source=Website WordPress)', lead.id)
+        return lead

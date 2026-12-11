@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('TH_CHILD_VERSION', '3.0.0');
+define('TH_CHILD_VERSION', '4.2.0');
 
 /**
  * 1. Theme Setup & Clean Storefront Defaults
@@ -20,11 +20,16 @@ add_action('after_setup_theme', function (): void {
     add_theme_support('post-thumbnails');
     add_theme_support('html5', ['search-form', 'gallery', 'caption', 'style', 'script']);
 
-    // Hide the default Storefront blue bottom demo notice bar (simulation price notice is rendered inline per DESIGN.md v3.0.0)
+    // Hide the default Storefront blue bottom demo notice bar
     if (get_option('woocommerce_demo_store') === 'yes') {
         update_option('woocommerce_demo_store', 'no');
     }
 }, 20);
+
+// Replace default WordPress site icon / favicon with Trầm Hương Thanh Hằng logo
+add_filter('get_site_icon_url', function (): string {
+    return th_asset_url('images/logo-thanh-hang.png');
+}, 99);
 
 /**
  * Deliver WooCommerce webhooks synchronously on checkout shutdown so local Docker
@@ -63,7 +68,7 @@ add_filter('wp_resource_hints', function (array $urls, string $relation_type): a
 add_action('wp_enqueue_scripts', function (): void {
     wp_enqueue_style(
         'th-google-fonts',
-        'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap',
+        'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap',
         [],
         null
     );
@@ -89,6 +94,44 @@ add_action('wp_enqueue_scripts', function (): void {
         'if(typeof HTMLElement!=="undefined"&&!Object.hasOwn(HTMLElement.prototype,"popover")){import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(()=>{});}',
         'before'
     );
+
+    if (is_page('tu-van-ngu-hanh')) {
+        $nh_css = get_stylesheet_directory() . '/assets/css/th-ngu-hanh.css';
+        $nh_js  = get_stylesheet_directory() . '/assets/js/th-ngu-hanh.js';
+        if (file_exists($nh_css)) {
+            wp_enqueue_style(
+                'th-ngu-hanh',
+                get_stylesheet_directory_uri() . '/assets/css/th-ngu-hanh.css',
+                ['th-storefront-v3'],
+                (string) filemtime($nh_css)
+            );
+        }
+        wp_enqueue_script(
+            'gsap-core',
+            'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js',
+            [],
+            '3.12.5',
+            ['strategy' => 'defer', 'in_footer' => true]
+        );
+        if (file_exists($nh_js)) {
+            wp_enqueue_script(
+                'th-ngu-hanh-js',
+                get_stylesheet_directory_uri() . '/assets/js/th-ngu-hanh.js',
+                ['gsap-core'],
+                (string) filemtime($nh_js),
+                ['strategy' => 'defer', 'in_footer' => true]
+            );
+            wp_add_inline_script(
+                'th-ngu-hanh-js',
+                'Object.assign(window.thNguHanhData = window.thNguHanhData || {}, ' . wp_json_encode([
+                    'ajaxUrl'        => admin_url('admin-ajax.php'),
+                    'nonce'          => wp_create_nonce('th_nguhanh_lead_nonce'),
+                    'wcAddToCartUrl' => home_url('/?wc-ajax=add_to_cart'),
+                ]) . ');',
+                'before'
+            );
+        }
+    }
 }, 30);
 
 /**
@@ -140,10 +183,59 @@ function th_get_7_categories(): array {
 }
 
 /**
+ * 4b. Helper: Category Thumbnail URL from Optimized Project Assets (v4.0)
+ */
+function th_get_category_image_url(string $slug): string {
+    $map = [
+        'chuoi-hat-tram'  => 'images/categories/cat-chuoi-hat-tram.jpg',
+        'nhang-tram'      => 'images/categories/cat-nhang-tram.jpg',
+        'lu-xong-tram'    => 'images/categories/cat-lu-xong-tram.jpg',
+        'tu-dan-go-sua'   => 'images/categories/cat-tu-dan-go-sua.jpg',
+        'cay-canh-tram'   => 'images/categories/cat-cay-canh-tram.jpg',
+        'tuong-phat-tram' => 'images/categories/cat-tuong-phat-tram.jpg',
+        'tram-hut-thuoc'  => 'images/categories/cat-tram-hut-thuoc.jpg',
+    ];
+    $rel = $map[$slug] ?? 'images/about-showroom.jpg';
+    return th_asset_url($rel);
+}
+
+/**
+ * 4b2. Helper: Clean 1.5px Vector Icons for Trust Strip (Stitch Taste-Design)
+ */
+function th_get_trust_icon_svg(string $key): string {
+    $icons = [
+        'natural'  => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+        'cod'      => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>',
+        'showroom' => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+        'consult'  => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>',
+    ];
+    return $icons[$key] ?? $icons['natural'];
+}
+
+/**
+ * 4c. Helper: Fetch Published WooCommerce Products by Category Slugs (v4.0 Shelves)
+ *
+ * @param string[] $slugs
+ * @return WC_Product[]
+ */
+function th_get_products_by_cats(array $slugs, int $limit = 4): array {
+    if (!function_exists('wc_get_products') || empty($slugs)) {
+        return [];
+    }
+    return wc_get_products([
+        'status'   => 'publish',
+        'limit'    => $limit,
+        'category' => $slugs,
+        'orderby'  => 'menu_order',
+        'order'    => 'ASC',
+    ]);
+}
+
+/**
  * 5. Render Semantic Product Card (<article class="th-card">)
  *    Uses genuine WooCommerce AJAX Add-to-Cart attributes so core cart/checkout flow works natively.
  */
-function th_render_product_card(WC_Product $product): void {
+function th_render_product_card(WC_Product $product, string $badge_label = ''): void {
     $prod_id   = $product->get_id();
     $sku       = $product->get_sku();
     $title     = $product->get_name();
@@ -159,9 +251,13 @@ function th_render_product_card(WC_Product $product): void {
         $cat_slugs = array_map(static fn(WP_Term $t): string => $t->slug, $terms);
     }
 
-    $img_id  = $product->get_image_id();
-    $img_src = $img_id ? wp_get_attachment_image_url($img_id, 'woocommerce_thumbnail') : wc_placeholder_img_src('woocommerce_thumbnail');
-    $img_alt = $img_id ? (string) get_post_meta($img_id, '_wp_attachment_image_alt', true) : '';
+    $img_id     = $product->get_image_id();
+    $img_src    = $img_id ? wp_get_attachment_image_url($img_id, 'large') : wc_placeholder_img_src('woocommerce_single');
+    if (!$img_src && $img_id) {
+        $img_src = wp_get_attachment_image_url($img_id, 'full');
+    }
+    $img_srcset = $img_id ? (string) wp_get_attachment_image_srcset($img_id, 'large') : '';
+    $img_alt    = $img_id ? (string) get_post_meta($img_id, '_wp_attachment_image_alt', true) : '';
     if ($img_alt === '') {
         $img_alt = $title;
     }
@@ -172,12 +268,19 @@ function th_render_product_card(WC_Product $product): void {
       <a class="th-card__media" href="<?php echo esc_url($permalink); ?>" tabindex="-1" aria-hidden="true">
         <img
           src="<?php echo esc_url($img_src); ?>"
+          <?php if ($img_srcset !== '') : ?>
+            srcset="<?php echo esc_attr($img_srcset); ?>"
+            sizes="(max-width: 560px) 50vw, (max-width: 960px) 33vw, 400px"
+          <?php endif; ?>
           alt="<?php echo esc_attr($img_alt); ?>"
-          width="384"
-          height="384"
+          width="600"
+          height="600"
           loading="lazy"
           decoding="async"
         >
+        <?php if ($badge_label !== '') : ?>
+          <span class="th-card__badge"><?php echo esc_html($badge_label); ?></span>
+        <?php endif; ?>
         <?php if ($sku !== '') : ?>
           <span class="th-sku-badge"><?php echo esc_html($sku); ?></span>
         <?php endif; ?>
@@ -317,15 +420,15 @@ add_action('template_redirect', function (): void {
   <title>Biểu mẫu Đăng ký tư vấn — Trầm Hương Thanh Hằng</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
       background: #FFFFFF;
-      color: #1F1916;
-      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      color: #1F1715;
+      font-family: 'Lora', Georgia, serif;
       font-size: 16px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
@@ -350,8 +453,8 @@ add_action('template_redirect', function (): void {
     .th-input::placeholder { color: #635750; opacity: 0.9; }
     .th-input:focus-visible {
       outline: none;
-      border-color: #2C211D;
-      box-shadow: 0 0 0 3px rgba(44, 33, 29, 0.14);
+      border-color: #8F1D18;
+      box-shadow: 0 0 0 3px rgba(143, 29, 24, 0.16);
     }
     select.th-input {
       appearance: none;
@@ -383,7 +486,7 @@ add_action('template_redirect', function (): void {
       padding: 10px 22px;
       border: 0;
       border-radius: 8px;
-      background: #2C211D;
+      background: #8F1D18;
       color: #FFFFFF;
       font-family: inherit;
       font-size: 15px;
@@ -391,9 +494,9 @@ add_action('template_redirect', function (): void {
       cursor: pointer;
       transition: background-color 160ms ease;
     }
-    .th-submit:hover { background: #42322C; }
+    .th-submit:hover { background: #721511; }
     .th-submit:focus-visible {
-      outline: 2px solid #2C211D;
+      outline: 2px solid #8F1D18;
       outline-offset: 2px;
     }
     .th-meta {
@@ -455,7 +558,7 @@ add_action('template_redirect', function (): void {
     </div>
     <div class="th-actions">
       <button class="th-submit" type="submit">Đăng ký tư vấn</button>
-      <p class="th-meta">UTM_source=Website_WP · &lt;iframe&gt; /lead-form-wp</p>
+      <p class="th-meta">UTM_source=Website WordPress · &lt;iframe&gt; /lead-form-wp</p>
     </div>
   </form>
   <script>
@@ -479,3 +582,139 @@ add_action('template_redirect', function (): void {
     <?php
     exit;
 });
+
+
+/**
+ * 9. Hiển thị thẻ VietQR MB Bank (LA VI NHAN TAI - 0824656747) tại Checkout BACS & Trang Xác nhận đơn hàng
+ */
+function th_get_vietqr_card_html(?WC_Order $order = null): string {
+    $qr_url    = th_asset_url('images/vietqr-mbbank.jpg');
+    $note_text = $order
+        ? 'TH' . $order->get_order_number() . ' ' . preg_replace('/\D+/', '', (string) $order->get_billing_phone())
+        : 'Tram Huong Thanh Hang + So dien thoai';
+    $amount_html = $order
+        ? number_format((float) $order->get_total(), 0, ',', '.') . ' ₫'
+        : '';
+
+    ob_start();
+    ?>
+    <div class="th-vietqr-box">
+      <div class="th-vietqr-box__img-wrap">
+        <img
+          src="<?php echo esc_url($qr_url); ?>"
+          alt="Mã VietQR MB Bank - LA VI NHAN TAI - 0824656747"
+          width="220"
+          height="278"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+      <div class="th-vietqr-box__info">
+        <p class="th-vietqr-box__eyebrow">Chuyển khoản nhanh 24/7 · VietQR</p>
+        <h4 class="th-vietqr-box__bank">Ngân hàng TMCP Quân đội (MB Bank)</h4>
+        <dl class="th-vietqr-box__meta">
+          <div>
+            <dt>Chủ tài khoản</dt>
+            <dd><strong>LA VI NHAN TAI</strong></dd>
+          </div>
+          <div>
+            <dt>Số tài khoản</dt>
+            <dd><strong class="th-vietqr-box__acct">0824656747</strong></dd>
+          </div>
+          <?php if ($amount_html !== '') : ?>
+            <div>
+              <dt>Số tiền cần chuyển</dt>
+              <dd><strong class="th-vietqr-box__amount"><?php echo esc_html($amount_html); ?></strong></dd>
+            </div>
+          <?php endif; ?>
+          <div>
+            <dt>Nội dung chuyển khoản</dt>
+            <dd><code><?php echo esc_html(trim($note_text)); ?></code></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+    <?php
+    return trim((string) ob_get_clean());
+}
+
+add_filter('woocommerce_gateway_description', function (string $description, string $gateway_id): string {
+    if ($gateway_id !== 'bacs') {
+        return $description;
+    }
+    return '<p class="th-bacs-intro">' . wp_kses_post($description) . '</p>' . th_get_vietqr_card_html(null);
+}, 20, 2);
+
+add_action('woocommerce_thankyou_bacs', function (int $order_id): void {
+    $order = wc_get_order($order_id);
+    if (!$order instanceof WC_Order) {
+        return;
+    }
+    echo '<section class="th-thankyou-vietqr" aria-label="Thông tin chuyển khoản VietQR">';
+    echo th_get_vietqr_card_html($order); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+    echo '</section>';
+}, 15);
+
+/**
+ * Proxy server-side đẩy yêu cầu tư vấn Ngũ Hành về Odoo CRM webhook (ẩn URL webhook khỏi trình duyệt).
+ */
+function th_handle_ngu_hanh_lead_ajax(): void {
+    if (!check_ajax_referer('th_nguhanh_lead_nonce', 'nonce', false)) {
+        wp_send_json_error(['message' => 'Phiên làm việc đã hết hạn, vui lòng tải lại trang.'], 403);
+    }
+
+    $name    = isset($_POST['name']) ? sanitize_text_field(wp_unslash($_POST['name'])) : '';
+    $phone   = isset($_POST['phone']) ? sanitize_text_field(wp_unslash($_POST['phone'])) : '';
+    $email   = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
+    $element = isset($_POST['element']) ? sanitize_text_field(wp_unslash($_POST['element'])) : 'Mệnh Mộc';
+    $birth   = isset($_POST['birth_info']) ? sanitize_text_field(wp_unslash($_POST['birth_info'])) : '';
+    $skus    = isset($_POST['recommended_skus']) ? sanitize_text_field(wp_unslash($_POST['recommended_skus'])) : '';
+    $note    = isset($_POST['note']) ? sanitize_textarea_field(wp_unslash($_POST['note'])) : '';
+
+    if ($name === '' || $phone === '') {
+        wp_send_json_error(['message' => 'Vui lòng nhập đầy đủ Họ tên và Số điện thoại để chuyên viên liên hệ.'], 400);
+    }
+
+    $webhook_url = (string) get_option('th_odoo_wp_webhook_url', '');
+    if ($webhook_url === '') {
+        wp_send_json_error(['message' => 'Kênh tiếp nhận tự động đang bảo trì. Quý khách vui lòng gọi 0824.656.747.'], 503);
+    }
+
+    $desc_lines = array_filter([
+        'Nguồn: Trang Tư vấn Ngũ Hành (/tu-van-ngu-hanh/)',
+        'Bản mệnh chọn: ' . $element,
+        $birth !== '' ? 'Thông tin năm sinh: ' . $birth : '',
+        $skus !== '' ? 'Top 3 sản phẩm đề xuất: ' . $skus : '',
+        $note !== '' ? 'Ghi chú khách hàng: ' . $note : '',
+    ]);
+
+    $payload = [
+        'name'          => '[Ngũ Hành - ' . $element . '] ' . $name,
+        'contact_name'  => $name,
+        'phone'         => $phone,
+        'email'         => $email !== '' ? $email : 'khach.nguhanh@example.com',
+        'product_group' => 'Tư vấn Ngũ Hành - ' . $element,
+        'description'   => implode("\n", $desc_lines),
+    ];
+
+    $resp = wp_remote_post($webhook_url, [
+        'timeout' => 12,
+        'headers' => ['Content-Type' => 'application/json'],
+        'body'    => wp_json_encode($payload),
+    ]);
+
+    if (is_wp_error($resp)) {
+        wp_send_json_error(['message' => 'Không kết nối được hệ thống CRM lúc này. Vui lòng thử lại sau.'], 502);
+    }
+
+    $code = (int) wp_remote_retrieve_response_code($resp);
+    if ($code < 200 || $code >= 300) {
+        wp_send_json_error(['message' => 'Hệ thống CRM phản hồi mã ' . $code . '. Vui lòng thử lại hoặc gọi hotline.'], 502);
+    }
+
+    wp_send_json_success([
+        'message' => 'Đã ghi nhận yêu cầu tư vấn ' . $element . ' về CRM Trầm Hương Thanh Hằng. Chuyên viên sẽ liên hệ trong ngày.',
+    ]);
+}
+add_action('wp_ajax_th_nguhanh_lead', 'th_handle_ngu_hanh_lead_ajax');
+add_action('wp_ajax_nopriv_th_nguhanh_lead', 'th_handle_ngu_hanh_lead_ajax');

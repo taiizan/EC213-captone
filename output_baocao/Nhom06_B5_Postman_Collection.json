@@ -1,0 +1,150 @@
+{
+  "info": {
+    "name": "Nhóm 06 - Odoo 18 JSON-RPC API (Mục B5.3)",
+    "description": "Bộ 4 request chuẩn B5.3: search_read Won, create 'Lead tạo từ Postman', write đổi Expected Revenue, và request cố ý lỗi. Hãy tạo biến Environment {{api_key}} dạng secret rồi điền API Key của bạn vào.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "odoo_url",
+      "value": "https://odoo.tramhuongthanhhang.me",
+      "type": "string"
+    },
+    {
+      "key": "odoo_db",
+      "value": "crm_thanhhang",
+      "type": "string"
+    },
+    {
+      "key": "odoo_uid",
+      "value": "2",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "",
+      "type": "secret"
+    },
+    {
+      "key": "created_lead_id",
+      "value": "0",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. crm.lead / search_read (Cơ hội Won)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{odoo_url}}/jsonrpc",
+          "host": [
+            "{{odoo_url}}"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"id\": 1,\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"execute_kw\",\n    \"args\": [\n      \"{{odoo_db}}\",\n      {{odoo_uid}},\n      \"{{api_key}}\",\n      \"crm.lead\",\n      \"search_read\",\n      [[[\"stage_id.is_won\", \"=\", true]]],\n      {\"fields\": [\"name\", \"partner_id\", \"expected_revenue\", \"user_id\"], \"limit\": 5}\n    ]\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "2. crm.lead / create (Lead tạo từ Postman)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const data = pm.response.json();",
+              "if (data && data.result) {",
+              "  pm.collectionVariables.set('created_lead_id', String(data.result));",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{odoo_url}}/jsonrpc",
+          "host": [
+            "{{odoo_url}}"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"id\": 2,\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"execute_kw\",\n    \"args\": [\n      \"{{odoo_db}}\",\n      {{odoo_uid}},\n      \"{{api_key}}\",\n      \"crm.lead\",\n      \"create\",\n      [{\"name\": \"Lead tạo từ Postman\", \"type\": \"lead\", \"expected_revenue\": 2500000}]\n    ]\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "3. crm.lead / write (Đổi Expected Revenue)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{odoo_url}}/jsonrpc",
+          "host": [
+            "{{odoo_url}}"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"id\": 3,\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"execute_kw\",\n    \"args\": [\n      \"{{odoo_db}}\",\n      {{odoo_uid}},\n      \"{{api_key}}\",\n      \"crm.lead\",\n      \"write\",\n      [[{{created_lead_id}}], {\"expected_revenue\": 4500000}]\n    ]\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "4. crm.lead / search_read (Cố ý gửi sai tên field)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{odoo_url}}/jsonrpc",
+          "host": [
+            "{{odoo_url}}"
+          ],
+          "path": [
+            "jsonrpc"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"id\": 4,\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"execute_kw\",\n    \"args\": [\n      \"{{odoo_db}}\",\n      {{odoo_uid}},\n      \"{{api_key}}\",\n      \"crm.lead\",\n      \"search_read\",\n      [[]],\n      {\"fields\": [\"non_existent_field_xyz\"], \"limit\": 1}\n    ]\n  }\n}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,830 @@
+/* ==========================================================================
+   Trầm Hương Thanh Hằng — Trang Tư Vấn Ngũ Hành (GSAP + Sơn Mài Á Đông)
+   Namespace: .th-nh-* (không xung đột với các trang /san-pham/, /lien-he/)
+   ========================================================================== */
+
+.th-nh-page {
+  --el-accent: #3C9D6D;
+  --el-glow: rgba(60, 157, 109, 0.34);
+  --el-soft: rgba(60, 157, 109, 0.14);
+  --nh-gold: #C89B3C;
+  --nh-gold-soft: rgba(200, 155, 60, 0.25);
+  background: #FAFAF7;
+  color: #1F1715;
+}
+
+/* ---------- 1. SÂN KHẤU NGŨ HÀNH (DARK LACQUER HERO) ---------- */
+.th-nh-stage {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 28% 48%, var(--el-glow) 0%, rgba(23, 16, 13, 0.96) 48%, #140D0B 100%), #17100D;
+  color: #FAF7F2;
+  padding: 40px 0 56px;
+  border-bottom: 2px solid rgba(200, 155, 60, 0.35);
+  transition: background 0.6s ease;
+}
+
+.th-nh-smoke-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.th-nh-stage__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.th-nh-stage .th-breadcrumb {
+  margin-bottom: 20px;
+}
+
+.th-nh-stage .th-breadcrumb a {
+  color: #DFD2C3;
+}
+
+.th-nh-stage .th-breadcrumb a[aria-current="page"] {
+  color: #F4D891;
+}
+
+.th-nh-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 44px;
+  align-items: center;
+}
+
+/* ---------- BÀN XOAY NGŨ HÀNH (WHEEL STAGE) ---------- */
+.th-nh-wheel-wrap {
+  position: relative;
+  display: block;
+  width: min(100%, 490px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+
+.th-nh-wheel-aura {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--el-glow) 0%, transparent 72%);
+  filter: blur(18px);
+  pointer-events: none;
+  transition: background 0.55s ease;
+}
+
+/* Con trỏ đỉnh 12 giờ cố định */
+.th-nh-crown-pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.th-nh-crown-pointer::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--nh-gold);
+  transform: rotate(45deg);
+  box-shadow: 0 0 14px rgba(200, 155, 60, 0.85);
+}
+
+.th-nh-wheel-rotator {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.th-nh-mandala-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(200, 155, 60, 0.5);
+  box-shadow: 0 0 46px var(--el-glow), inset 0 0 28px rgba(0, 0, 0, 0.65);
+}
+
+.th-nh-mandala-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.06);
+  filter: contrast(1.04) saturate(1.05);
+}
+
+/* Vòng SVG tương sinh phủ chính xác trên đĩa mandala */
+.th-nh-svg-overlay {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.th-nh-orbit-ring {
+  fill: none;
+  stroke: rgba(200, 155, 60, 0.32);
+  stroke-width: 0.45;
+  stroke-dasharray: 1.4 2.4;
+}
+
+.th-nh-sheng-path {
+  fill: none;
+  stroke: var(--el-accent);
+  stroke-width: 0.72;
+  stroke-linecap: round;
+  stroke-dasharray: 4 4;
+  opacity: 0.88;
+  filter: drop-shadow(0 0 3px var(--el-accent));
+  transition: stroke 0.4s ease;
+}
+
+/* 5 Nút Hành tương tác nằm quanh vành ngũ giác */
+.th-nh-nodes {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+}
+
+.th-nh-stage button.th-nh-node,
+.th-nh-stage button.th-nh-node:hover,
+.th-nh-stage button.th-nh-node:focus,
+.th-nh-stage button.th-nh-node:focus-visible,
+.th-nh-stage button.th-nh-node:active {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  line-height: 1 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  cursor: pointer;
+  appearance: none;
+}
+
+.th-nh-node__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(23, 16, 13, 0.92);
+  border: 1.5px solid rgba(200, 155, 60, 0.55);
+  color: #FAF7F2;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.th-nh-node__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.th-nh-node:hover .th-nh-node__inner,
+.th-nh-node:focus-visible .th-nh-node__inner {
+  border-color: #F4D891;
+  box-shadow: 0 0 18px rgba(244, 216, 145, 0.45);
+}
+
+.th-nh-node:focus-visible .th-nh-node__inner {
+  outline: 2px solid #F4D891;
+  outline-offset: 2px;
+}
+
+.th-nh-node.is-active .th-nh-node__inner {
+  background: var(--el-accent);
+  border-color: #FFFFFF;
+  color: #140D0B;
+  font-weight: 700;
+  box-shadow: 0 0 22px var(--el-glow);
+}
+
+.th-nh-node.is-active .th-nh-node__dot {
+  background: #140D0B !important;
+}
+
+/* Huy hiệu tâm trung tâm cố định (không xoay) */
+.th-nh-center-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 7;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #2D1D17, #140D0B);
+  border: 2px solid var(--nh-gold);
+  box-shadow: 0 0 28px rgba(0, 0, 0, 0.72), 0 0 22px var(--el-glow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  pointer-events: none;
+}
+
+.th-nh-center-badge__sub {
+  font-size: 11px;
+  color: #E7D5B8;
+  letter-spacing: 0.4px;
+}
+
+.th-nh-center-badge__el {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--el-accent);
+  line-height: 1.15;
+  margin: 2px 0;
+  transition: color 0.35s ease;
+}
+
+.th-nh-center-badge__sheng {
+  font-size: 11px;
+  color: #F4D891;
+}
+
+/* ---------- BẢNG ĐIỀU KHIỂN BÊN PHẢI ---------- */
+.th-nh-panel__kicker {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(200, 155, 60, 0.14);
+  border: 1px solid rgba(200, 155, 60, 0.45);
+  color: #F4D891;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.th-nh-stage h1.th-nh-panel__title,
+.th-nh-panel__title {
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FFFFFF;
+  margin: 0 0 12px;
+}
+
+.th-nh-panel__lead {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #DFD2C3;
+  margin: 0 0 22px;
+  max-width: 58ch;
+}
+
+.th-nh-control-card {
+  background: rgba(255, 250, 242, 0.05);
+  border: 1px solid rgba(200, 155, 60, 0.28);
+  border-radius: 14px;
+  padding: 20px 22px;
+  backdrop-filter: blur(8px);
+  display: grid;
+  gap: 18px;
+}
+
+.th-nh-form-label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #F4D891;
+  margin-bottom: 8px;
+}
+
+.th-nh-birth-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.th-nh-stage .th-nh-control-card input.th-nh-birth-input {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(200, 155, 60, 0.55);
+  background: rgba(18, 12, 10, 0.92) !important;
+  background-color: rgba(18, 12, 10, 0.92) !important;
+  color: #FFFFFF !important;
+  font-family: inherit;
+  font-size: 15px;
+  box-shadow: none;
+}
+
+.th-nh-stage .th-nh-control-card input.th-nh-birth-input::placeholder {
+  color: #A89A8A;
+}
+
+.th-nh-birth-input:focus {
+  outline: none;
+  border-color: #F4D891;
+  box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.2);
+}
+
+.th-nh-birth-btn {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  border: 0;
+  background: #8F1D18;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.th-nh-birth-btn:hover {
+  background: #A9241E;
+}
+
+.th-nh-napam-result {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: #E7D5B8;
+  min-height: 20px;
+}
+
+.th-nh-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.th-nh-chip {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: #EFE5D8;
+  font-family: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.th-nh-chip:hover {
+  border-color: #F4D891;
+}
+
+.th-nh-chip.is-active {
+  background: #F4D891;
+  border-color: #F4D891;
+  color: #17100D;
+  font-weight: 700;
+}
+
+/* Hộp luận giải Ngũ Hành tương sinh */
+.th-nh-insight {
+  background: rgba(15, 10, 8, 0.72);
+  border-left: 3px solid var(--el-accent);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
+  transition: border-color 0.35s ease;
+}
+
+.th-nh-stage h2.th-nh-insight__title,
+.th-nh-insight__title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 6px;
+}
+
+.th-nh-insight__desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #DFD2C3;
+  margin: 0;
+}
+
+/* ---------- 2. KHU VỰC TOP 3 SẢN PHẨM PHÙ HỢP MỆNH ---------- */
+.th-nh-results {
+  padding: 52px 0 68px;
+  background: #FAFAF7;
+}
+
+.th-nh-results__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 26px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #E5DCCF;
+}
+
+.th-nh-results__title {
+  margin: 0;
+  font-size: 26px;
+  color: #1F1715;
+}
+
+.th-nh-results__sub {
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: #5E524C;
+}
+
+.th-nh-results__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.th-nh-card {
+  background: #FFFFFF;
+  border: 1px solid #E5DCCF;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.th-nh-card:hover {
+  border-color: #8F1D18;
+  transform: translateY(-2px);
+}
+
+.th-nh-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #F3EFEA;
+  display: block;
+  overflow: hidden;
+}
+
+.th-nh-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.th-nh-card__match {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #8F1D18;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.th-nh-card__sku {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(250, 250, 247, 0.94);
+  border: 1px solid #E5DCCF;
+  color: #1F1715;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.th-nh-card__body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.th-nh-card__cat {
+  font-size: 12.5px;
+  color: #5E524C;
+  margin: 0 0 4px;
+}
+
+.th-nh-card__name {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 8px;
+}
+
+.th-nh-card__name a {
+  color: #1F1715;
+  text-decoration: none;
+}
+
+.th-nh-card__name a:hover {
+  color: #8F1D18;
+}
+
+.th-nh-card__reason {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #4A3E38;
+  background: #FBF7F0;
+  border-left: 3px solid #C89B3C;
+  padding: 8px 10px;
+  border-radius: 0 6px 6px 0;
+  margin: 0 0 14px;
+}
+
+.th-nh-card__footer {
+  margin-top: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.th-nh-card__price {
+  font-size: 19px;
+  font-weight: 700;
+  color: #8F1D18;
+  margin: 0;
+}
+
+.th-nh-card__btns {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.th-nh-card__add {
+  height: 42px;
+  border-radius: 8px;
+  background: #8F1D18;
+  color: #FFFFFF !important;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.th-nh-card__add:hover {
+  background: #721511;
+}
+
+.th-nh-card__add.is-added {
+  background: #2D7A57;
+}
+
+.th-nh-card__view {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #CBBFB1;
+  background: #FFFFFF;
+  color: #1F1715;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.th-nh-card__view:hover {
+  border-color: #8F1D18;
+  color: #8F1D18;
+}
+
+/* ---------- 3. ĐĂNG KÝ TƯ VẤN KẾT NỐI ODOO CRM ---------- */
+.th-nh-consult {
+  padding: 12px 0 64px;
+  background: #FAFAF7;
+}
+
+.th-nh-consult-box {
+  background: #FFFFFF;
+  border: 1px solid #E5DCCF;
+  border-top: 4px solid #8F1D18;
+  border-radius: 14px;
+  padding: 28px 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.th-nh-consult-box__title {
+  margin: 0 0 10px;
+  font-size: 24px;
+  color: #1F1715;
+}
+
+.th-nh-consult-box__desc {
+  margin: 0 0 16px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #5E524C;
+}
+
+.th-nh-summary-pill {
+  background: #FAF7F2;
+  border: 1px dashed #C89B3C;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #1F1715;
+}
+
+.th-nh-lead-form {
+  display: grid;
+  gap: 14px;
+}
+
+.th-nh-lead-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.th-nh-field label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #1F1715;
+}
+
+.th-nh-field input,
+.th-nh-field textarea {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid #BFB2A3;
+  border-radius: 8px;
+  background: #FAFAF7;
+  color: #1F1715;
+  font-family: inherit;
+  font-size: 14.5px;
+}
+
+.th-nh-field textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.th-nh-field input:focus,
+.th-nh-field textarea:focus {
+  outline: none;
+  border-color: #8F1D18;
+  box-shadow: 0 0 0 3px rgba(143, 29, 24, 0.14);
+}
+
+.th-nh-submit-btn {
+  height: 46px;
+  padding: 0 24px;
+  border-radius: 8px;
+  border: 0;
+  background: #8F1D18;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.th-nh-submit-btn:hover {
+  background: #721511;
+}
+
+.th-nh-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.th-nh-feedback {
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: none;
+}
+
+.th-nh-feedback.is-ok {
+  display: block;
+  background: #EDF7F1;
+  border: 1px solid #8CC5A3;
+  color: #195335;
+}
+
+.th-nh-feedback.is-err {
+  display: block;
+  background: #FDEEEC;
+  border: 1px solid #E5A6A2;
+  color: #7D1B17;
+}
+
+/* Nút menu nổi bật nhẹ trên Header */
+.th-catbar__link--highlight {
+  color: #F4D891 !important;
+  font-weight: 700;
+}
+
+/* Ghi đè outline tím mặc định của Storefront trên tất cả nút trang Ngũ Hành */
+.th-nh-stage button.th-nh-chip:focus,
+.th-nh-stage button.th-nh-birth-btn:focus,
+.th-nh-page button.th-nh-submit-btn:focus,
+.th-nh-page button.th-nh-card__add:focus {
+  outline: none;
+}
+
+.th-nh-stage button.th-nh-chip:focus-visible,
+.th-nh-stage button.th-nh-birth-btn:focus-visible,
+.th-nh-page button.th-nh-submit-btn:focus-visible,
+.th-nh-page button.th-nh-card__add:focus-visible {
+  outline: 2px solid #F4D891;
+  outline-offset: 2px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 980px) {
+  .th-nh-hero-grid,
+  .th-nh-consult-box {
+    grid-template-columns: 1fr;
+  }
+
+  .th-nh-wheel-wrap {
+    max-width: 410px;
+  }
+
+  .th-nh-results__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .th-nh-stage {
+    padding: 26px 0 38px;
+  }
+
+  .th-nh-wheel-wrap {
+    max-width: 320px;
+  }
+
+  .th-nh-center-badge {
+    width: 102px;
+    height: 102px;
+  }
+
+  .th-nh-center-badge__el {
+    font-size: 19px;
+  }
+
+  .th-nh-node__inner {
+    padding: 5px 10px;
+    font-size: 12.5px;
+  }
+
+  .th-nh-results__grid,
+  .th-nh-lead-row,
+  .th-nh-birth-row {
+    grid-template-columns: 1fr;
+  }
+
+  .th-nh-consult-box {
+    padding: 20px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .th-nh-smoke-canvas {
+    display: none;
+  }
+  .th-nh-wheel-rotator,
+  .th-nh-node__inner,
+  .th-nh-sheng-path {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menu nhóm chính đặt dưới CRM -> Reporting -->
+    <menuitem id="menu_th_crm_social_report_root"
+              name="Báo cáo Tương tác &amp; Chuyển đổi"
+              parent="crm.crm_menu_report"
+              sequence="50"/>
+
+    <!-- Dashboard tổng hợp KPI (B8.2) -->
+    <menuitem id="menu_th_crm_dashboard"
+              name="Dashboard Tổng hợp KPI"
+              parent="menu_th_crm_social_report_root"
+              action="action_th_crm_dashboard"
+              sequence="5"/>
+
+    <!-- Báo cáo 1: Hiệu quả theo Kênh tiếp cận -->
+    <menuitem id="menu_th_crm_channel_report"
+              name="Hiệu quả theo Kênh tiếp cận"
+              parent="menu_th_crm_social_report_root"
+              action="action_th_crm_channel_report"
+              sequence="10"/>
+
+    <!-- Báo cáo 2: Hiệu suất theo Nhân viên tư vấn -->
+    <menuitem id="menu_th_crm_salesperson_report"
+              name="Hiệu suất theo Nhân viên tư vấn"
+              parent="menu_th_crm_social_report_root"
+              action="action_th_crm_salesperson_report"
+              sequence="20"/>
+</odoo>

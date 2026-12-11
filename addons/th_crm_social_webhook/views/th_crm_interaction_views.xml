@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Danh sách (List View) hiển thị toàn bộ lượt tương tác đa kênh -->
+    <record id="view_th_crm_interaction_list" model="ir.ui.view">
+        <field name="name">th.crm.interaction.list</field>
+        <field name="model">th.crm.interaction</field>
+        <field name="arch" type="xml">
+            <list string="Lịch sử tương tác đa kênh" default_order="interaction_date desc">
+                <field name="interaction_date"/>
+                <field name="lead_id"/>
+                <field name="channel" widget="badge"
+                       decoration-info="channel == 'website_form'"
+                       decoration-success="channel == 'woocommerce_cod'"
+                       decoration-primary="channel == 'facebook'"
+                       decoration-warning="channel == 'store_hotline'"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="outcome" widget="badge"
+                       decoration-success="outcome == 'quoted'"
+                       decoration-info="outcome == 'interested'"
+                       decoration-warning="outcome == 'need_followup'"
+                       decoration-muted="outcome == 'no_response'"/>
+                <field name="summary"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 2. Biểu mẫu (Form View) xem và nhập chi tiết một lượt tương tác -->
+    <record id="view_th_crm_interaction_form" model="ir.ui.view">
+        <field name="name">th.crm.interaction.form</field>
+        <field name="model">th.crm.interaction</field>
+        <field name="arch" type="xml">
+            <form string="Chi tiết lượt tương tác">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="lead_id"/>
+                            <field name="channel"/>
+                            <field name="outcome"/>
+                        </group>
+                        <group>
+                            <field name="interaction_date"/>
+                            <field name="user_id"/>
+                        </group>
+                    </group>
+                    <group string="Nội dung trao đổi">
+                        <field name="summary" nolabel="1" placeholder="Ghi tóm tắt nhu cầu khách hàng và bước tiếp theo..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- 3. Thanh tìm kiếm (Search View) cho phép lọc nhanh theo kênh, kết quả và nhân viên -->
+    <record id="view_th_crm_interaction_search" model="ir.ui.view">
+        <field name="name">th.crm.interaction.search</field>
+        <field name="model">th.crm.interaction</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm tương tác">
+                <field name="lead_id"/>
+                <field name="user_id"/>
+                <field name="summary"/>
+                <filter name="filter_website" string="Form Website" domain="[('channel', '=', 'website_form')]"/>
+                <filter name="filter_woo" string="WooCommerce COD" domain="[('channel', '=', 'woocommerce_cod')]"/>
+                <filter name="filter_facebook" string="Fanpage Facebook" domain="[('channel', '=', 'facebook')]"/>
+                <filter name="filter_store" string="Cửa hàng / Hotline" domain="[('channel', '=', 'store_hotline')]"/>
+                <separator/>
+                <group expand="0" string="Nhóm theo">
+                    <filter name="group_channel" string="Kênh tiếp cận" context="{'group_by': 'channel'}"/>
+                    <filter name="group_user" string="Nhân viên phụ trách" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_outcome" string="Kết quả" context="{'group_by': 'outcome'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- 4. Window Action mở màn hình danh sách tương tác từ menu CRM -->
+    <record id="action_th_crm_interaction" model="ir.actions.act_window">
+        <field name="name">Lịch sử tương tác</field>
+        <field name="res_model">th.crm.interaction</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_th_crm_interaction_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Chưa có lượt tương tác nào được ghi nhận.
+            </p>
+            <p>
+                Các lượt tương tác từ Form Website, Đơn hàng WooCommerce COD, Fanpage Facebook và Cửa hàng / Hotline sẽ hiển thị tại đây.
+            </p>
+        </field>
+    </record>
+
+    <!-- 5. Menu đặt trong CRM -> Sales -> Lịch sử tương tác -->
+    <menuitem id="menu_th_crm_interaction"
+              name="Lịch sử tương tác"
+              parent="crm.crm_menu_sales"
+              action="action_th_crm_interaction"
+              sequence="25"/>
+
+    <!-- 6. Kế thừa Form View của crm.lead để gắn Smart Button và Tab Lịch sử tương tác -->
+    <record id="view_crm_lead_form_th_interactions" model="ir.ui.view">
+        <field name="name">crm.lead.form.th.interactions</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Chèn nút Smart Button đếm số lượt tương tác vào cụm button_box phía trên form cơ hội -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_interactions"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-comments">
+                    <field name="interaction_count" widget="statinfo" string="Tương tác"/>
+                </button>
+            </xpath>
+
+            <!-- Chèn tab mới 'Lịch sử tương tác' vào cuối cụm notebook để nhân viên xem và thêm trực tiếp -->
+            <xpath expr="//notebook" position="inside">
+                <page name="th_interactions" string="Lịch sử tương tác">
+                    <field name="interaction_ids" context="{'default_lead_id': id}">
+                        <list editable="bottom" default_order="interaction_date desc">
+                            <field name="interaction_date"/>
+                            <field name="channel"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="outcome"/>
+                            <field name="summary"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

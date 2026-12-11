@@ -27,6 +27,7 @@ from ch1_overview import build_ch1_overview
 from ch2_setup import build_ch2_setup
 from ch3_cost_clv_abc import build_ch3_cost_clv_abc
 from ch4_reporting import build_ch4_reporting
+from ch5_wordpress import build_ch5_wordpress_webhook
 
 # Đăng ký danh sách các hàm dựng từng chương theo đúng thứ tự quyển báo cáo
 CHAPTER_BUILDERS = [
@@ -34,7 +35,7 @@ CHAPTER_BUILDERS = [
     build_ch2_setup,
     build_ch3_cost_clv_abc,
     build_ch4_reporting,
-    # Task 6 sẽ nối: build_ch5_wordpress_webhook
+    build_ch5_wordpress_webhook,
 ]
 
 

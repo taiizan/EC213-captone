@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Chế độ Danh sách (List View) cho Báo cáo Hiệu quả theo Kênh tiếp cận -->
+    <record id="view_th_crm_channel_report_list" model="ir.ui.view">
+        <field name="name">th.crm.channel.report.list</field>
+        <field name="model">th.crm.channel.report</field>
+        <field name="arch" type="xml">
+            <list string="Hiệu quả theo Kênh tiếp cận" create="0" edit="0" delete="0">
+                <field name="channel" widget="badge"
+                       decoration-info="channel == 'website_form'"
+                       decoration-success="channel == 'woocommerce_cod'"
+                       decoration-primary="channel == 'facebook'"
+                       decoration-warning="channel == 'store_hotline'"/>
+                <field name="interaction_count" sum="Tổng tương tác"/>
+                <field name="lead_count" sum="Tổng cơ hội"/>
+                <field name="won_count" sum="Tổng Won"/>
+                <field name="lost_count" sum="Tổng Lost"/>
+                <field name="win_rate" widget="progressbar"/>
+                <field name="expected_revenue" sum="Tổng doanh thu kỳ vọng"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 2. Chế độ Bảng chéo (Pivot View) cho phép phân tích chéo các chỉ số theo Kênh -->
+    <record id="view_th_crm_channel_report_pivot" model="ir.ui.view">
+        <field name="name">th.crm.channel.report.pivot</field>
+        <field name="model">th.crm.channel.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Phân tích Pivot theo Kênh tiếp cận">
+                <field name="channel" type="row"/>
+                <field name="interaction_count" type="measure"/>
+                <field name="lead_count" type="measure"/>
+                <field name="won_count" type="measure"/>
+                <field name="lost_count" type="measure"/>
+                <field name="win_rate" type="measure"/>
+                <field name="expected_revenue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- 3. Chế độ Biểu đồ (Graph View) trực quan hóa số lượt tương tác theo từng Kênh -->
+    <record id="view_th_crm_channel_report_graph" model="ir.ui.view">
+        <field name="name">th.crm.channel.report.graph</field>
+        <field name="model">th.crm.channel.report</field>
+        <field name="arch" type="xml">
+            <graph string="Biểu đồ Hiệu quả theo Kênh tiếp cận" type="bar">
+                <field name="channel"/>
+                <field name="interaction_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- 4. Window Action mở báo cáo theo Kênh với đủ 3 chế độ List, Pivot, Graph -->
+    <record id="action_th_crm_channel_report" model="ir.actions.act_window">
+        <field name="name">Hiệu quả theo Kênh tiếp cận</field>
+        <field name="res_model">th.crm.channel.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+    </record>
+</odoo>

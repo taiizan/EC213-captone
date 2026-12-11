@@ -62,6 +62,7 @@ $total_all    = count(wc_get_products(['status' => 'publish', 'limit' => -1]));
           </ol>
         </nav>
 
+        <p class="th-script-eyebrow">Trầm Hương Thanh Hằng</p>
         <h1 class="th-section-title">
           <?php
           if ($search_q !== '') {
@@ -71,8 +72,11 @@ $total_all    = count(wc_get_products(['status' => 'publish', 'limit' => -1]));
           }
           ?>
         </h1>
-        <p class="th-price-notice">Giá bán hiển thị là giá giả định mô phỏng phục vụ đồ án · Hỗ trợ thanh toán khi nhận hàng (COD).</p>
       </div>
+
+      <p class="th-price-notice">
+        Giá bán hiển thị là giá giả định mô phỏng phục vụ đồ án CRM.
+      </p>
 
       <?php if (function_exists('woocommerce_output_all_notices')) {
           woocommerce_output_all_notices();
@@ -95,7 +99,7 @@ $total_all    = count(wc_get_products(['status' => 'publish', 'limit' => -1]));
             href="<?php echo esc_url($chip_url); ?>"
             data-th-chip="<?php echo esc_attr($cat->slug); ?>"
             <?php echo $is_cat_active ? 'aria-current="page"' : ''; ?>
-          ><?php echo esc_html($cat->name); ?></a>
+          ><?php echo esc_html($cat->name . ' (' . (int) $cat->count . ')'); ?></a>
         <?php endforeach; ?>
       </div>
 
@@ -125,9 +129,9 @@ $total_all    = count(wc_get_products(['status' => 'publish', 'limit' => -1]));
           <div class="th-empty-filter" data-th-empty <?php echo $visible_initial > 0 ? 'hidden' : ''; ?>>
             <p>
               <?php if ($search_q !== '') : ?>
-                Không tìm thấy sản phẩm khớp từ khóa <strong><?php echo esc_html($search_q); ?></strong>. <a href="<?php echo esc_url($shop_url); ?>"><u>Xem toàn bộ 6 SKU mẫu</u></a>.
+                Không tìm thấy sản phẩm khớp từ khóa <strong><?php echo esc_html($search_q); ?></strong>. <a href="<?php echo esc_url($shop_url); ?>"><u>Xem toàn bộ <?php echo (int) $total_all; ?> sản phẩm</u></a>.
               <?php else : ?>
-                Nhóm sản phẩm này hiện chưa gắn mã mẫu trong bộ 6 SKU tiêu biểu trên Storefront (đầy đủ 36 SKU được quản lý trên Odoo 18 CRM <code>crm_thanhhang</code>).
+                Hiện chưa có sản phẩm nào trong nhóm này. <a href="<?php echo esc_url($shop_url); ?>"><u>Xem toàn bộ <?php echo (int) $total_all; ?> sản phẩm</u></a>.
               <?php endif; ?>
             </p>
           </div>

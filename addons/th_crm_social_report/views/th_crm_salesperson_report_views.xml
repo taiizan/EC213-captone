@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Chế độ Danh sách (List View) cho Báo cáo Hiệu suất theo Nhân viên tư vấn -->
+    <record id="view_th_crm_salesperson_report_list" model="ir.ui.view">
+        <field name="name">th.crm.salesperson.report.list</field>
+        <field name="model">th.crm.salesperson.report</field>
+        <field name="arch" type="xml">
+            <list string="Hiệu suất theo Nhân viên tư vấn" create="0" edit="0" delete="0">
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="interaction_count" sum="Tổng tương tác"/>
+                <field name="lead_count" sum="Tổng cơ hội"/>
+                <field name="won_count" sum="Tổng Won"/>
+                <field name="lost_count" sum="Tổng Lost"/>
+                <field name="win_rate" widget="progressbar"/>
+                <field name="avg_interactions_per_lead"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 2. Chế độ Bảng chéo (Pivot View) cho phép so sánh chỉ số giữa các nhân viên -->
+    <record id="view_th_crm_salesperson_report_pivot" model="ir.ui.view">
+        <field name="name">th.crm.salesperson.report.pivot</field>
+        <field name="model">th.crm.salesperson.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Phân tích Pivot theo Nhân viên tư vấn">
+                <field name="user_id" type="row"/>
+                <field name="interaction_count" type="measure"/>
+                <field name="lead_count" type="measure"/>
+                <field name="won_count" type="measure"/>
+                <field name="lost_count" type="measure"/>
+                <field name="win_rate" type="measure"/>
+                <field name="avg_interactions_per_lead" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- 3. Chế độ Biểu đồ (Graph View) trực quan hóa số lượt tương tác theo từng Nhân viên -->
+    <record id="view_th_crm_salesperson_report_graph" model="ir.ui.view">
+        <field name="name">th.crm.salesperson.report.graph</field>
+        <field name="model">th.crm.salesperson.report</field>
+        <field name="arch" type="xml">
+            <graph string="Biểu đồ Hiệu suất theo Nhân viên tư vấn" type="bar">
+                <field name="user_id"/>
+                <field name="interaction_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- 4. Window Action mở báo cáo theo Nhân viên với đủ 3 chế độ List, Pivot, Graph -->
+    <record id="action_th_crm_salesperson_report" model="ir.actions.act_window">
+        <field name="name">Hiệu suất theo Nhân viên tư vấn</field>
+        <field name="res_model">th.crm.salesperson.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+    </record>
+</odoo>

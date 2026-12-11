@@ -863,7 +863,7 @@ def generate_fig_1_1_customer_journey():
     channels = [
         ("Kênh 1: Facebook & Zalo OA", "Tin nhắn hỏi mẫu, xem ảnh thực tế, tìm hiểu mùi hương (UTM: Facebook Ads / Zalo OA)"),
         ("Kênh 2: Website (WordPress/Woo)", "Xem 7 nhóm sản phẩm hiển thị giá \"Liên hệ\", gửi Lead Form hoặc giỏ hàng (UTM: Website Form)"),
-        ("Kênh 3: Cửa hàng 64 Cộng Hòa", "Khách vãng lai & khách VIP trải nghiệm hương trầm trực tiếp tại showroom Tân Bình"),
+        ("Kênh 3: Cửa hàng 64 Cộng Hòa", "Khách vãng lai & khách VIP trải nghiệm hương trầm trực tiếp tại cửa hàng Tân Bình"),
     ]
     cw = 640
     gap = 60
@@ -1406,8 +1406,8 @@ def build_chapter_a4_1(doc, bullet_num_id):
         headers=["Hạng mục thông tin", "Thông số chuẩn hóa của Case Study & Hệ thống triển khai"],
         rows=[
             ["Tên doanh nghiệp Case Study", "Cơ sở kinh doanh Trầm Hương Thanh Hằng"],
-            ["Địa chỉ cửa hàng (Showroom)", "64 Cộng Hòa, Phường 4, Quận Tân Bình, TP. Hồ Chí Minh (SĐT: 0824656747)"],
-            ["Loại hình & Mô hình kinh doanh", "Thương mại thuần túy – nhập thành phẩm hoàn thiện từ nhà cung cấp và phân phối đa kênh (Showroom, Website, Facebook/Zalo)"],
+            ["Địa chỉ cửa hàng", "64 Cộng Hòa, Phường 4, Quận Tân Bình, TP. Hồ Chí Minh (SĐT: 0824656747)"],
+            ["Loại hình & Mô hình kinh doanh", "Thương mại thuần túy – nhập thành phẩm hoàn thiện từ nhà cung cấp và phân phối đa kênh (Cửa hàng, Website, Facebook/Zalo)"],
             ["Quy mô danh mục chuẩn hóa", "7 nhóm sản phẩm đặc thù, ánh xạ thành 11 danh mục (TH - ...), 36 mã SKU (SP-...) và 6 đơn vị tính (Hộp, Chuỗi, Cái, Món, Tượng, Gói)"],
             ["Cơ cấu vận hành CRM", "3 phòng ban chức năng, 4 nhân sự trực tiếp vận hành, 2 đội kinh doanh chuyên biệt (Sỉ B2B & Khách lẻ/VIP)"],
             ["Nền tảng CRM triển khai", "Odoo 18 Community (18.0-20261124, GNU LGPL-3) – Docker Compose + PostgreSQL 16 + Cloudflare Named Tunnel"],
@@ -1509,9 +1509,9 @@ def build_chapter_a4_1(doc, bullet_num_id):
         headers=["Kênh phân phối", "Hình thức tiếp xúc & Hành vi khách hàng", "Nguồn UTM ánh xạ trên Odoo", "Thách thức quản trị trước khi có CRM"],
         rows=[
             [
-                "1. Cửa hàng trực tiếp (Showroom 64 Cộng Hòa)",
+                "1. Cửa hàng trực tiếp (64 Cộng Hòa)",
                 "Khách lẻ VIP, khách tìm quà biếu và chủ đại lý đến trực tiếp thử mùi hương, soi vân gỗ và trao đổi chính sách hợp tác sỉ.",
-                "Direct / Showroom (Gắn thẻ nguồn tại quầy)",
+                "Direct / Cửa hàng (Gắn thẻ nguồn tại quầy)",
                 "Thông tin khách ghé xem mẫu nhưng chưa mua ngay thường chỉ ghi sổ tay hoặc nhớ miệng, không có lịch nhắc gọi lại sau 3–5 ngày."
             ],
             [
@@ -1735,7 +1735,7 @@ def build_chapter_a4_1(doc, bullet_num_id):
         rows=[
             [
                 "Chặng 1: Nhận biết & Tiếp cận\n(Mới tiếp nhận)",
-                "Khách thấy bài viết/quảng cáo Facebook, tìm Google ra Website, nhắn Zalo OA hoặc ghé Showroom 64 Cộng Hòa.",
+                "Khách thấy bài viết/quảng cáo Facebook, tìm Google ra Website, nhắn Zalo OA hoặc ghé Cửa hàng 64 Cộng Hòa.",
                 "Nhân viên trực fanpage hoặc điện thoại cá nhân ghi nhận rời rạc; không gắn mã nguồn UTM hay phân loại Sỉ/VIP/Lẻ ngay từ đầu.",
                 "Rơi rớt đầu mối giờ cao điểm; chậm phản hồi khiến khách rời sang đối thủ; không đo được kênh quảng cáo nào sinh lời."
             ],
@@ -1779,7 +1779,7 @@ def build_chapter_a4_1(doc, bullet_num_id):
     ])
 
     add_bullet(doc, bullet_num_id, [
-        ("Nỗi đau 1 – Rơi rớt và phân mảnh đầu mối đa kênh (Facebook / Zalo / Website / Showroom): ", True, False, RGB_PRIMARY),
+        ("Nỗi đau 1 – Rơi rớt và phân mảnh đầu mối đa kênh (Facebook / Zalo / Website / Cửa hàng): ", True, False, RGB_PRIMARY),
         "Khách hàng có thói quen nhắn tin đồng thời qua Fanpage Facebook, Zalo OA, điền Form trên Website hoặc gọi trực tiếp tới cửa hàng. Khi không có phễu tiếp nhận tập trung, tin nhắn ngoài giờ hành chính dễ bị trôi, nhân viên không biết đầu mối đó đến từ chiến dịch ",
         ("Facebook Ads, Google Search hay Website Form", False, True, RGB_TEXT),
         ", dẫn đến tình trạng bỏ sót Lead tiềm năng (như các cơ hội đầu phễu giá trị cao kiểu ",

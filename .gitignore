@@ -5,6 +5,7 @@
 *.env.local
 *_Postman_Environment.json
 *postman_environment*.json
+.scratch/chang3/webhook_urls.json
 
 # 2. Heavy binaries, DB backups & Reference videos (>100MB GitHub limit)
 *.zip
@@ -26,3 +27,5 @@ __pycache__/
 ~$*.pptx
 .DS_Store
 Thumbs.db
+
+backups/

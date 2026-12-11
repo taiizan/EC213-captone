@@ -1,0 +1,104 @@
+{
+  "id": "nhom06WonTelegram01",
+  "name": "[Nhóm 06] Chúc mừng chốt đơn Won -> Telegram -> Ghi Log Note Odoo",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "odoo-won-congrats",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook-won",
+      "name": "Webhook (Odoo Won)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "odoo-won-congrats",
+      "position": [180, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://odoo_crm_web:8069/jsonrpc",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', method: 'call', id: 1, params: { service: 'object', method: 'execute_kw', args: [ $env.ODOO_DB || 'crm_thanhhang', 2, $env.ODOO_API_KEY, 'crm.lead', 'read', [[ Number($json.body?._id || $json._id) ]], { fields: ['name', 'partner_id', 'expected_revenue', 'create_uid', 'partner_name', 'contact_name'] } ] } }) }}",
+        "options": {}
+      },
+      "id": "node-odoo-read",
+      "name": "HTTP Request (Odoo Read Lead)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.telegram.org/bot{{ $env.TELEGRAM_BOT_TOKEN }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ chat_id: $env.TELEGRAM_CHAT_ID, text: '🎉 Chúc mừng ' + ($json.result?.[0]?.create_uid?.[1] || 'Nhân viên kinh doanh') + ' đã chốt thành công cơ hội ' + ($json.result?.[0]?.name || $('Webhook (Odoo Won)').item.json.body?.name || 'Cơ hội CRM') + ', khách hàng ' + ($json.result?.[0]?.partner_id?.[1] || $json.result?.[0]?.partner_name || $json.result?.[0]?.contact_name || 'Khách hàng Trầm Hương Thanh Hằng') + ', doanh thu ' + Math.round(Number($json.result?.[0]?.expected_revenue || $('Webhook (Odoo Won)').item.json.body?.expected_revenue || 0)).toLocaleString('vi-VN') + ' VNĐ!' }) }}",
+        "options": {}
+      },
+      "id": "node-telegram-send",
+      "name": "Telegram (Send Message)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://odoo_crm_web:8069/jsonrpc",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ jsonrpc: '2.0', method: 'call', id: 2, params: { service: 'object', method: 'execute_kw', args: [ $env.ODOO_DB || 'crm_thanhhang', 2, $env.ODOO_API_KEY, 'crm.lead', 'message_post', [[ Number($('Webhook (Odoo Won)').item.json.body?._id || $('Webhook (Odoo Won)').item.json._id) ]], { body: 'Đã gửi chúc mừng Telegram: Chúc mừng ' + ($('HTTP Request (Odoo Read Lead)').item.json.result?.[0]?.create_uid?.[1] || 'Nhân viên kinh doanh') + ' đã chốt thành công cơ hội ' + ($('HTTP Request (Odoo Read Lead)').item.json.result?.[0]?.name || '') + ', khách hàng ' + ($('HTTP Request (Odoo Read Lead)').item.json.result?.[0]?.partner_id?.[1] || $('HTTP Request (Odoo Read Lead)').item.json.result?.[0]?.partner_name || $('HTTP Request (Odoo Read Lead)').item.json.result?.[0]?.contact_name || '') + ', doanh thu ' + Math.round(Number($('HTTP Request (Odoo Read Lead)').item.json.result?.[0]?.expected_revenue || 0)).toLocaleString('vi-VN') + ' VNĐ!', message_type: 'comment', subtype_xmlid: 'mail.mt_note' } ] } }) }}",
+        "options": {}
+      },
+      "id": "node-odoo-lognote",
+      "name": "HTTP Request (Odoo message_post)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Webhook (Odoo Won)": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request (Odoo Read Lead)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request (Odoo Read Lead)": {
+      "main": [
+        [
+          {
+            "node": "Telegram (Send Message)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram (Send Message)": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request (Odoo message_post)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

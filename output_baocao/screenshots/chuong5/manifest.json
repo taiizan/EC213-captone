@@ -1,0 +1,137 @@
+[
+  {
+    "file": "ch5_01_docker_wp_running.png",
+    "size_bytes": 75991,
+    "dim": [
+      1440,
+      900
+    ],
+    "note": "4 Docker containers + Cloudflared"
+  },
+  {
+    "file": "ch5_02_figma_design_v3.png",
+    "size_bytes": 411881,
+    "dim": [
+      1600,
+      1000
+    ],
+    "note": "Figma Light Mode v3.0 canvas (7 frames, clean 1600x1000)"
+  },
+  {
+    "file": "ch5_05_wp_trangchu_v3.png",
+    "size_bytes": 971756,
+    "dim": [
+      1440,
+      900
+    ],
+    "note": "WordPress Homepage v3.0 Desktop 1440x900"
+  },
+  {
+    "file": "ch5_06_wp_sanpham_mobile.png",
+    "size_bytes": 722811,
+    "dim": [
+      1600,
+      1000
+    ],
+    "note": "WordPress /san-pham/ Desktop + Mobile 390px"
+  },
+  {
+    "file": "ch5_08_odoo_leadform_standalone.png",
+    "size_bytes": 39938,
+    "dim": [
+      1440,
+      900
+    ],
+    "note": "Standalone Odoo /lead-form-wp without header/footer"
+  },
+  {
+    "file": "ch5_09_wp_lienhe_iframe.png",
+    "size_bytes": 130317,
+    "dim": [
+      1440,
+      1020
+    ],
+    "note": "WordPress /lien-he/ embedding live Odoo 18 iframe"
+  },
+  {
+    "file": "ch5_03_woo_settings_vnd_cod.png",
+    "size_bytes": 205115,
+    "dim": [
+      1600,
+      1000
+    ],
+    "note": "WooCommerce VND + COD Settings"
+  },
+  {
+    "file": "ch5_04_woo_products_6sku.png",
+    "size_bytes": 301492,
+    "dim": [
+      1600,
+      1000
+    ],
+    "note": "WooCommerce 6 SKUs + 7 Categories"
+  },
+  {
+    "file": "ch5_12_woo_webhook_config.png",
+    "size_bytes": 72661,
+    "dim": [
+      1440,
+      900
+    ],
+    "note": "WooCommerce Webhook #1 (redacted 2 secret boxes)"
+  },
+  {
+    "file": "ch5_14_woo_order_cod_38.png",
+    "size_bytes": 107345,
+    "dim": [
+      1440,
+      980
+    ],
+    "note": "WooCommerce Order COD #38 (SP-CH-004, 1.150.000 VND)"
+  },
+  {
+    "file": "ch5_07_odoo_module_installed.png",
+    "size_bytes": 48329,
+    "dim": [
+      1440,
+      900
+    ],
+    "note": "Odoo 18 Apps list: th_crm_social_webhook Installed"
+  },
+  {
+    "file": "ch5_10_odoo_lead_iframe.png",
+    "size_bytes": 87947,
+    "dim": [
+      1440,
+      960
+    ],
+    "note": "Odoo CRM Lead #26 from iframe with UTM Website_WP / iframe_consult"
+  },
+  {
+    "file": "ch5_11_odoo_automation_rule.png",
+    "size_bytes": 72250,
+    "dim": [
+      1440,
+      900
+    ],
+    "note": "Odoo 18 Automation Rule #1 (redacted 2 UUID boxes)"
+  },
+  {
+    "file": "ch5_13_odoo_webhook_logs.png",
+    "size_bytes": 39385,
+    "dim": [
+      1440,
+      900
+    ],
+    "note": "Odoo 18 Webhook Logs ir.logging (redacted 0 boxes)"
+  },
+  {
+    "file": "ch5_15_odoo_lead_woo_order.png",
+    "size_bytes": 94419,
+    "dim": [
+      1440,
+      980
+    ],
+    "note": "Odoo CRM Lead #25 WooCommerce COD #38 (1.150.000 VND)"
+  }
+]

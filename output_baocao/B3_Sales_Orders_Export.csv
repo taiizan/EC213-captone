@@ -1,0 +1,14 @@
+﻿Order Reference,Order Date,Customer,Customer Email,Salesperson,Sales Team,Status,Untaxed Amount (VND),Total (VND)
+S00002,2026-09-07 10:00:00,Nguyễn Minh Anh,kh001@thanhhang.example.com,Ngụy Trọng Phúc,Đội Kinh Doanh Sỉ & B2B,Sales Order,6000000,6600000
+S00004,2026-09-11 10:00:00,Võ Minh Khang,kh011@thanhhang.example.com,Ngụy Trọng Phúc,Đội Tư Vấn Khách Lẻ & VIP,Sales Order,4100000,4510000
+S00005,2026-09-15 10:00:00,Hệ thống Spa Thiền Việt,kh008@thanhhang.example.com,Ngụy Trọng Phúc,Đội Kinh Doanh Sỉ & B2B,Sales Order,17850000,19635000
+S00006,2026-09-19 10:00:00,Đỗ Hoàng Yến,kh016@thanhhang.example.com,Ngụy Trọng Phúc,Đội Tư Vấn Khách Lẻ & VIP,Sales Order,1900000,2090000
+S00011,2026-10-18 15:00:00,Trần Quốc Huy,khach.p47@thanhhang.example.com,Chu Huỳnh Khánh An,Đội Tư Vấn Khách Lẻ & VIP,Sales Order,1170000,1287000
+S00012,2026-10-22 15:00:00,Cửa hàng Phong Thủy Minh Tâm,kh009@thanhhang.example.com,La Vi Nhân Tài,Đội Kinh Doanh Sỉ & B2B,Sales Order,3975000,4372500
+S00013,2026-11-07 11:30:00,Công ty CP Thương Mại Á Đông,kh010@thanhhang.example.com,Ngụy Trọng Phúc,Đội Kinh Doanh Sỉ & B2B,Sales Order,9280000,10208000
+S00014,2026-11-10 11:30:00,Võ Minh Khang,kh011@thanhhang.example.com,Chu Huỳnh Khánh An,Đội Tư Vấn Khách Lẻ & VIP,Sales Order,2990000,3289000
+S00015,2026-11-13 11:30:00,Trần Thị Thu Hà,kh012@thanhhang.example.com,Nguyễn Chí Hiếu,Đội Tư Vấn Khách Lẻ & VIP,Sales Order,4100000,4510000
+S00016,2026-11-16 11:30:00,Lý Gia Hưng,kh013@thanhhang.example.com,La Vi Nhân Tài,Đội Tư Vấn Khách Lẻ & VIP,Sales Order,5220000,5742000
+S00017,2026-11-19 11:30:00,Nguyễn Ngọc Thảo Vy,kh014@thanhhang.example.com,Ngụy Trọng Phúc,Đội Kinh Doanh Sỉ & B2B,Sales Order,4500000,4950000
+S00018,2026-11-22 11:30:00,Phan Quốc Dũng,kh015@thanhhang.example.com,Ngụy Trọng Phúc,Đội Kinh Doanh Sỉ & B2B,Sales Order,11050000,12155000
+S00019,2026-12-03 09:45:00,Đỗ Hoàng Yến,kh016@thanhhang.example.com,Chu Huỳnh Khánh An,Đội Tư Vấn Khách Lẻ & VIP,Sales Order,1830000,2013000

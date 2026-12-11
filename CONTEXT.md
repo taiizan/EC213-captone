@@ -25,7 +25,7 @@
 
 ## 3. Kênh Bán hàng Hiện có & Chính sách Đơn giá
 - **Danh sách 3 kênh bán hàng hiện có:**
-  1. **Cửa hàng trực tiếp:** Showroom `64 Cộng Hòa, Phường 4, Quận Tân Bình, TP. Hồ Chí Minh` (Hotline `0824.656.747`).
+  1. **Cửa hàng trực tiếp:** Cửa hàng `64 Cộng Hòa, Phường 4, Quận Tân Bình, TP. Hồ Chí Minh` (Hotline `0824.656.747`).
   2. **Website:** Cửa hàng trực tuyến `WordPress / WooCommerce` tích hợp hai chiều về Odoo 18 CRM (tiêu chí `A4.8`).
   3. **Facebook:** Fanpage thương hiệu thu thập đầu mối tư vấn gắn tham số nguồn chiến dịch `UTM` mô phỏng.
 - _Avoid:_ Đưa các mạng xã hội video ngắn chưa triển khai hoặc Zalo OA vào danh sách kênh bán hàng hiện có.

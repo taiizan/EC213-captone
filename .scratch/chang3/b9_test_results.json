@@ -1,0 +1,27 @@
+[
+  {
+    "rule": "[R1]",
+    "match": "PASS (priority=1, Call 24h created)",
+    "non_match": "PASS (priority=0, 0 activity)"
+  },
+  {
+    "rule": "[R2]",
+    "match": "PASS (Call 3d created)",
+    "non_match": "PASS (0 activity)"
+  },
+  {
+    "rule": "[R3]",
+    "match": "PASS (priority=3, follower #3 added)",
+    "non_match": "PASS (priority=0)"
+  },
+  {
+    "rule": "[R4]",
+    "match": "PASS (Thank-you message posted)",
+    "non_match": "PASS (0 thank-you message)"
+  },
+  {
+    "rule": "[R5]",
+    "match": "PASS (Tag 'Cơ hội nguội' + To-Do created)",
+    "non_match": "PASS (no cold tag, 0 activity)"
+  }
+]

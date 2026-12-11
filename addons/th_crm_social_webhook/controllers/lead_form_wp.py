@@ -10,28 +10,33 @@ from odoo.http import request
 
 _logger = logging.getLogger(__name__)
 
+# Chỉ cho phép nhúng iframe /lead-form-wp từ đúng tên miền shop WordPress và localhost
 ALLOWED_FRAME_ANCESTORS = (
     "frame-ancestors 'self' http://localhost:8080 http://127.0.0.1:8080 https://shop.tramhuongthanhhang.me"
 )
-TOKEN_TTL_SECONDS = 7200  # 2 hours
+TOKEN_TTL_SECONDS = 7200  # Thời hạn token biểu mẫu là 2 giờ
 EMAIL_RE = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
 
 
 class ThLeadFormAndWebhookController(http.Controller):
+    """Controller phục vụ biểu mẫu nhúng /lead-form-wp và endpoint Webhook WooCommerce."""
 
     def _get_form_secret(self):
+        """Lấy khóa bí mật của database để ký token chống gửi form giả mạo."""
         return (
             request.env['ir.config_parameter'].sudo().get_param('database.secret')
             or 'th-lead-form-wp-secret'
         )
 
     def _generate_form_token(self):
+        """Sinh token dạng '<timestamp>.<chữ ký HMAC>' gắn vào biểu mẫu HTML."""
         ts = str(int(time.time()))
         secret = self._get_form_secret().encode('utf-8')
         sig = hmac.new(secret, f'lead-form-wp:{ts}'.encode('utf-8'), hashlib.sha256).hexdigest()
         return f'{ts}.{sig}'
 
     def _verify_form_token(self, token):
+        """Kiểm tra token biểu mẫu còn hạn và đúng chữ ký HMAC."""
         if not token or '.' not in token:
             return False
         ts_str, sig = token.split('.', 1)
@@ -46,7 +51,7 @@ class ThLeadFormAndWebhookController(http.Controller):
         return hmac.compare_digest(expected, sig)
 
     def _apply_iframe_headers(self, response):
-        """Allow cross-origin embedding strictly for /lead-form-wp via CSP frame-ancestors."""
+        """Gắn header CSP frame-ancestors để WordPress nhúng được iframe /lead-form-wp."""
         response.headers.pop('X-Frame-Options', None)
         response.headers['Content-Security-Policy'] = ALLOWED_FRAME_ANCESTORS
         response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
@@ -63,12 +68,13 @@ class ThLeadFormAndWebhookController(http.Controller):
         save_session=False,
     )
     def lead_form_wp_get(self, **kwargs):
+        """Hiển thị trang biểu mẫu đăng ký tư vấn để nhúng vào trang Liên hệ WordPress."""
         qcontext = {
             'submitted': False,
             'error_msg': '',
             'created_lead_name': '',
             'th_form_token': self._generate_form_token(),
-            'utm_source': (kwargs.get('utm_source') or 'Website_WP').strip(),
+            'utm_source': (kwargs.get('utm_source') or 'Website WordPress').strip(),
             'utm_medium': (kwargs.get('utm_medium') or 'iframe_consult').strip(),
             'utm_campaign': (kwargs.get('utm_campaign') or '').strip(),
             'form_values': {},
@@ -86,7 +92,8 @@ class ThLeadFormAndWebhookController(http.Controller):
         save_session=False,
     )
     def lead_form_wp_submit(self, **post):
-        utm_source = (post.get('utm_source') or 'Website_WP').strip() or 'Website_WP'
+        """Nhận dữ liệu POST từ biểu mẫu, kiểm tra hợp lệ và tạo crm.lead + lịch sử tương tác."""
+        utm_source = (post.get('utm_source') or 'Website WordPress').strip() or 'Website WordPress'
         utm_medium = (post.get('utm_medium') or 'iframe_consult').strip() or 'iframe_consult'
         utm_campaign = (post.get('utm_campaign') or '').strip()
 
@@ -98,7 +105,7 @@ class ThLeadFormAndWebhookController(http.Controller):
             'description': (post.get('description') or '').strip(),
         }
 
-        # Honeypot spam check (silently accept to avoid tipping off bots)
+        # Bẫy honeypot chặn bot tự động điền trường ẩn
         if (post.get('website_url_hp') or '').strip():
             qcontext = {
                 'submitted': True,
@@ -160,7 +167,7 @@ class ThLeadFormAndWebhookController(http.Controller):
         save_session=False,
     )
     def woo_order_webhook_endpoint(self, **kwargs):
-        """Companion HTTP Controller endpoint for WooCommerce Order created webhooks (TASK.md 3.4)."""
+        """Endpoint HTTP nhận Webhook đơn hàng mới từ WooCommerce và trả JSON kết quả."""
         try:
             result = request.env['crm.lead'].sudo().th_process_woo_order_webhook_from_request()
             return request.make_json_response(result, status=200)

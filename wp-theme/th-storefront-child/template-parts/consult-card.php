@@ -11,16 +11,19 @@ if (!defined('ABSPATH')) {
 }
 
 $is_full_width = !empty($args['full_width']);
-$subtitle      = $args['subtitle'] ?? 'Biểu mẫu nhúng liền mạch từ Odoo 18 CRM (/lead-form-wp) · Phản hồi trong ngày làm việc';
+$subtitle      = $args['subtitle'] ?? 'Để lại thông tin, cửa hàng sẽ liên hệ tư vấn trong ngày.';
 $live_odoo_url = trim((string) get_option('th_odoo_lead_form_url', ''));
-$planned_url   = 'https://odoo.tramhuongthanhhang.me/lead-form-wp?utm_source=Website_WP&utm_medium=iframe_consult';
+$planned_url   = 'https://odoo.tramhuongthanhhang.me/lead-form-wp?utm_source=Website%20WordPress&utm_medium=iframe_consult';
 $preview_url   = add_query_arg('th_lead_form_preview', '1', home_url('/'));
 $iframe_src    = $live_odoo_url !== '' ? $live_odoo_url : $preview_url;
 ?>
 <div class="th-consult-card<?php echo $is_full_width ? ' th-consult-card--full' : ''; ?>">
   <div class="th-consult-card__head">
-    <h2 class="th-consult-card__title">Đăng Ký Tư Vấn Theo Yêu Cầu</h2>
-    <p class="th-consult-card__sub"><?php echo esc_html($subtitle); ?></p>
+    <p class="th-script-eyebrow">Tư vấn chọn trầm theo nhu cầu</p>
+    <h2 class="th-consult-card__title">Đăng Ký Tư Vấn</h2>
+    <?php if ($subtitle !== '') : ?>
+      <p class="th-consult-card__sub"><?php echo esc_html($subtitle); ?></p>
+    <?php endif; ?>
   </div>
 
   <div class="th-lead-iframe-wrap" data-odoo-lead-slot="<?php echo esc_url($planned_url); ?>">

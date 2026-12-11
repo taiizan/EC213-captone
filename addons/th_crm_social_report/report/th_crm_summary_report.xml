@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Mẫu in QWeb PDF mới (B8.1) - không sửa mẫu in có sẵn của Odoo -->
+    <record id="action_report_th_crm_summary_pdf" model="ir.actions.report">
+        <field name="name">In Báo cáo Tổng hợp Kênh &amp; Chuyển đổi (PDF)</field>
+        <field name="model">th.crm.channel.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">th_crm_social_report.report_th_crm_summary_document</field>
+        <field name="report_file">th_crm_social_report.report_th_crm_summary_document</field>
+        <field name="binding_model_id" ref="model_th_crm_channel_report"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_th_crm_summary_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <!-- Tiêu đề báo cáo kèm thông tin đơn vị -->
+                    <div class="mb-4 pb-2" style="border-bottom: 2px solid #8F1D18;">
+                        <h2 style="color: #8F1D18; font-weight: 700; margin-bottom: 4px;">
+                            BÁO CÁO TỔNG HỢP HIỆU QUẢ KÊNH TIẾP CẬN &amp; CHUYỂN ĐỔI CRM
+                        </h2>
+                        <p class="text-muted mb-0" style="font-size: 13px;">
+                            Đơn vị: <span t-esc="res_company.name"/> ·
+                            Ngày xuất: <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y %H:%M')"/>
+                        </p>
+                    </div>
+
+                    <!-- Bảng số liệu chi tiết theo Kênh tiếp cận -->
+                    <table class="table table-sm table-bordered" style="font-size: 13px;">
+                        <thead>
+                            <tr>
+                                <th style="background-color: #8F1D18; color: #FFFFFF;">Kênh tiếp cận</th>
+                                <th class="text-end" style="background-color: #8F1D18; color: #FFFFFF;">Lượt tương tác</th>
+                                <th class="text-end" style="background-color: #8F1D18; color: #FFFFFF;">Tổng cơ hội</th>
+                                <th class="text-end" style="background-color: #8F1D18; color: #FFFFFF;">Cơ hội Won</th>
+                                <th class="text-end" style="background-color: #8F1D18; color: #FFFFFF;">Cơ hội Lost</th>
+                                <th class="text-end" style="background-color: #8F1D18; color: #FFFFFF;">Tỷ lệ chốt (%)</th>
+                                <th class="text-end" style="background-color: #8F1D18; color: #FFFFFF;">Doanh thu kỳ vọng (VNĐ)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="sum_inter" t-value="0"/>
+                            <t t-set="sum_lead" t-value="0"/>
+                            <t t-set="sum_won" t-value="0"/>
+                            <t t-set="sum_lost" t-value="0"/>
+                            <t t-set="sum_rev" t-value="0.0"/>
+                            <t t-foreach="docs" t-as="doc">
+                                <t t-set="sum_inter" t-value="sum_inter + doc.interaction_count"/>
+                                <t t-set="sum_lead" t-value="sum_lead + doc.lead_count"/>
+                                <t t-set="sum_won" t-value="sum_won + doc.won_count"/>
+                                <t t-set="sum_lost" t-value="sum_lost + doc.lost_count"/>
+                                <t t-set="sum_rev" t-value="sum_rev + doc.expected_revenue"/>
+                                <tr>
+                                    <td><span t-field="doc.channel"/></td>
+                                    <td class="text-end"><span t-esc="doc.interaction_count"/></td>
+                                    <td class="text-end"><span t-esc="doc.lead_count"/></td>
+                                    <td class="text-end"><span t-esc="doc.won_count"/></td>
+                                    <td class="text-end"><span t-esc="doc.lost_count"/></td>
+                                    <td class="text-end"><span t-esc="round(doc.win_rate, 1)"/>%</td>
+                                    <td class="text-end"><span t-esc="'{:,.0f}'.format(doc.expected_revenue).replace(',', '.')"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                        <!-- Dòng tổng cộng toàn bảng -->
+                        <tfoot style="background-color: #F3EFEA; font-weight: 700;">
+                            <tr>
+                                <td>TỔNG CỘNG</td>
+                                <td class="text-end"><span t-esc="sum_inter"/></td>
+                                <td class="text-end"><span t-esc="sum_lead"/></td>
+                                <td class="text-end"><span t-esc="sum_won"/></td>
+                                <td class="text-end"><span t-esc="sum_lost"/></td>
+                                <td class="text-end">
+                                    <span t-esc="round((sum_won / sum_lead * 100), 1) if sum_lead else 0.0"/>%
+                                </td>
+                                <td class="text-end" style="color: #8F1D18;">
+                                    <span t-esc="'{:,.0f}'.format(sum_rev).replace(',', '.')"/>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <p class="text-muted mt-3" style="font-size: 12px;">
+                        Ghi chú: Giá bán và doanh thu hiển thị là giá giả định mô phỏng phục vụ đồ án CRM (Nhóm 06 - UIT).
+                    </p>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

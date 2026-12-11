@@ -35,6 +35,22 @@ services:
       WORDPRESS_DB_USER: wp_thanhhang
       WORDPRESS_DB_PASSWORD: ${WP_DB_PASSWORD:?WP_DB_PASSWORD is required in .env}
       WORDPRESS_TABLE_PREFIX: wp_
+      WORDPRESS_CONFIG_EXTRA: |
+        if (
+          (isset($$_SERVER['HTTP_X_FORWARDED_PROTO']) && strpos($$_SERVER['HTTP_X_FORWARDED_PROTO'], 'https') !== false)
+          || (isset($$_SERVER['HTTP_CF_VISITOR']) && strpos($$_SERVER['HTTP_CF_VISITOR'], 'https') !== false)
+        ) {
+          $$_SERVER['HTTPS'] = 'on';
+          $$_SERVER['SERVER_PORT'] = 443;
+        }
+        $$th_host = isset($$_SERVER['HTTP_HOST']) ? strtolower($$_SERVER['HTTP_HOST']) : '';
+        if ($$th_host === 'localhost:8080' || $$th_host === '127.0.0.1:8080') {
+          define('WP_HOME', 'http://' . $$th_host);
+          define('WP_SITEURL', 'http://' . $$th_host);
+        } else {
+          define('WP_HOME', 'https://shop.tramhuongthanhhang.me');
+          define('WP_SITEURL', 'https://shop.tramhuongthanhhang.me');
+        }
     volumes:
       - th_wp_data:/var/www/html
       - ./wp-theme/th-storefront-child:/var/www/html/wp-content/themes/th-storefront-child

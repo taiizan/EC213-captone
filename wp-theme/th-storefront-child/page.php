@@ -27,9 +27,6 @@ $shop_url = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('sh
           </ol>
         </nav>
         <h1 class="th-section-title"><?php the_title(); ?></h1>
-        <?php if ((function_exists('is_cart') && is_cart()) || (function_exists('is_checkout') && is_checkout())) : ?>
-          <p class="th-price-notice">Giá bán hiển thị là giá giả định mô phỏng phục vụ đồ án · Thanh toán tiền mặt khi nhận hàng (COD).</p>
-        <?php endif; ?>
       </div>
 
       <div class="th-woo-core-surface">

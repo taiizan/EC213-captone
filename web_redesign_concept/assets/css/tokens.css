@@ -1,0 +1,108 @@
+/* ==========================================================================
+   TRẦM HƯƠNG THANH HẰNG — 3-LAYER DESIGN TOKENS
+   Theo chuẩn design-system + taste-design + ui-ux-pro-max
+   Layer 1: Primitive  ->  Layer 2: Semantic  ->  Layer 3: Component
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     LAYER 1: PRIMITIVE TOKENS (Giá trị thô bất biến)
+     ------------------------------------------------------------------------ */
+  --raw-porcelain-50: #fafaf7;
+  --raw-porcelain-100: #f3efea;
+  --raw-porcelain-200: #e6dfd5;
+  --raw-white: #ffffff;
+
+  --raw-berry-50: #fbf2f1;
+  --raw-berry-700: #8f1d18;
+  --raw-berry-800: #721511;
+  --raw-berry-900: #540f0c;
+
+  --raw-obsidian-900: #1c1614;
+  --raw-obsidian-800: #29211e;
+  --raw-agar-gold: #c49354;
+
+  --raw-baltic-50: #eef4fa;
+  --raw-baltic-700: #235789;
+  --raw-baltic-800: #1b446b;
+
+  --raw-ink-900: #1f1715;
+  --raw-ink-600: #5e524c;
+  --raw-ink-400: #8c8079;
+
+  --raw-success-600: #256f46;
+  --raw-error-600: #b42318;
+
+  /* Typography Primitives */
+  --raw-font-display: 'Cormorant Garamond', serif;
+  --raw-font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+
+  /* Motion Primitives */
+  --raw-ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --raw-ease-tactile: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ------------------------------------------------------------------------
+     LAYER 2: SEMANTIC TOKENS (Ánh xạ theo vai trò giao diện)
+     ------------------------------------------------------------------------ */
+  --bg-canvas: var(--raw-porcelain-50);
+  --bg-surface: var(--raw-porcelain-100);
+  --bg-surface-hover: var(--raw-porcelain-200);
+  --bg-elevated: var(--raw-white);
+  --bg-atelier-dark: var(--raw-obsidian-900);
+  --bg-atelier-card: var(--raw-obsidian-800);
+
+  --text-primary: var(--raw-ink-900);
+  --text-secondary: var(--raw-ink-600);
+  --text-muted: var(--raw-ink-400);
+  --text-on-dark: #f7f2ec;
+  --text-on-dark-muted: #c9beb5;
+  --text-accent-gold: var(--raw-agar-gold);
+
+  --brand-primary: var(--raw-berry-700);
+  --brand-primary-hover: var(--raw-berry-800);
+  --brand-primary-deep: var(--raw-berry-900);
+  --brand-primary-soft: var(--raw-berry-50);
+  --on-brand-primary: var(--raw-white);
+
+  --trust-accent: var(--raw-baltic-700);
+  --trust-accent-hover: var(--raw-baltic-800);
+  --trust-accent-soft: var(--raw-baltic-50);
+
+  --border-hairline: rgba(31, 23, 21, 0.09);
+  --border-strong: rgba(31, 23, 21, 0.22);
+  --border-dark-subtle: rgba(247, 242, 236, 0.14);
+  --focus-ring: 0 0 0 3px rgba(143, 29, 24, 0.2);
+
+  /* Spacing & Layout Scale */
+  --container-max: 1320px;
+  --container-px: clamp(16px, 4vw, 40px);
+  --section-py: clamp(48px, 6.5vw, 96px);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Hue-tinted Shadows */
+  --shadow-subtle: 0 4px 16px -4px rgba(31, 23, 21, 0.06);
+  --shadow-elevated: 0 18px 42px -14px rgba(31, 23, 21, 0.14);
+  --shadow-primary: 0 8px 20px -6px rgba(143, 29, 24, 0.34);
+
+  /* ------------------------------------------------------------------------
+     LAYER 3: COMPONENT TOKENS
+     ------------------------------------------------------------------------ */
+  --header-height: 72px;
+  --header-bg: rgba(250, 250, 247, 0.84);
+
+  --btn-bg: var(--brand-primary);
+  --btn-bg-hover: var(--brand-primary-hover);
+  --btn-color: var(--on-brand-primary);
+  --btn-radius: 10px;
+  --btn-min-h: 46px;
+
+  --card-bg: var(--bg-elevated);
+  --card-border: var(--border-hairline);
+  --card-radius: 16px;
+  --card-media-bg: var(--bg-surface);
+}
